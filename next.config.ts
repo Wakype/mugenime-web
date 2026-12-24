@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Alamat sitemap lama tetap berfungsi karena sudah pernah didaftarkan ke
+  // Google Search Console.
+  async rewrites() {
+    return [{ source: "/sitemap/sitemap.xml", destination: "/sitemap.xml" }];
+  },
   images: {
     // domains: ["sv1.imgkc1.my.id", "be.komikcast.cc"],
     remotePatterns: [

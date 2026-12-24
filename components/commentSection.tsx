@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import {
   MessageSquare,
   LogIn,
@@ -59,6 +59,7 @@ import {
 } from "@/services/comment-service";
 import CommentEditor from "./commentEditor";
 import { cn } from "@/lib/utils";
+import { sanitizeCommentHtml } from "@/lib/sanitizeComment";
 import { motion, AnimatePresence } from "motion/react";
 import { adminDeleteComment } from "@/app/admin/actions";
 
@@ -90,6 +91,7 @@ const ExpandableContent = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const [needsTruncation, setNeedsTruncation] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const safeContent = useMemo(() => sanitizeCommentHtml(content), [content]);
 
   useEffect(() => {
     if (
@@ -122,7 +124,7 @@ const ExpandableContent = ({
         <div
           ref={contentRef}
           className="prose dark:prose-invert prose-sm max-w-none text-foreground/95 leading-relaxed prose-ul:list-disc prose-ol:list-decimal prose-ul:ml-4 prose-ol:ml-4 prose-p:my-1.5 prose-img:m-0 prose-img:rounded-xl"
-          dangerouslySetInnerHTML={{ __html: content }}
+          dangerouslySetInnerHTML={{ __html: safeContent }}
         />
       </motion.div>
 
@@ -558,7 +560,9 @@ export default function CommentSection({
                 </div>
                 <div
                   className="prose dark:prose-invert prose-sm max-w-none text-foreground/80"
-                  dangerouslySetInnerHTML={{ __html: pendingComment.content }}
+                  dangerouslySetInnerHTML={{
+                    __html: sanitizeCommentHtml(pendingComment.content),
+                  }}
                 />
               </div>
             </motion.div>

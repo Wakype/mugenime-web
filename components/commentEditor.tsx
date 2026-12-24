@@ -43,6 +43,7 @@ import {
   EyeOff,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { COMMENT_CLASSES } from "@/lib/sanitizeComment";
 import { useRef, useState } from "react";
 
 declare module "@tiptap/react" {
@@ -88,8 +89,7 @@ const MentionTag = Node.create({
       "span",
       mergeAttributes(HTMLAttributes, {
         "data-mention": "true",
-        class:
-          "bg-primary/15 text-primary border border-primary/20 px-1.5 py-0.5 rounded-md font-bold mr-1 inline-block select-none pointer-events-none",
+        class: COMMENT_CLASSES.mention,
         contenteditable: "false", // Mencegah teks di dalam tag bisa diedit
       }),
       HTMLAttributes.label,
@@ -114,7 +114,7 @@ const Spoiler = Mark.create({
       "span",
       mergeAttributes(HTMLAttributes, {
         "data-spoiler": "true",
-        class: "spoiler-text",
+        class: COMMENT_CLASSES.spoiler,
       }),
       0,
     ];
@@ -142,15 +142,13 @@ const UCImage = ImageExtension.extend({
     return [
       "span",
       {
-        class:
-          "uc-image-wrapper relative inline-block group cursor-zoom-in my-1 align-top w-max max-w-full after:content-[attr(data-label)] after:absolute after:bottom-2 after:left-2 after:bg-black/80 after:text-white after:text-[10px] after:font-bold after:px-2 after:py-1 after:rounded after:pointer-events-none after:opacity-0 hover:after:opacity-100 after:transition-opacity",
+        class: COMMENT_CLASSES.imageWrapper,
         "data-label": "Original Size",
       },
       [
         "img",
         mergeAttributes(HTMLAttributes, {
-          class:
-            "uc-image max-h-[250px] w-auto rounded-lg object-contain transition-all duration-300 m-0 block",
+          class: COMMENT_CLASSES.image,
         }),
       ],
     ];

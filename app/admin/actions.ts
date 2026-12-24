@@ -23,6 +23,24 @@ function getAdminClient() {
 }
 
 export async function adminDeleteComment(commentId: string) {
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore);
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "Unauthorized" };
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (!profile || !["admin", "superadmin"].includes(profile.role)) {
+    return { error: "Hanya Admin yang dapat menghapus komentar ini." };
+  }
+
   const supabaseAdmin = getAdminClient();
 
   // Cek apakah komentar ini punya balasan (child comments)

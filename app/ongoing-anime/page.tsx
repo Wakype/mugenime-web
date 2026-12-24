@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchAnime } from "@/lib/api";
 import { OngoingResponse } from "@/lib/types";
 import { Separator } from "@/components/ui/separator";
@@ -6,6 +7,12 @@ import OngoingCard from "@/components/ongoingCard";
 import Pagination from "@/components/pagination";
 
 export const revalidate = 1800;
+
+export const metadata: Metadata = {
+  title: "Anime Ongoing Sub Indo Terbaru - Mugenime",
+  description:
+    "Daftar anime ongoing subtitle Indonesia yang sedang tayang musim ini. Pantau dan tonton episode terbarunya di Mugenime.",
+};
 
 interface PageProps {
   searchParams: Promise<{ page?: string }>;

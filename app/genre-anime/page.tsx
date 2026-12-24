@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { GenreClient } from "@/components/genreClient";
 import { fetchAnime } from "@/lib/api";
 import { GenreListResponse, GenreDetailResponse } from "@/lib/types";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: "Daftar Genre Anime Sub Indo - Mugenime",
+  description:
+    "Jelajahi anime subtitle Indonesia berdasarkan genre, mulai dari action, romance, dan comedy hingga fantasy.",
+};
 
 interface PageProps {
   searchParams: Promise<{ genre?: string; page?: string }>;

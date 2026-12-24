@@ -22,10 +22,6 @@ export default function AnimeCard({
     anime.poster !== "null" &&
     anime.poster.startsWith("http");
 
-  // const imageUrl = isValidPoster
-  //   ? `/api/image-proxy?url=${encodeURIComponent(anime.poster)}`
-  //   : "";
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}

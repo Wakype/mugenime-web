@@ -33,10 +33,6 @@ export default function ScheduleCard({
     anime.poster !== "null" &&
     anime.poster.startsWith("http");
 
-  const imageUrl = isValidPoster
-    ? `/api/image-proxy?url=${encodeURIComponent(anime.poster)}`
-    : "";
-
   const onHover = async (open: boolean) => {
     if (open && !hasFetched && !detail) {
       setLoading(true);

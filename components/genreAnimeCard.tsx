@@ -19,10 +19,6 @@ export default function GenreCard({ anime }: Readonly<{ anime: Anime }>) {
     anime.poster !== "null" &&
     anime.poster.startsWith("http");
 
-  const imageUrl = isValidPoster
-    ? `/api/image-proxy?url=${encodeURIComponent(anime.poster)}`
-    : "";
-
   return (
     <Link href={`/anime/${anime.animeId}`} prefetch={false} className="group block h-full">
       <div className="flex flex-col h-full gap-3">
@@ -31,7 +27,6 @@ export default function GenreCard({ anime }: Readonly<{ anime: Anime }>) {
           {/* IMAGE LAYER */}
           {isValidPoster ? (
             <Image
-              // src={imageUrl}
               src={isValidPoster ? anime.poster : ""}
               alt={anime.title}
               fill

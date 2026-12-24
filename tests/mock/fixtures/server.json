@@ -1,0 +1,12 @@
+{
+ "status": "success",
+ "creator": "Sanka Vollerei",
+ "statusCode": 200,
+ "statusMessage": "OK",
+ "message": "",
+ "ok": true,
+ "data": {
+  "url": "https://player.example/embed"
+ },
+ "pagination": null
+}

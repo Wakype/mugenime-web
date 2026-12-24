@@ -1,0 +1,1728 @@
+{
+ "status": "success",
+ "creator": "Sanka Vollerei",
+ "statusCode": 200,
+ "statusMessage": "OK",
+ "message": "",
+ "ok": true,
+ "data": {
+  "list": [
+   {
+    "startWith": "#",
+    "animeList": [
+     {
+      "title": "#Compass 2.0: Sentou Setsuri Kaiseki System",
+      "animeId": "compass-20-sub-indo",
+      "href": "/anime/anime/compass-20-sub-indo"
+     },
+     {
+      "title": "#Zombie Sagashitemasu On-Going",
+      "animeId": "zombie-saga-sub-indo",
+      "href": "/anime/anime/zombie-saga-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "1",
+    "animeList": [
+     {
+      "title": "100-man no Inochi no Ue ni Ore wa Tatteiru",
+      "animeId": "100-man-no-inochi-sub-indo",
+      "href": "/anime/anime/100-man-no-inochi-sub-indo"
+     },
+     {
+      "title": "100-man no Inochi no Ue ni Ore wa Tatteiru Season 2",
+      "animeId": "100-man-no-inochi-s2-sub-indo",
+      "href": "/anime/anime/100-man-no-inochi-s2-sub-indo"
+     },
+     {
+      "title": "11eyes",
+      "animeId": "1eye-subtitle-indonesia",
+      "href": "/anime/anime/1eye-subtitle-indonesia"
+     },
+     {
+      "title": "12-sai.: Chicchana Mune no Tokimeki",
+      "animeId": "12-sai-chicchana-mune-no-tokimeki",
+      "href": "/anime/anime/12-sai-chicchana-mune-no-tokimeki"
+     },
+     {
+      "title": "16bit Sensation: Another Layer",
+      "animeId": "16bit-layer-sub-indo",
+      "href": "/anime/anime/16bit-layer-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "2",
+    "animeList": [
+     {
+      "title": "2.43: Seiin Koukou Danshi Volley-bu",
+      "animeId": "seiin-koukou-danshi-volley-sub-indo",
+      "href": "/anime/anime/seiin-koukou-danshi-volley-sub-indo"
+     },
+     {
+      "title": "2.5-jigen no Ririsa",
+      "animeId": "2-5-jigen-sub-indo",
+      "href": "/anime/anime/2-5-jigen-sub-indo"
+     },
+     {
+      "title": "22/7",
+      "animeId": "27-sub-indo",
+      "href": "/anime/anime/27-sub-indo"
+     },
+     {
+      "title": "29-sai Dokushin Chuuken Boukensha no Nichijou",
+      "animeId": "29sai-nichijou-sub-indo",
+      "href": "/anime/anime/29sai-nichijou-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "3",
+    "animeList": [
+     {
+      "title": "3-gatsu no Lion",
+      "animeId": "3-gatsu-lion-sub-indo",
+      "href": "/anime/anime/3-gatsu-lion-sub-indo"
+     },
+     {
+      "title": "3-gatsu no Lion Season 2",
+      "animeId": "3-gats-lion-season-2-subtitle-indonesia",
+      "href": "/anime/anime/3-gats-lion-season-2-subtitle-indonesia"
+     },
+     {
+      "title": "3D Kanojo: Real Girl",
+      "animeId": "3d-girl-kanojo-subtitle-indonesia",
+      "href": "/anime/anime/3d-girl-kanojo-subtitle-indonesia"
+     },
+     {
+      "title": "3D Kanojo: Real Girl Season 2",
+      "animeId": "3d-girl-kanojo-season-2-subtitle-indonesia",
+      "href": "/anime/anime/3d-girl-kanojo-season-2-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "4",
+    "animeList": [
+     {
+      "title": "4-nin wa Sorezore Uso wo Tsuku",
+      "animeId": "4nin-tsuku-sub-indo",
+      "href": "/anime/anime/4nin-tsuku-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "8",
+    "animeList": [
+     {
+      "title": "86",
+      "animeId": "86-sub-indo",
+      "href": "/anime/anime/86-sub-indo"
+     },
+     {
+      "title": "86 Season 2",
+      "animeId": "86-season-2-sub-indo",
+      "href": "/anime/anime/86-season-2-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "9",
+    "animeList": [
+     {
+      "title": "91 Days",
+      "animeId": "91-days-subtitle-indonesia",
+      "href": "/anime/anime/91-days-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "A",
+    "animeList": [
+     {
+      "title": "A-Channel",
+      "animeId": "channel-subtitle-indonesia",
+      "href": "/anime/anime/channel-subtitle-indonesia"
+     },
+     {
+      "title": "A-Rank Party wo Ridatsu shita Ore wa",
+      "animeId": "a-rank-party-sub-indo",
+      "href": "/anime/anime/a-rank-party-sub-indo"
+     },
+     {
+      "title": "AICO Incarnation",
+      "animeId": "aico-incarnation-subtitle-indonesia",
+      "href": "/anime/anime/aico-incarnation-subtitle-indonesia"
+     },
+     {
+      "title": "Absolute Duo",
+      "animeId": "absol-duo-subtitle-indonesia",
+      "href": "/anime/anime/absol-duo-subtitle-indonesia"
+     },
+     {
+      "title": "ACCA: 13-ku Kansatsu-ka",
+      "animeId": "acca-13-kansatsu-subtitle-indonesia",
+      "href": "/anime/anime/acca-13-kansatsu-subtitle-indonesia"
+     },
+     {
+      "title": "Accel World",
+      "animeId": "acl-world-sub-indo",
+      "href": "/anime/anime/acl-world-sub-indo"
+     },
+     {
+      "title": "Acchi Kocchi",
+      "animeId": "acchi-no-kocchi-subtitle-indonesia",
+      "href": "/anime/anime/acchi-no-kocchi-subtitle-indonesia"
+     },
+     {
+      "title": "Acro Trip",
+      "animeId": "acrotrip-sub-indo",
+      "href": "/anime/anime/acrotrip-sub-indo"
+     },
+     {
+      "title": "Adachi to Shimamura",
+      "animeId": "adachi-shimamura-sub-indo",
+      "href": "/anime/anime/adachi-shimamura-sub-indo"
+     },
+     {
+      "title": "Aharen-san wa Hakarenai",
+      "animeId": "aharen-sub-indo",
+      "href": "/anime/anime/aharen-sub-indo"
+     },
+     {
+      "title": "Aharen-san wa Hakarenai Season 2",
+      "animeId": "aharen-s2-sub-indo",
+      "href": "/anime/anime/aharen-s2-sub-indo"
+     },
+     {
+      "title": "Ahiru no Sora",
+      "animeId": "ahn-sora-sub-indo",
+      "href": "/anime/anime/ahn-sora-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "B",
+    "animeList": [
+     {
+      "title": "B-gata H-kei",
+      "animeId": "b-gata-h-kei-subtitle-indonesia",
+      "href": "/anime/anime/b-gata-h-kei-subtitle-indonesia"
+     },
+     {
+      "title": "Babylon",
+      "animeId": "bylon-sub-indo",
+      "href": "/anime/anime/bylon-sub-indo"
+     },
+     {
+      "title": "Baccano!",
+      "animeId": "bacno-subtitle-indonesia",
+      "href": "/anime/anime/bacno-subtitle-indonesia"
+     },
+     {
+      "title": "Back Arrow",
+      "animeId": "back-arr-sub-indo",
+      "href": "/anime/anime/back-arr-sub-indo"
+     },
+     {
+      "title": "Back Street Girls: Gokudolls",
+      "animeId": "back-girls-the-gokudoll-subtitle-indonesia",
+      "href": "/anime/anime/back-girls-the-gokudoll-subtitle-indonesia"
+     },
+     {
+      "title": "Bad Girl",
+      "animeId": "bad-girl-sub-indo",
+      "href": "/anime/anime/bad-girl-sub-indo"
+     },
+     {
+      "title": "Baka to Test to Shoukanjuu",
+      "animeId": "baka-to-test-to-shoukanjuu-subtitle-indonesia",
+      "href": "/anime/anime/baka-to-test-to-shoukanjuu-subtitle-indonesia"
+     },
+     {
+      "title": "Baka to Test to Shoukanjuu Season 2",
+      "animeId": "baka-to-test-to-shoukanjuu-ni-subtitle-indonesia",
+      "href": "/anime/anime/baka-to-test-to-shoukanjuu-ni-subtitle-indonesia"
+     },
+     {
+      "title": "Bakemonogatari",
+      "animeId": "bakegatari-subtitle-indonesia",
+      "href": "/anime/anime/bakegatari-subtitle-indonesia"
+     },
+     {
+      "title": "Baki",
+      "animeId": "baki-subtitle-indonesia",
+      "href": "/anime/anime/baki-subtitle-indonesia"
+     },
+     {
+      "title": "Bakuman",
+      "animeId": "bakumn-sub-indo",
+      "href": "/anime/anime/bakumn-sub-indo"
+     },
+     {
+      "title": "Bakuman Season 2",
+      "animeId": "bakumn-season-2-sub-indo",
+      "href": "/anime/anime/bakumn-season-2-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "C",
+    "animeList": [
+     {
+      "title": "C3",
+      "animeId": "c3-subtitle-indonesia",
+      "href": "/anime/anime/c3-subtitle-indonesia"
+     },
+     {
+      "title": "Caligula",
+      "animeId": "caligula-subtitle-indonesia",
+      "href": "/anime/anime/caligula-subtitle-indonesia"
+     },
+     {
+      "title": "Campione",
+      "animeId": "cmpione-subtitle-indonesia",
+      "href": "/anime/anime/cmpione-subtitle-indonesia"
+     },
+     {
+      "title": "Canaan",
+      "animeId": "canan-subtitle-indonesia",
+      "href": "/anime/anime/canan-subtitle-indonesia"
+     },
+     {
+      "title": "Captain Tsubasa Season 2: Junior Youth-hen",
+      "animeId": "captain-tsubasa-s2-sub-indo",
+      "href": "/anime/anime/captain-tsubasa-s2-sub-indo"
+     },
+     {
+      "title": "Carole & Tuesday",
+      "animeId": "carol-tusday-sub-indo",
+      "href": "/anime/anime/carol-tusday-sub-indo"
+     },
+     {
+      "title": "Centaur no Nayami",
+      "animeId": "centaur-nayami-sub-indo",
+      "href": "/anime/anime/centaur-nayami-sub-indo"
+     },
+     {
+      "title": "Chain Chronicle",
+      "animeId": "charonicle-sub-indo",
+      "href": "/anime/anime/charonicle-sub-indo"
+     },
+     {
+      "title": "Chainsaw Man",
+      "animeId": "chaisaw-sub-indo",
+      "href": "/anime/anime/chaisaw-sub-indo"
+     },
+     {
+      "title": "Champignon no Majo",
+      "animeId": "champignon-majo-sub-indo",
+      "href": "/anime/anime/champignon-majo-sub-indo"
+     },
+     {
+      "title": "Chanto Suenai Kyuuketsuki-chan On-Going",
+      "animeId": "chanto-suenai-kyuuketsuki-sub-indo",
+      "href": "/anime/anime/chanto-suenai-kyuuketsuki-sub-indo"
+     },
+     {
+      "title": "Charlotte",
+      "animeId": "charlot-subtitle-indonesia",
+      "href": "/anime/anime/charlot-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "D",
+    "animeList": [
+     {
+      "title": "D_Cide Traumerei the Animation",
+      "animeId": "dcide-sub-indo",
+      "href": "/anime/anime/dcide-sub-indo"
+     },
+     {
+      "title": "D-Frag!",
+      "animeId": "dafrog-sub-indo",
+      "href": "/anime/anime/dafrog-sub-indo"
+     },
+     {
+      "title": "Dagashi Kashi",
+      "animeId": "dagashi-subtitle-indonesia",
+      "href": "/anime/anime/dagashi-subtitle-indonesia"
+     },
+     {
+      "title": "Dagashi Kashi Season 2",
+      "animeId": "dagashi-season-2-subtitle-indonesia",
+      "href": "/anime/anime/dagashi-season-2-subtitle-indonesia"
+     },
+     {
+      "title": "Daitoshokan no Hitsujikai",
+      "animeId": "daitoshokan-no-hitsujikai-subtitle-indonesia",
+      "href": "/anime/anime/daitoshokan-no-hitsujikai-subtitle-indonesia"
+     },
+     {
+      "title": "Dakara Boku wa H ga Dekinai",
+      "animeId": "dakara-boku-wa-dekinai-subtitle-indonesia",
+      "href": "/anime/anime/dakara-boku-wa-dekinai-subtitle-indonesia"
+     },
+     {
+      "title": "Dance Dance Danseur",
+      "animeId": "dance-danseur-sub-indo",
+      "href": "/anime/anime/dance-danseur-sub-indo"
+     },
+     {
+      "title": "Dandadan",
+      "animeId": "dandan-sub-indo",
+      "href": "/anime/anime/dandan-sub-indo"
+     },
+     {
+      "title": "Dandadan Season 2",
+      "animeId": "dandan-s2-sub-indo",
+      "href": "/anime/anime/dandan-s2-sub-indo"
+     },
+     {
+      "title": "Danganronpa 3: Mirai-hen",
+      "animeId": "dangronpa-mirai-sub-indo",
+      "href": "/anime/anime/dangronpa-mirai-sub-indo"
+     },
+     {
+      "title": "Danganronpa 3: Zetsubou-hen",
+      "animeId": "dangronpa-zetsubou-sub-indo",
+      "href": "/anime/anime/dangronpa-zetsubou-sub-indo"
+     },
+     {
+      "title": "Danganronpa: The Animation",
+      "animeId": "dangronpa-subtitle-indonesia",
+      "href": "/anime/anime/dangronpa-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "E",
+    "animeList": [
+     {
+      "title": "Edens Zero",
+      "animeId": "ede-zero-sub-indo",
+      "href": "/anime/anime/ede-zero-sub-indo"
+     },
+     {
+      "title": "Edens Zero Season 2",
+      "animeId": "ede-zero-s2-sub-indo",
+      "href": "/anime/anime/ede-zero-s2-sub-indo"
+     },
+     {
+      "title": "Edomae Elf",
+      "animeId": "edo-elf-sub-indo",
+      "href": "/anime/anime/edo-elf-sub-indo"
+     },
+     {
+      "title": "Egao no Daika",
+      "animeId": "egao-dika-subtitle-indonesia",
+      "href": "/anime/anime/egao-dika-subtitle-indonesia"
+     },
+     {
+      "title": "Egao no Taenai Shokuba desu. On-Going",
+      "animeId": "egao-taenai-shokuba-desu-sub-indo",
+      "href": "/anime/anime/egao-taenai-shokuba-desu-sub-indo"
+     },
+     {
+      "title": "Eiyuu Kyoushitsu",
+      "animeId": "eiyu-kyoushitsu-sub-indo",
+      "href": "/anime/anime/eiyu-kyoushitsu-sub-indo"
+     },
+     {
+      "title": "Eiyuuou, Bu wo Kiwameru Tame Tenseisu",
+      "animeId": "eiyu-tenseisu-sub-indo",
+      "href": "/anime/anime/eiyu-tenseisu-sub-indo"
+     },
+     {
+      "title": "Eizouken ni wa Te wo Dasu na!",
+      "animeId": "eizouken-sub-indo",
+      "href": "/anime/anime/eizouken-sub-indo"
+     },
+     {
+      "title": "Elfen Lied",
+      "animeId": "elf-lie-sub-indo",
+      "href": "/anime/anime/elf-lie-sub-indo"
+     },
+     {
+      "title": "Endride",
+      "animeId": "edride-subtitle-indonesia",
+      "href": "/anime/anime/edride-subtitle-indonesia"
+     },
+     {
+      "title": "Endro~!",
+      "animeId": "edro-sub-indo",
+      "href": "/anime/anime/edro-sub-indo"
+     },
+     {
+      "title": "Enen no Shouboutai",
+      "animeId": "enen-shouboutai-sub-indo",
+      "href": "/anime/anime/enen-shouboutai-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "F",
+    "animeList": [
+     {
+      "title": "Fairy Gone",
+      "animeId": "fgnry-sub-indo",
+      "href": "/anime/anime/fgnry-sub-indo"
+     },
+     {
+      "title": "Fairy Gone Season 2",
+      "animeId": "fgnry-s2-sub-indo",
+      "href": "/anime/anime/fgnry-s2-sub-indo"
+     },
+     {
+      "title": "Fairy Tail",
+      "animeId": "ftail-sub-indo",
+      "href": "/anime/anime/ftail-sub-indo"
+     },
+     {
+      "title": "Fairy Tail: 100 Years Quest",
+      "animeId": "fairy-tail-100-quest-sub-indo",
+      "href": "/anime/anime/fairy-tail-100-quest-sub-indo"
+     },
+     {
+      "title": "Fairy Tail Season 3",
+      "animeId": "ftfs-sub-indo",
+      "href": "/anime/anime/ftfs-sub-indo"
+     },
+     {
+      "title": "Fantasy Bishoujo Juniku Ojisan to",
+      "animeId": "fantasy-ojisan-sub-indo",
+      "href": "/anime/anime/fantasy-ojisan-sub-indo"
+     },
+     {
+      "title": "Farmagia",
+      "animeId": "farmagia-sub-indo",
+      "href": "/anime/anime/farmagia-sub-indo"
+     },
+     {
+      "title": "Fate Apocrypha",
+      "animeId": "fat-apocrypa-subtitle-indonesia",
+      "href": "/anime/anime/fat-apocrypa-subtitle-indonesia"
+     },
+     {
+      "title": "Fate/Grand Order: Zettai Majuu Sensen Babylonia",
+      "animeId": "fgo-zettai-babylonia-sub-indo",
+      "href": "/anime/anime/fgo-zettai-babylonia-sub-indo"
+     },
+     {
+      "title": "Fate/kaleid liner Prisma Illya Season 3",
+      "animeId": "ft-prisma-ilya-2wei-herz-sub-indo",
+      "href": "/anime/anime/ft-prisma-ilya-2wei-herz-sub-indo"
+     },
+     {
+      "title": "Fate/Kaleid Liner Prisma Illya Season 2",
+      "animeId": "ft-prisma-ilya-2wei-sub-indo",
+      "href": "/anime/anime/ft-prisma-ilya-2wei-sub-indo"
+     },
+     {
+      "title": "Fate/kaleid liner Prisma Illya",
+      "animeId": "fate-prisma-illya-subtitle-indonesia",
+      "href": "/anime/anime/fate-prisma-illya-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "G",
+    "animeList": [
+     {
+      "title": "Gabriel DropOut",
+      "animeId": "gabril-drout-subtitle-indonesia",
+      "href": "/anime/anime/gabril-drout-subtitle-indonesia"
+     },
+     {
+      "title": "Gachiakuta",
+      "animeId": "gachiakuta-sub-indo",
+      "href": "/anime/anime/gachiakuta-sub-indo"
+     },
+     {
+      "title": "Gaikotsu Kishi-sama, Tadaima Isekai e Odekakechuu",
+      "animeId": "gaikotsu-kishi-sub-indo",
+      "href": "/anime/anime/gaikotsu-kishi-sub-indo"
+     },
+     {
+      "title": "Gaikotsu Kishi-sama, Tadaima Isekai e Odekakechuu Season 2 On-Going",
+      "animeId": "gaikotsu-kishi-s2-sub-indo",
+      "href": "/anime/anime/gaikotsu-kishi-s2-sub-indo"
+     },
+     {
+      "title": "Gakkou Gurashi!",
+      "animeId": "gakkougurashi-subtitle-indonesia",
+      "href": "/anime/anime/gakkougurashi-subtitle-indonesia"
+     },
+     {
+      "title": "Gakuen Babysitters",
+      "animeId": "gaku-babysitters-subtitle-indonesia",
+      "href": "/anime/anime/gaku-babysitters-subtitle-indonesia"
+     },
+     {
+      "title": "Gakuen Basara",
+      "animeId": "gakuen-the-basara-subtitle-indonesia",
+      "href": "/anime/anime/gakuen-the-basara-subtitle-indonesia"
+     },
+     {
+      "title": "Gakusen Toshi Asterisk",
+      "animeId": "gakusen-toshi-subtitle-indonesia",
+      "href": "/anime/anime/gakusen-toshi-subtitle-indonesia"
+     },
+     {
+      "title": "Gakusen Toshi Asterisk Season 2",
+      "animeId": "gakusen-toshi-season-2-subtitle-indonesia",
+      "href": "/anime/anime/gakusen-toshi-season-2-subtitle-indonesia"
+     },
+     {
+      "title": "Gal to Kyouryuu",
+      "animeId": "gal-kyouryuu-sub-indo",
+      "href": "/anime/anime/gal-kyouryuu-sub-indo"
+     },
+     {
+      "title": "Game Center Shoujo to Ibunka Kouryuu",
+      "animeId": "game-center-shoujo-ibunka-kouryuu-sub-indo",
+      "href": "/anime/anime/game-center-shoujo-ibunka-kouryuu-sub-indo"
+     },
+     {
+      "title": "Gamers!",
+      "animeId": "gamers-subtitle-indonesia",
+      "href": "/anime/anime/gamers-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "H",
+    "animeList": [
+     {
+      "title": "Hachi-nan tte Sore wa Nai deshou!",
+      "animeId": "hachi-nan-tte-sub-indo",
+      "href": "/anime/anime/hachi-nan-tte-sub-indo"
+     },
+     {
+      "title": "Hachigatsu no Cinderella Nine",
+      "animeId": "hachi-cinderella-sub-indo",
+      "href": "/anime/anime/hachi-cinderella-sub-indo"
+     },
+     {
+      "title": "Hagure Yuusha no Aesthetica",
+      "animeId": "hagure-yuusha-sub-indo",
+      "href": "/anime/anime/hagure-yuusha-sub-indo"
+     },
+     {
+      "title": "Hai to Gensou no Grimgar",
+      "animeId": "hai-gensou-no-grimgar-subtitle-indonesia",
+      "href": "/anime/anime/hai-gensou-no-grimgar-subtitle-indonesia"
+     },
+     {
+      "title": "Haibara-kun no Tsuyokute Seishun New Game",
+      "animeId": "haibara-tsuyokute-seishun-new-game-sub-indo",
+      "href": "/anime/anime/haibara-tsuyokute-seishun-new-game-sub-indo"
+     },
+     {
+      "title": "Haikyuu!!",
+      "animeId": "hkyu-sub-indo",
+      "href": "/anime/anime/hkyu-sub-indo"
+     },
+     {
+      "title": "Haikyuu!! Season 2",
+      "animeId": "hky-season-2-sub-indo",
+      "href": "/anime/anime/hky-season-2-sub-indo"
+     },
+     {
+      "title": "Haikyuu!! Season 3",
+      "animeId": "hky-season-3-sub-indo",
+      "href": "/anime/anime/hky-season-3-sub-indo"
+     },
+     {
+      "title": "Haikyuu Season 4",
+      "animeId": "hky-s4-sub-indo",
+      "href": "/anime/anime/hky-s4-sub-indo"
+     },
+     {
+      "title": "Haiyore! Nyaruko-san",
+      "animeId": "hiyre-nyaruko-sub-indo",
+      "href": "/anime/anime/hiyre-nyaruko-sub-indo"
+     },
+     {
+      "title": "Haiyore! Nyaruko-san Season 2",
+      "animeId": "hiyre-nyaruko-season-2-sub-indo",
+      "href": "/anime/anime/hiyre-nyaruko-season-2-sub-indo"
+     },
+     {
+      "title": "Hajimete no Gal",
+      "animeId": "hajimete-gal-subtitle-indonesia",
+      "href": "/anime/anime/hajimete-gal-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "I",
+    "animeList": [
+     {
+      "title": "Ichiban Ushiro no Daimaou",
+      "animeId": "ichiban-ushiro-daimaou-sub-indo",
+      "href": "/anime/anime/ichiban-ushiro-daimaou-sub-indo"
+     },
+     {
+      "title": "Ichigo Mashimaro",
+      "animeId": "ichigo-mashiro-sub-indo",
+      "href": "/anime/anime/ichigo-mashiro-sub-indo"
+     },
+     {
+      "title": "Ichijouma Mankitsugurashi! On-Going",
+      "animeId": "ichijouma-mankitsugurashi-sub-indo",
+      "href": "/anime/anime/ichijouma-mankitsugurashi-sub-indo"
+     },
+     {
+      "title": "ID:Invaded",
+      "animeId": "invade-sub-indo",
+      "href": "/anime/anime/invade-sub-indo"
+     },
+     {
+      "title": "Ijiranaide, Nagatoro-san",
+      "animeId": "ijrnaide-ngtr-sub-indo",
+      "href": "/anime/anime/ijrnaide-ngtr-sub-indo"
+     },
+     {
+      "title": "Ijiranaide, Nagatoro-san Season 2",
+      "animeId": "nagatoro-s2-sub-indo",
+      "href": "/anime/anime/nagatoro-s2-sub-indo"
+     },
+     {
+      "title": "Ikebukuro West Gate Park",
+      "animeId": "ikebukuro-gate-park-sub-indo",
+      "href": "/anime/anime/ikebukuro-gate-park-sub-indo"
+     },
+     {
+      "title": "Ikenaikyo",
+      "animeId": "ikenaikyo-sub-indo",
+      "href": "/anime/anime/ikenaikyo-sub-indo"
+     },
+     {
+      "title": "Ikoku Nikki On-Going",
+      "animeId": "ikoku-nikki-sub-indo",
+      "href": "/anime/anime/ikoku-nikki-sub-indo"
+     },
+     {
+      "title": "ImoCho",
+      "animeId": "choimo-subtitle-indonesia",
+      "href": "/anime/anime/choimo-subtitle-indonesia"
+     },
+     {
+      "title": "Imouto sae Ireba Ii",
+      "animeId": "imouto-sae-ireba-subtitle-indonesia",
+      "href": "/anime/anime/imouto-sae-ireba-subtitle-indonesia"
+     },
+     {
+      "title": "Inari, Konkon, Koi Iroha.",
+      "animeId": "inari-iroha-subtitle-indonesia",
+      "href": "/anime/anime/inari-iroha-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "J",
+    "animeList": [
+     {
+      "title": "Jahy-sama wa Kujikenai!",
+      "animeId": "jahy-sama-kujikenai-sub-indo",
+      "href": "/anime/anime/jahy-sama-kujikenai-sub-indo"
+     },
+     {
+      "title": "Jaku-Chara Tomozaki-kun",
+      "animeId": "jaku-tomozaki-kun-sub-indo",
+      "href": "/anime/anime/jaku-tomozaki-kun-sub-indo"
+     },
+     {
+      "title": "Jaku-Chara Tomozaki-kun Season 2",
+      "animeId": "jaku-tomozaki-kun-s2-sub-indo",
+      "href": "/anime/anime/jaku-tomozaki-kun-s2-sub-indo"
+     },
+     {
+      "title": "Jibaku Shounen Hanako-kun",
+      "animeId": "jibaku-hanako-kun-sub-indo",
+      "href": "/anime/anime/jibaku-hanako-kun-sub-indo"
+     },
+     {
+      "title": "Jibaku Shounen Hanako-kun Season 2",
+      "animeId": "jibaku-hanako-kun-s2-sub-indo",
+      "href": "/anime/anime/jibaku-hanako-kun-s2-sub-indo"
+     },
+     {
+      "title": "Jibaku Shounen Hanako-kun Season 2 Part 2",
+      "animeId": "jibaku-shounen-hanako-kun-2-part-2-sub-indo",
+      "href": "/anime/anime/jibaku-shounen-hanako-kun-2-part-2-sub-indo"
+     },
+     {
+      "title": "Jidou Hanbaiki ni Umarekawatta Ore wa Meikyuu wo Samayou",
+      "animeId": "vending-machine-sub-indo",
+      "href": "/anime/anime/vending-machine-sub-indo"
+     },
+     {
+      "title": "Jidou Hanbaiki ni Umarekawatta Ore wa Meikyuu wo Samayou Season 2",
+      "animeId": "vending-machine-s2-sub-indo",
+      "href": "/anime/anime/vending-machine-s2-sub-indo"
+     },
+     {
+      "title": "Jidou Hanbaiki ni Umarekawatta Ore wa Meikyuu wo Samayou Season 3",
+      "animeId": "vending-machine-s3-sub-indo",
+      "href": "/anime/anime/vending-machine-s3-sub-indo"
+     },
+     {
+      "title": "Jigoku Sensei Nube",
+      "animeId": "jigoku-sensei-2025-sub-indo",
+      "href": "/anime/anime/jigoku-sensei-2025-sub-indo"
+     },
+     {
+      "title": "Jigoku Sensei Nube (2025) Part 2 On-Going",
+      "animeId": "jigoku-sensei-2025-part-2-sub-indo",
+      "href": "/anime/anime/jigoku-sensei-2025-part-2-sub-indo"
+     },
+     {
+      "title": "Jigoku Shoujo",
+      "animeId": "jigo-shoujo-sub-indo",
+      "href": "/anime/anime/jigo-shoujo-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "K",
+    "animeList": [
+     {
+      "title": "K-On!",
+      "animeId": "k-n-subtitle-indonesia",
+      "href": "/anime/anime/k-n-subtitle-indonesia"
+     },
+     {
+      "title": "K-On! Season 2",
+      "animeId": "k-n-season-2-subtitle-indonesia",
+      "href": "/anime/anime/k-n-season-2-subtitle-indonesia"
+     },
+     {
+      "title": "K-Project",
+      "animeId": "k-sub-indo",
+      "href": "/anime/anime/k-sub-indo"
+     },
+     {
+      "title": "K Season 2",
+      "animeId": "k-season-2-sub-indo",
+      "href": "/anime/anime/k-season-2-sub-indo"
+     },
+     {
+      "title": "Kabukichou Sherlock",
+      "animeId": "kabuki-sherlock-sub-indo",
+      "href": "/anime/anime/kabuki-sherlock-sub-indo"
+     },
+     {
+      "title": "Kabukimonogatari",
+      "animeId": "kabukimonogatari-mayoi-jianshi-subtitle-indonesia",
+      "href": "/anime/anime/kabukimonogatari-mayoi-jianshi-subtitle-indonesia"
+     },
+     {
+      "title": "Kabushikigaisha Magi-Lumiere",
+      "animeId": "kabushikigaisha-lumiere-sub-indo",
+      "href": "/anime/anime/kabushikigaisha-lumiere-sub-indo"
+     },
+     {
+      "title": "Kage no Jitsuryokusha ni Naritakute!",
+      "animeId": "kage-jitsuryokusha-sub-indo",
+      "href": "/anime/anime/kage-jitsuryokusha-sub-indo"
+     },
+     {
+      "title": "Kage no Jitsuryokusha ni Naritakute! Season 2",
+      "animeId": "kage-jitsuryokusha-s2-sub-indo",
+      "href": "/anime/anime/kage-jitsuryokusha-s2-sub-indo"
+     },
+     {
+      "title": "Kageki Shoujo!!",
+      "animeId": "kgeki-sub-indo",
+      "href": "/anime/anime/kgeki-sub-indo"
+     },
+     {
+      "title": "Kaguya-sama wa Kokurasetai",
+      "animeId": "kaguya-sama-kokurasetai-subtitle-indonesia",
+      "href": "/anime/anime/kaguya-sama-kokurasetai-subtitle-indonesia"
+     },
+     {
+      "title": "Kaguya-sama wa Kokurasetai Season 2",
+      "animeId": "kaguya-sama-kokurasetai-season-2-sub-indo",
+      "href": "/anime/anime/kaguya-sama-kokurasetai-season-2-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "L",
+    "animeList": [
+     {
+      "title": "Lapis Re:LiGHTs",
+      "animeId": "re-lights-sub-indo",
+      "href": "/anime/anime/re-lights-sub-indo"
+     },
+     {
+      "title": "Last Period",
+      "animeId": "last-the-period-owarinaki-monogatari-subtitle-indonesia",
+      "href": "/anime/anime/last-the-period-owarinaki-monogatari-subtitle-indonesia"
+     },
+     {
+      "title": "Lastame",
+      "animeId": "lastame-sub-indo",
+      "href": "/anime/anime/lastame-sub-indo"
+     },
+     {
+      "title": "Lastame Season 2",
+      "animeId": "lastame-s2-sub-indo",
+      "href": "/anime/anime/lastame-s2-sub-indo"
+     },
+     {
+      "title": "Lazarus",
+      "animeId": "lazarus-sub-indo",
+      "href": "/anime/anime/lazarus-sub-indo"
+     },
+     {
+      "title": "Leadale no Daichi nite",
+      "animeId": "leadale-sub-indo",
+      "href": "/anime/anime/leadale-sub-indo"
+     },
+     {
+      "title": "Let's Play: Quest-darake no My Life",
+      "animeId": "lets-play-quest-my-life-sub-indo",
+      "href": "/anime/anime/lets-play-quest-my-life-sub-indo"
+     },
+     {
+      "title": "Level 1 dakedo Unique Skill de Saikyou desu",
+      "animeId": "lv1-unique-skill-sub-indo",
+      "href": "/anime/anime/lv1-unique-skill-sub-indo"
+     },
+     {
+      "title": "Liar Game On-Going",
+      "animeId": "liar-game-sub-indo",
+      "href": "/anime/anime/liar-game-sub-indo"
+     },
+     {
+      "title": "Liar Liar",
+      "animeId": "liarl-sub-indo",
+      "href": "/anime/anime/liarl-sub-indo"
+     },
+     {
+      "title": "Listeners",
+      "animeId": "listen-sub-indo",
+      "href": "/anime/anime/listen-sub-indo"
+     },
+     {
+      "title": "Little Busters!",
+      "animeId": "littbuster-subtitle-indonesia",
+      "href": "/anime/anime/littbuster-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "M",
+    "animeList": [
+     {
+      "title": "Machikado Mazoku",
+      "animeId": "machikado-mazo-sub-indo",
+      "href": "/anime/anime/machikado-mazo-sub-indo"
+     },
+     {
+      "title": "Machikado Mazoku Season 2",
+      "animeId": "machikado-mazo-s2-sub-indo",
+      "href": "/anime/anime/machikado-mazo-s2-sub-indo"
+     },
+     {
+      "title": "Machine-Doll wa Kizutsukanai",
+      "animeId": "machine-doll-wa-kizutsukanai-subtitle-indonesia",
+      "href": "/anime/anime/machine-doll-wa-kizutsukanai-subtitle-indonesia"
+     },
+     {
+      "title": "Madan no Ou to Vanadis",
+      "animeId": "madan-vanadis-subtitle-indonesia",
+      "href": "/anime/anime/madan-vanadis-subtitle-indonesia"
+     },
+     {
+      "title": "Made in Abyss",
+      "animeId": "made-abyss-subtitle-indonesia",
+      "href": "/anime/anime/made-abyss-subtitle-indonesia"
+     },
+     {
+      "title": "Made in Abyss Season 2",
+      "animeId": "made-abyss-season-2-sub-indo",
+      "href": "/anime/anime/made-abyss-season-2-sub-indo"
+     },
+     {
+      "title": "Madougushi Dahliya wa Utsumukanai",
+      "animeId": "madougushi-dahliya-utsumukanai-sub-indo",
+      "href": "/anime/anime/madougushi-dahliya-utsumukanai-sub-indo"
+     },
+     {
+      "title": "Maebashi Witches",
+      "animeId": "maebashi-witches-sub-indo",
+      "href": "/anime/anime/maebashi-witches-sub-indo"
+     },
+     {
+      "title": "Magi: Sinbad no Bouken",
+      "animeId": "magi-sinbad-bouken-sub-indo",
+      "href": "/anime/anime/magi-sinbad-bouken-sub-indo"
+     },
+     {
+      "title": "Magi: The Kingdom of Magic",
+      "animeId": "magi-kingdom-of-magic-subtitle-indonesia",
+      "href": "/anime/anime/magi-kingdom-of-magic-subtitle-indonesia"
+     },
+     {
+      "title": "Magi: The Labyrinth of Magic",
+      "animeId": "magi-labyrinth-of-magic-subtitle-indonesia",
+      "href": "/anime/anime/magi-labyrinth-of-magic-subtitle-indonesia"
+     },
+     {
+      "title": "Magia Record",
+      "animeId": "magia-no-record-sub-indo",
+      "href": "/anime/anime/magia-no-record-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "N",
+    "animeList": [
+     {
+      "title": "Na Nare Hana Nare",
+      "animeId": "nare-hana-sub-indo",
+      "href": "/anime/anime/nare-hana-sub-indo"
+     },
+     {
+      "title": "Nageki no Bourei wa Intai shitai",
+      "animeId": "nageki-bourei-intai-shitai-sub-indo",
+      "href": "/anime/anime/nageki-bourei-intai-shitai-sub-indo"
+     },
+     {
+      "title": "Nageki no Bourei wa Intai shitai Season 2",
+      "animeId": "ageki-bourei-intai-shitai-s2-sub-indo",
+      "href": "/anime/anime/ageki-bourei-intai-shitai-s2-sub-indo"
+     },
+     {
+      "title": "Nagi no Asukara",
+      "animeId": "nagi-no-asukara-subtitle-indonesia",
+      "href": "/anime/anime/nagi-no-asukara-subtitle-indonesia"
+     },
+     {
+      "title": "Nakanohito Genome",
+      "animeId": "naka-genome-sub-indo",
+      "href": "/anime/anime/naka-genome-sub-indo"
+     },
+     {
+      "title": "Nami yo Kiitekure",
+      "animeId": "nami-kiitekure-sub-indo",
+      "href": "/anime/anime/nami-kiitekure-sub-indo"
+     },
+     {
+      "title": "Nanatsu no Maken ga Shihai suru",
+      "animeId": "nanatsu-ni-maken-sub-indo",
+      "href": "/anime/anime/nanatsu-ni-maken-sub-indo"
+     },
+     {
+      "title": "Nanatsu no Taizai",
+      "animeId": "nanatsu-no-taizai-subtitle-indonesia",
+      "href": "/anime/anime/nanatsu-no-taizai-subtitle-indonesia"
+     },
+     {
+      "title": "Nanatsu no Taizai Season 4",
+      "animeId": "nanatsu-taizai-season-4-sub-indo",
+      "href": "/anime/anime/nanatsu-taizai-season-4-sub-indo"
+     },
+     {
+      "title": "Nanatsu no Taizai Season 2",
+      "animeId": "nanatsu-taizai-season-2-sub-indo",
+      "href": "/anime/anime/nanatsu-taizai-season-2-sub-indo"
+     },
+     {
+      "title": "Nanatsu no Taizai Season 3",
+      "animeId": "nanatsu-taizai-season-3-sub-indo",
+      "href": "/anime/anime/nanatsu-taizai-season-3-sub-indo"
+     },
+     {
+      "title": "Nanatsu no Taizai: Mokushiroku no Yonkishi",
+      "animeId": "nanatsu-taizai-my-sub-indo",
+      "href": "/anime/anime/nanatsu-taizai-my-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "O",
+    "animeList": [
+     {
+      "title": "Occultic Nine",
+      "animeId": "occult-nine-sub-indo",
+      "href": "/anime/anime/occult-nine-sub-indo"
+     },
+     {
+      "title": "Ochikobore Fruit Tart",
+      "animeId": "ochikobore-sub-indo",
+      "href": "/anime/anime/ochikobore-sub-indo"
+     },
+     {
+      "title": "Oda Cinnamon Nobunaga",
+      "animeId": "oda-cinnamon-sub-indo",
+      "href": "/anime/anime/oda-cinnamon-sub-indo"
+     },
+     {
+      "title": "Oda Nobuna no Yabou",
+      "animeId": "oda-nobuna-subtitle-indonesia",
+      "href": "/anime/anime/oda-nobuna-subtitle-indonesia"
+     },
+     {
+      "title": "Odayaka Kizoku no Kyuuka no Susume. On-Going",
+      "animeId": "odayaka-kizoku-kyuuka-susume-sub-indo",
+      "href": "/anime/anime/odayaka-kizoku-kyuuka-susume-sub-indo"
+     },
+     {
+      "title": "Odd Taxi",
+      "animeId": "od-taxi-sub-indo",
+      "href": "/anime/anime/od-taxi-sub-indo"
+     },
+     {
+      "title": "Ojou to Banken-kun",
+      "animeId": "ojou-banken-sub-indo",
+      "href": "/anime/anime/ojou-banken-sub-indo"
+     },
+     {
+      "title": "Okaasan online",
+      "animeId": "ookasan-online-sub-indo",
+      "href": "/anime/anime/ookasan-online-sub-indo"
+     },
+     {
+      "title": "Okashi na Tensei",
+      "animeId": "okasansei-sub-indo",
+      "href": "/anime/anime/okasansei-sub-indo"
+     },
+     {
+      "title": "Okinawa de Suki ni Natta Ko ga Hougen Sugite Tsurasugiru",
+      "animeId": "okitsura-sub-indo",
+      "href": "/anime/anime/okitsura-sub-indo"
+     },
+     {
+      "title": "Okiraku Ryoushu no Tanoshii Ryouchi Bouei",
+      "animeId": "okiraku-ryoushu-tanoshii-sub-indo",
+      "href": "/anime/anime/okiraku-ryoushu-tanoshii-sub-indo"
+     },
+     {
+      "title": "Omae Gotoki ga Maou ni Kateru to Omouna On-Going",
+      "animeId": "omae-gotoki-maou-kateru-omouna-sub-indo",
+      "href": "/anime/anime/omae-gotoki-maou-kateru-omouna-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "P",
+    "animeList": [
+     {
+      "title": "Pandora Hearts",
+      "animeId": "pandora-the-heart-sub-indo",
+      "href": "/anime/anime/pandora-the-heart-sub-indo"
+     },
+     {
+      "title": "Papa no Iukoto wo Kikinasai!",
+      "animeId": "papa-iukoto-subtitle-indonesia",
+      "href": "/anime/anime/papa-iukoto-subtitle-indonesia"
+     },
+     {
+      "title": "Paripi Koumei",
+      "animeId": "paripi-kmei-sub-indo",
+      "href": "/anime/anime/paripi-kmei-sub-indo"
+     },
+     {
+      "title": "Party kara Tsuihou sareta Sono Chiyushi, Jitsu wa Saikyou ni Tsuki",
+      "animeId": "party-kara-chyishu-sub-indo",
+      "href": "/anime/anime/party-kara-chyishu-sub-indo"
+     },
+     {
+      "title": "Pastel Memories",
+      "animeId": "pastel-memo-subtitle-indonesia",
+      "href": "/anime/anime/pastel-memo-subtitle-indonesia"
+     },
+     {
+      "title": "Peach Boy Riverside",
+      "animeId": "peach-riverside-sub-indo",
+      "href": "/anime/anime/peach-riverside-sub-indo"
+     },
+     {
+      "title": "Pet",
+      "animeId": "pet-sub-indo",
+      "href": "/anime/anime/pet-sub-indo"
+     },
+     {
+      "title": "Phantasy Star Online 2: Episode Oracle",
+      "animeId": "phantasy-online-oracle-sub-indo",
+      "href": "/anime/anime/phantasy-online-oracle-sub-indo"
+     },
+     {
+      "title": "Phantom: Requiem for the Phantom",
+      "animeId": "phantom-the-requiem-subtitle-indonesia",
+      "href": "/anime/anime/phantom-the-requiem-subtitle-indonesia"
+     },
+     {
+      "title": "Photokano",
+      "animeId": "potokano-subtitle-indonesia",
+      "href": "/anime/anime/potokano-subtitle-indonesia"
+     },
+     {
+      "title": "Piano no Mori",
+      "animeId": "piano-no-mori-subtitle-indonesia",
+      "href": "/anime/anime/piano-no-mori-subtitle-indonesia"
+     },
+     {
+      "title": "Piano no Mori Season 2",
+      "animeId": "piano-mori-season-2-subtitle-indonesia",
+      "href": "/anime/anime/piano-mori-season-2-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "Q",
+    "animeList": [
+     {
+      "title": "Qualidea Code",
+      "animeId": "qualid-code-subtitle-indonesia",
+      "href": "/anime/anime/qualid-code-subtitle-indonesia"
+     },
+     {
+      "title": "Quan Zhi Gao Shou",
+      "animeId": "quan-zhi-gao-shou-subtitle-indonesia",
+      "href": "/anime/anime/quan-zhi-gao-shou-subtitle-indonesia"
+     }
+    ]
+   },
+   {
+    "startWith": "R",
+    "animeList": [
+     {
+      "title": "Radiant",
+      "animeId": "radian-subtitle-indonesia",
+      "href": "/anime/anime/radian-subtitle-indonesia"
+     },
+     {
+      "title": "Radiant Season 2",
+      "animeId": "rdns-season-2-sub-indo",
+      "href": "/anime/anime/rdns-season-2-sub-indo"
+     },
+     {
+      "title": "Ragna Crimson",
+      "animeId": "rag-crimson-sub-indo",
+      "href": "/anime/anime/rag-crimson-sub-indo"
+     },
+     {
+      "title": "Rail Wars",
+      "animeId": "rail-the-wars-subtitle-indonesia",
+      "href": "/anime/anime/rail-the-wars-subtitle-indonesia"
+     },
+     {
+      "title": "Raise wa Tanin ga Ii",
+      "animeId": "raitanin-ga-ii-sub-indo",
+      "href": "/anime/anime/raitanin-ga-ii-sub-indo"
+     },
+     {
+      "title": "Rakudai Kenja no Gakuin Musou",
+      "animeId": "rakudai-kenja-gakuin-musou-sub-indo",
+      "href": "/anime/anime/rakudai-kenja-gakuin-musou-sub-indo"
+     },
+     {
+      "title": "Rakudai Kishi no Cavalry",
+      "animeId": "rakudai-kishi-cavalry-subtitle-indonesia",
+      "href": "/anime/anime/rakudai-kishi-cavalry-subtitle-indonesia"
+     },
+     {
+      "title": "Ramen Daisuki Koizumi-san",
+      "animeId": "ramen-koizumi-sub-indo",
+      "href": "/anime/anime/ramen-koizumi-sub-indo"
+     },
+     {
+      "title": "Ranma ½",
+      "animeId": "ranma-2024-sub-indo",
+      "href": "/anime/anime/ranma-2024-sub-indo"
+     },
+     {
+      "title": "Ranma ½ (2024) Season 2",
+      "animeId": "ranma-2024-s2-sub-indo",
+      "href": "/anime/anime/ranma-2024-s2-sub-indo"
+     },
+     {
+      "title": "Re-Kan!",
+      "animeId": "r-kan-sub-indo",
+      "href": "/anime/anime/r-kan-sub-indo"
+     },
+     {
+      "title": "Re-Main",
+      "animeId": "main-re-sub-indo",
+      "href": "/anime/anime/main-re-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "S",
+    "animeList": [
+     {
+      "title": "S-Rank Monster no \"Behemoth\" dakedo",
+      "animeId": "s-rank-monster-sub-indo",
+      "href": "/anime/anime/s-rank-monster-sub-indo"
+     },
+     {
+      "title": "S-Rank Musume",
+      "animeId": "s-rank-musume-sub-indo",
+      "href": "/anime/anime/s-rank-musume-sub-indo"
+     },
+     {
+      "title": "Sabagebu!",
+      "animeId": "sabgebu-subtitle-indonesia",
+      "href": "/anime/anime/sabgebu-subtitle-indonesia"
+     },
+     {
+      "title": "Sabikui Bisco",
+      "animeId": "sabisco-sub-indo",
+      "href": "/anime/anime/sabisco-sub-indo"
+     },
+     {
+      "title": "Saenai Heroine no Sodatekata",
+      "animeId": "saenai-heroine-subtitle-indonesia",
+      "href": "/anime/anime/saenai-heroine-subtitle-indonesia"
+     },
+     {
+      "title": "Saenai Heroine no Sodatekata Season 2",
+      "animeId": "sae-heroine-season-2-subtitle-indonesia",
+      "href": "/anime/anime/sae-heroine-season-2-subtitle-indonesia"
+     },
+     {
+      "title": "Saigo ni Hitotsu dake Onegai shitemo Yoroshii deshou ka",
+      "animeId": "saigo-ni-hitotsu-dake-onegai-shitemo-yoroshii-deshou-ka-sub-indo",
+      "href": "/anime/anime/saigo-ni-hitotsu-dake-onegai-shitemo-yoroshii-deshou-ka-sub-indo"
+     },
+     {
+      "title": "Saihate no Paladin",
+      "animeId": "saihate-pladin-sub-indo",
+      "href": "/anime/anime/saihate-pladin-sub-indo"
+     },
+     {
+      "title": "Saihate no Paladin Season 2",
+      "animeId": "saihate-pladin-s2-sub-indo",
+      "href": "/anime/anime/saihate-pladin-s2-sub-indo"
+     },
+     {
+      "title": "Saijaku Muhai no Bahamut",
+      "animeId": "saijaku-bahamut-sub-indo",
+      "href": "/anime/anime/saijaku-bahamut-sub-indo"
+     },
+     {
+      "title": "Saijaku Tamer wa Gomi Hiroi no Tabi wo Hajimemashita",
+      "animeId": "saijaku-tamer-sub-indo",
+      "href": "/anime/anime/saijaku-tamer-sub-indo"
+     },
+     {
+      "title": "Saijo no Osewa",
+      "animeId": "saijo-osewa-sub-indo",
+      "href": "/anime/anime/saijo-osewa-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "T",
+    "animeList": [
+     {
+      "title": "Taboo Tattoo",
+      "animeId": "tabo-tato-subtitle-indonesia",
+      "href": "/anime/anime/tabo-tato-subtitle-indonesia"
+     },
+     {
+      "title": "Tada-kun wa Koi wo Shinai",
+      "animeId": "tada-kun-wa-koi-shinai-subtitle-indonesia",
+      "href": "/anime/anime/tada-kun-wa-koi-shinai-subtitle-indonesia"
+     },
+     {
+      "title": "Tadaima, Ojamasaremasu!",
+      "animeId": "tadaima-ojamasaremasu-sub-indo",
+      "href": "/anime/anime/tadaima-ojamasaremasu-sub-indo"
+     },
+     {
+      "title": "Tai-Ari deshita. Ojousama wa Kakutou Game nante Shinai",
+      "animeId": "yai-ari-deshita-sub-indo",
+      "href": "/anime/anime/yai-ari-deshita-sub-indo"
+     },
+     {
+      "title": "Taimadou Gakuen 35 Shiken Shoutai",
+      "animeId": "taimadou-gakuen-sub-indo",
+      "href": "/anime/anime/taimadou-gakuen-sub-indo"
+     },
+     {
+      "title": "Taishou Otome Otogibanashi",
+      "animeId": "taishou-otogibanashi-sub-indo",
+      "href": "/anime/anime/taishou-otogibanashi-sub-indo"
+     },
+     {
+      "title": "Taiyou yori mo Mabushii Hoshi",
+      "animeId": "taiyou-yori-mo-mabushii-hoshi-subtitle-indonesia",
+      "href": "/anime/anime/taiyou-yori-mo-mabushii-hoshi-subtitle-indonesia"
+     },
+     {
+      "title": "Takopii no Genzai",
+      "animeId": "takopii-genzai-sub-indo",
+      "href": "/anime/anime/takopii-genzai-sub-indo"
+     },
+     {
+      "title": "Takt Op. Destiny",
+      "animeId": "takt-destiny-sub-indo",
+      "href": "/anime/anime/takt-destiny-sub-indo"
+     },
+     {
+      "title": "Tamako Market",
+      "animeId": "tamako-to-market-sub-indo",
+      "href": "/anime/anime/tamako-to-market-sub-indo"
+     },
+     {
+      "title": "Tamayomi",
+      "animeId": "tamayo-sub-indo",
+      "href": "/anime/anime/tamayo-sub-indo"
+     },
+     {
+      "title": "Tamon-kun Ima Docchi!? On-Going",
+      "animeId": "tamon-docchi-sub-indo",
+      "href": "/anime/anime/tamon-docchi-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "�",
+    "animeList": [
+     {
+      "title": "Übel Blatt",
+      "animeId": "ubel-blat-sub-indo",
+      "href": "/anime/anime/ubel-blat-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "U",
+    "animeList": [
+     {
+      "title": "Uchi no Kaisha no Chiisai Senpai no Hanashi",
+      "animeId": "uchi-chiisai-senpai-sub-indo",
+      "href": "/anime/anime/uchi-chiisai-senpai-sub-indo"
+     },
+     {
+      "title": "Uchi no Maid ga Uzasugiru!",
+      "animeId": "uchi-maid-uzasugiru-subtitle-indonesia",
+      "href": "/anime/anime/uchi-maid-uzasugiru-subtitle-indonesia"
+     },
+     {
+      "title": "Uchi no Otouto-domo ga Sumimasen On-Going",
+      "animeId": "uchi-otouto-sumimasen-sub-indo",
+      "href": "/anime/anime/uchi-otouto-sumimasen-sub-indo"
+     },
+     {
+      "title": "UchiMusume",
+      "animeId": "uchi-kono-tame-sub-indo",
+      "href": "/anime/anime/uchi-kono-tame-sub-indo"
+     },
+     {
+      "title": "Uchitama",
+      "animeId": "uchima-sub-indo",
+      "href": "/anime/anime/uchima-sub-indo"
+     },
+     {
+      "title": "Uchouten Kazoku",
+      "animeId": "uchou-kazoku-sub-indo",
+      "href": "/anime/anime/uchou-kazoku-sub-indo"
+     },
+     {
+      "title": "Uchouten Kazoku Season 2",
+      "animeId": "uchou-kazoku-season-2-sub-indo",
+      "href": "/anime/anime/uchou-kazoku-season-2-sub-indo"
+     },
+     {
+      "title": "Uchuujin MuuMuu",
+      "animeId": "uchuujin-muumuu-sub-indo",
+      "href": "/anime/anime/uchuujin-muumuu-sub-indo"
+     },
+     {
+      "title": "Ueno-san wa Bukiyou",
+      "animeId": "ueno-bukiyou-subtitle-indonesia",
+      "href": "/anime/anime/ueno-bukiyou-subtitle-indonesia"
+     },
+     {
+      "title": "Ulysses: Jehanne Darc to Renkin no Kishi",
+      "animeId": "ulysses-jehanne-darc-renkin-kishi-subtitle-indonesia",
+      "href": "/anime/anime/ulysses-jehanne-darc-renkin-kishi-subtitle-indonesia"
+     },
+     {
+      "title": "Uma Musume: Cinderella Gray",
+      "animeId": "uma-musume-cinderella-gray-sub-indo",
+      "href": "/anime/anime/uma-musume-cinderella-gray-sub-indo"
+     },
+     {
+      "title": "Uma Musume: Cinderella Gray Part 2",
+      "animeId": "uma-musume-cinderella-gray-p2-sub-indo",
+      "href": "/anime/anime/uma-musume-cinderella-gray-p2-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "V",
+    "animeList": [
+     {
+      "title": "Val x Love",
+      "animeId": "val-love-sub-indo",
+      "href": "/anime/anime/val-love-sub-indo"
+     },
+     {
+      "title": "Vampire Dormitory",
+      "animeId": "vampir-drom-sub-indo",
+      "href": "/anime/anime/vampir-drom-sub-indo"
+     },
+     {
+      "title": "Vanitas no Karte",
+      "animeId": "van-carte-sub-indo",
+      "href": "/anime/anime/van-carte-sub-indo"
+     },
+     {
+      "title": "Vanitas no Karte Season 2",
+      "animeId": "van-carte-s2-sub-indo",
+      "href": "/anime/anime/van-carte-s2-sub-indo"
+     },
+     {
+      "title": "Vertex Force On-Going",
+      "animeId": "vrtex-force-sub-indo",
+      "href": "/anime/anime/vrtex-force-sub-indo"
+     },
+     {
+      "title": "Vigilante: Boku no Hero Academia Illegals",
+      "animeId": "vigilante-bnh-academia-illegals-sub-indo",
+      "href": "/anime/anime/vigilante-bnh-academia-illegals-sub-indo"
+     },
+     {
+      "title": "Vigilante: Boku no Hero Academia Illegals Season 2 On-Going",
+      "animeId": "vigilante-bnh-academia-illegals-s2-sub-indo",
+      "href": "/anime/anime/vigilante-bnh-academia-illegals-s2-sub-indo"
+     },
+     {
+      "title": "Vinland Saga",
+      "animeId": "vld-saga-sub-indo",
+      "href": "/anime/anime/vld-saga-sub-indo"
+     },
+     {
+      "title": "Vinland Saga Season 2",
+      "animeId": "vland-saga-s2-sub-indo",
+      "href": "/anime/anime/vland-saga-s2-sub-indo"
+     },
+     {
+      "title": "Violet Evergarden",
+      "animeId": "vioevgrden-sub-indo",
+      "href": "/anime/anime/vioevgrden-sub-indo"
+     },
+     {
+      "title": "Visual Prison",
+      "animeId": "visual-pri-sub-indo",
+      "href": "/anime/anime/visual-pri-sub-indo"
+     },
+     {
+      "title": "Vivid Strike",
+      "animeId": "vivid-the-strike-sub-indo",
+      "href": "/anime/anime/vivid-the-strike-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "W",
+    "animeList": [
+     {
+      "title": "W'z",
+      "animeId": "zw-subtitle-indonesia",
+      "href": "/anime/anime/zw-subtitle-indonesia"
+     },
+     {
+      "title": "Wandance",
+      "animeId": "wandnce-sub-indo",
+      "href": "/anime/anime/wandnce-sub-indo"
+     },
+     {
+      "title": "Warau Arsnotoria Sun!",
+      "animeId": "warau-sun-sub-indo",
+      "href": "/anime/anime/warau-sun-sub-indo"
+     },
+     {
+      "title": "Watamote",
+      "animeId": "watamotsubtitle-indonesia",
+      "href": "/anime/anime/watamotsubtitle-indonesia"
+     },
+     {
+      "title": "Watari-kun no xx ga Houkai Sunzen",
+      "animeId": "watari-xx-ga-houkai-sunzen-sub-indo",
+      "href": "/anime/anime/watari-xx-ga-houkai-sunzen-sub-indo"
+     },
+     {
+      "title": "Watashi ga Koibito ni Nareru Wake Nai jan, Muri Muri! (2026) On-Going",
+      "animeId": "watanare-2026-sub-indo",
+      "href": "/anime/anime/watanare-2026-sub-indo"
+     },
+     {
+      "title": "Watanare",
+      "animeId": "watanare-sub-indo",
+      "href": "/anime/anime/watanare-sub-indo"
+     },
+     {
+      "title": "Watashi ga Motete Dousunda",
+      "animeId": "watashi-motete-subtitle-indonesia",
+      "href": "/anime/anime/watashi-motete-subtitle-indonesia"
+     },
+     {
+      "title": "Watashi ni Tenshi ga Maiorita!",
+      "animeId": "watashi-tenshi-maiorita-subtitle-indonesia",
+      "href": "/anime/anime/watashi-tenshi-maiorita-subtitle-indonesia"
+     },
+     {
+      "title": "Watashi no Oshi wa Akuyaku Reijou",
+      "animeId": "watashi-reijou-sub-indo",
+      "href": "/anime/anime/watashi-reijou-sub-indo"
+     },
+     {
+      "title": "Watashi no Shiawase na Kekkon",
+      "animeId": "watashi-shiawase-sub-indo",
+      "href": "/anime/anime/watashi-shiawase-sub-indo"
+     },
+     {
+      "title": "Watashi no Shiawase na Kekkon Season 2",
+      "animeId": "watashi-shiawase-s2-sub-indo",
+      "href": "/anime/anime/watashi-shiawase-s2-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "Y",
+    "animeList": [
+     {
+      "title": "Yagate Kimi ni Naru",
+      "animeId": "yagate-kimi-naru-subtitle-indonesia",
+      "href": "/anime/anime/yagate-kimi-naru-subtitle-indonesia"
+     },
+     {
+      "title": "Yakunara Mug Cup mo",
+      "animeId": "yakunara-mug-sub-indo",
+      "href": "/anime/anime/yakunara-mug-sub-indo"
+     },
+     {
+      "title": "Yakusoku no Neverland",
+      "animeId": "yakusoku-neverland-subtitle-indonesia",
+      "href": "/anime/anime/yakusoku-neverland-subtitle-indonesia"
+     },
+     {
+      "title": "Yakusoku no Neverland Season 2",
+      "animeId": "yakusoku-neverland-season-2-sub-indo",
+      "href": "/anime/anime/yakusoku-neverland-season-2-sub-indo"
+     },
+     {
+      "title": "Yama no Susume: Next Summit",
+      "animeId": "yama-summit-sub-indo",
+      "href": "/anime/anime/yama-summit-sub-indo"
+     },
+     {
+      "title": "Yamada-kun to 7-nin no Majo",
+      "animeId": "yamada-kun-7-majo-sub-indo",
+      "href": "/anime/anime/yamada-kun-7-majo-sub-indo"
+     },
+     {
+      "title": "Yamada-kun to Lv999 no Koi wo Suru",
+      "animeId": "yamada-lv999-sub-indo",
+      "href": "/anime/anime/yamada-lv999-sub-indo"
+     },
+     {
+      "title": "Yami Healer",
+      "animeId": "yami-healer-sub-indo",
+      "href": "/anime/anime/yami-healer-sub-indo"
+     },
+     {
+      "title": "Yani Neko On-Going",
+      "animeId": "yani-neko-sub-indo",
+      "href": "/anime/anime/yani-neko-sub-indo"
+     },
+     {
+      "title": "Yano-kun no Futsuu no Hibi On-Going",
+      "animeId": "yano-futsuu-hibi-sub-indo",
+      "href": "/anime/anime/yano-futsuu-hibi-sub-indo"
+     },
+     {
+      "title": "Yarinaoshi Reijou wa Ryuutei Heika wo Kouryakuchuu",
+      "animeId": "yarjou-ryuchu-sub-indo",
+      "href": "/anime/anime/yarjou-ryuchu-sub-indo"
+     },
+     {
+      "title": "Yasei no Last Boss ga Arawareta!",
+      "animeId": "yasei-last-bos-sub-indo",
+      "href": "/anime/anime/yasei-last-bos-sub-indo"
+     }
+    ]
+   },
+   {
+    "startWith": "Z",
+    "animeList": [
+     {
+      "title": "Z/X Code Reunion",
+      "animeId": "zx-reunion-sub-indo",
+      "href": "/anime/anime/zx-reunion-sub-indo"
+     },
+     {
+      "title": "Zankyou no Terror",
+      "animeId": "zankyou-no-terror",
+      "href": "/anime/anime/zankyou-no-terror"
+     },
+     {
+      "title": "Zatsu Tabi: That's Journey",
+      "animeId": "zatsu-tabi-journey-sub-indo",
+      "href": "/anime/anime/zatsu-tabi-journey-sub-indo"
+     },
+     {
+      "title": "Zenshuu",
+      "animeId": "zensu-sub-indo",
+      "href": "/anime/anime/zensu-sub-indo"
+     },
+     {
+      "title": "Zero kara Hajimeru Mahou no Sho",
+      "animeId": "zero-kara-hajimeru-mahou-no-sho-subtitle-indonesia",
+      "href": "/anime/anime/zero-kara-hajimeru-mahou-no-sho-subtitle-indonesia"
+     },
+     {
+      "title": "Zero no Tsukaima",
+      "animeId": "zero-tsukaima-sub-indo",
+      "href": "/anime/anime/zero-tsukaima-sub-indo"
+     },
+     {
+      "title": "Zero no Tsukaima Season 4",
+      "animeId": "zero-tsukaima-season-4-sub-indo",
+      "href": "/anime/anime/zero-tsukaima-season-4-sub-indo"
+     },
+     {
+      "title": "Zero no Tsukaima Season 2",
+      "animeId": "zero-tsukaima-season-2-sub-indo",
+      "href": "/anime/anime/zero-tsukaima-season-2-sub-indo"
+     },
+     {
+      "title": "Zero no Tsukaima Season 3",
+      "animeId": "zero-tsukaima-season-3-sub-indo",
+      "href": "/anime/anime/zero-tsukaima-season-3-sub-indo"
+     },
+     {
+      "title": "Zetsuen no Tempest",
+      "animeId": "zetsuen-pest-sub-indo",
+      "href": "/anime/anime/zetsuen-pest-sub-indo"
+     },
+     {
+      "title": "Zettai Karen Children: The Unlimited - Hyoubu Kyousuke",
+      "animeId": "hyoubu-kyosuke-sub-indo",
+      "href": "/anime/anime/hyoubu-kyosuke-sub-indo"
+     },
+     {
+      "title": "Zoku Owarimonogatari",
+      "animeId": "zoku-owarigatari-subtitle-indonesia",
+      "href": "/anime/anime/zoku-owarigatari-subtitle-indonesia"
+     }
+    ]
+   }
+  ]
+ },
+ "pagination": null
+}

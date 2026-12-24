@@ -1,0 +1,48 @@
+{
+ "status": "success",
+ "creator": "Sanka Vollerei",
+ "statusCode": 200,
+ "statusMessage": "OK",
+ "message": "",
+ "ok": true,
+ "data": {
+  "animeList": [
+   {
+    "title": "Boruto: Naruto Next Generations Subtitle Indonesia",
+    "poster": "https://otakudesu.show/wp-content/uploads/2020/05/Boruto-Sub-Indo.jpg",
+    "status": "Drop",
+    "score": "6.15",
+    "animeId": "borot-sub-indo",
+    "href": "/anime/anime/borot-sub-indo",
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Adventure",
+      "genreId": "adventure",
+      "href": "/anime/genre/adventure"
+     },
+     {
+      "title": "Martial Arts",
+      "genreId": "martial-arts",
+      "href": "/anime/genre/martial-arts"
+     },
+     {
+      "title": "Shounen",
+      "genreId": "shounen",
+      "href": "/anime/genre/shounen"
+     },
+     {
+      "title": "Super Power",
+      "genreId": "super-power",
+      "href": "/anime/genre/super-power"
+     }
+    ]
+   }
+  ]
+ },
+ "pagination": null
+}

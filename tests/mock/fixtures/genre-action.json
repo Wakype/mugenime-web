@@ -1,0 +1,564 @@
+{
+ "status": "success",
+ "creator": "Sanka Vollerei",
+ "statusCode": 200,
+ "statusMessage": "OK",
+ "message": "",
+ "ok": true,
+ "data": {
+  "animeList": [
+   {
+    "title": "Hyouken no Majutsushi ga Sekai wo Suberu Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159644.jpg",
+    "studios": "Zero-G",
+    "score": "",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "hyouken-suberu-s2-sub-indo",
+    "href": "/anime/anime/hyouken-suberu-s2-sub-indo",
+    "synopsis": {
+     "paragraphs": []
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Fantasy",
+      "genreId": "fantasy",
+      "href": "/anime/genre/fantasy"
+     },
+     {
+      "title": "School",
+      "genreId": "school",
+      "href": "/anime/genre/school"
+     }
+    ]
+   },
+   {
+    "title": "Tsuihou sareta Tensei Juukishi wa Game Chishiki de Musou suru",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/07/Tsuihou-sareta-Tensei-Juukishi-wa-Game-Chishiki-de-Musou-suru.jpg",
+    "studios": "GoHands",
+    "score": "6.72",
+    "episodes": null,
+    "season": "Summer 2026",
+    "animeId": "tsuihou-game-chishiki-suru-sub-indo",
+    "href": "/anime/anime/tsuihou-game-chishiki-suru-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Juukishi atau lebih dikenal sebagai Ksatria Berat adalah satu satu dari bagian dalam pertahanan. Walau mampu bertahan dari berbagai serangan musuh, Juukishi tidak mampu memberikan serangan yang mematikan. Hal ini membuat kelas tersebut dianggap rendah.",
+      "Kisah pun berpusat kepad Elma. Ia lahir dikeluarga Evan dan secara turun temurun mewariskan gelas Pendekar Pedang Suci. Sayangnya, Elma justru mendapatkan kelas Juukishi yang dianggap cacat. Karena hal itu juga, Elma diusir dari kediamannya.",
+      "Setelah kejadian tersebut, Elma baru menyadari bahwa ia sebenarnya berada di dunia yang mirip dengan game VR online. Mengetahui bahwa kelas Juukishi adalah yang terkuat, ia pun mencoba membuktikan hal tersebut."
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Adventure",
+      "genreId": "adventure",
+      "href": "/anime/genre/adventure"
+     },
+     {
+      "title": "Fantasy",
+      "genreId": "fantasy",
+      "href": "/anime/genre/fantasy"
+     },
+     {
+      "title": "Isekai",
+      "genreId": "isekai",
+      "href": "/anime/genre/isekai"
+     },
+     {
+      "title": "Reincarnation",
+      "genreId": "reincarnation",
+      "href": "/anime/genre/reincarnation"
+     }
+    ]
+   },
+   {
+    "title": "Kikansha no Mahou wa Tokubetsu desu Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160052.jpg",
+    "studios": "Arvo Animation",
+    "score": "6.82",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "kikansha-mahou-tokubetsu-s2-sub-indo",
+    "href": "/anime/anime/kikansha-mahou-tokubetsu-s2-sub-indo",
+    "synopsis": {
+     "paragraphs": []
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Fantasy",
+      "genreId": "fantasy",
+      "href": "/anime/genre/fantasy"
+     },
+     {
+      "title": "School",
+      "genreId": "school",
+      "href": "/anime/genre/school"
+     },
+     {
+      "title": "Time Travel",
+      "genreId": "time-travel",
+      "href": "/anime/genre/time-travel"
+     }
+    ]
+   },
+   {
+    "title": "Chii Fuyo",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160339.jpg",
+    "studios": "P.A. Works",
+    "score": "7.08",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "chii-fuyo-sub-indo",
+    "href": "/anime/anime/chii-fuyo-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Rain, seorang penyihir yang memiliki skill untuk menguatkan senjatanya serta perlengkapan petualang lainnya. Suatu hari, Rain yang sudah tidak dianggap lagi oleh guildnya justru diusir dan menganggap Rain sudah tidak dibutuhkan lagi.",
+      "Mengetahui hal tersebut, Rain pun membalasnya dengan menarik semua atribut poin yang diberikan kepada seluruh anggota guild. Sekarang, Rain memiliki 13 ribu poin yang menganggur dan menggunakan semuanya ke baju serta sebuah pisau yang ia miliki. Kini, Rain memiliki zirah berupa baju dengan 3 ribu poin serta pisau dengan 10 ribu poin penguat."
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Adventure",
+      "genreId": "adventure",
+      "href": "/anime/genre/adventure"
+     },
+     {
+      "title": "Fantasy",
+      "genreId": "fantasy",
+      "href": "/anime/genre/fantasy"
+     }
+    ]
+   },
+   {
+    "title": "Gensou Suikoden",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160352.jpg",
+    "studios": "Konami animation",
+    "score": "",
+    "episodes": 23,
+    "season": "Fall 2026",
+    "animeId": "genso-suikoden-sub-indo",
+    "href": "/anime/anime/genso-suikoden-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Berlatar di sebuah kerajaan bernama Highland, ini merupakan negara dengan kekuatan militer yang besar dan menempati wilayah Timur dari Dunan. Di sana, hidup dia pemuda bernama Riou dan temannya yakni Jowy.Suatu hari, mereka berdua dikejar oleh tentara kerajaan. Dalam kondisi terdesak, keduanya berjanji untuk kali bertemu di tempat yang sama andaikata mereka berpisah nantinya.",
+      "Setelah meloncat dari tebing tersebut, Riou terbangun dan menyadari bahwa ia berhasil diselamatkan oleh sekelompok orang. Sementara itu, Jowy mendapatkan pertolongan dari sebuah keluarga.Kini, keduanya terlah terpisah dan menjalani kehidupan sesuai keyakinan masing-masing."
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Adventure",
+      "genreId": "adventure",
+      "href": "/anime/genre/adventure"
+     },
+     {
+      "title": "Fantasy",
+      "genreId": "fantasy",
+      "href": "/anime/genre/fantasy"
+     }
+    ]
+   },
+   {
+    "title": "Psyren",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160405.jpg",
+    "studios": "Satelight",
+    "score": "",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "psyren-sub-indo",
+    "href": "/anime/anime/psyren-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Mengisahkan Ageha Yoshinaka, seorang siswa kelas satu yang bersekolah di SMA Shira. Suatu hari, Ageha menemukan kartu telepon berwarna merah bertuliskan Psyren. Setelah penemuannya tersebut, secara tiba-tiba teman masa kecilnya yakni Sakurako Amanita justru menghilang.",
+      "Usut punya usut, hilangnya Sakurako berkaitan dengan kartu telepon Psyren tersebut. Demi mencari teman masa kecilnya, Ageha mengakses Secret Society Psyren. Sejak saat itu, Ageha terlihat dalam sebuah permainan dengan nyawa taruhannya.",
+      "Mampukah Ageha menyelamatkan Sakurako dan keluar dari permainan tersebut."
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "High Stakes Game",
+      "genreId": "high-stakes-game",
+      "href": "/anime/genre/high-stakes-game"
+     },
+     {
+      "title": "Psychological",
+      "genreId": "psychological",
+      "href": "/anime/genre/psychological"
+     },
+     {
+      "title": "Romance",
+      "genreId": "romance",
+      "href": "/anime/genre/romance"
+     },
+     {
+      "title": "Sci-Fi",
+      "genreId": "sci-fi",
+      "href": "/anime/genre/sci-fi"
+     },
+     {
+      "title": "Shounen",
+      "genreId": "shounen",
+      "href": "/anime/genre/shounen"
+     },
+     {
+      "title": "Strategy Game",
+      "genreId": "strategy-game",
+      "href": "/anime/genre/strategy-game"
+     },
+     {
+      "title": "Super Power",
+      "genreId": "super-power",
+      "href": "/anime/genre/super-power"
+     },
+     {
+      "title": "Supernatural",
+      "genreId": "supernatural",
+      "href": "/anime/genre/supernatural"
+     },
+     {
+      "title": "Suspense",
+      "genreId": "suspense",
+      "href": "/anime/genre/suspense"
+     }
+    ]
+   },
+   {
+    "title": "Saikyosoubi",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160053.jpg",
+    "studios": "Studio A-CAT",
+    "score": "",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "saikyosoubi-sub-indo",
+    "href": "/anime/anime/saikyosoubi-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Mengisahkan Takahiro Satou, seorang karyawan kantoran yang setiap harinya menjalani kehidupan membosankan. Suatu hari, Takahiro yang baru saja bangun menyadari bahwa dirinya telah berada dk sebuah game SF yang sering ia mainkan dulu.",
+      "Di sini, alam semesta yang luas memungkinkan setiap orang untuk menjadi petualang atau tentara bayaran. Maka dari itu, Takahiro dengan kapal luar angkasanya memilih menjadi seorang tentara dengan nama Hiro.",
+      "Dalam perjalanannya, ia bertemu dengan banyak rekan baru yang kelak akan membantunya dalam mencari berbagai sumber daya alam guna mewujudkan impiannya yakni memiliki rumah dengan halaman luas."
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Isekai",
+      "genreId": "isekai",
+      "href": "/anime/genre/isekai"
+     },
+     {
+      "title": "Sci-Fi",
+      "genreId": "sci-fi",
+      "href": "/anime/genre/sci-fi"
+     },
+     {
+      "title": "Space",
+      "genreId": "space",
+      "href": "/anime/genre/space"
+     }
+    ]
+   },
+   {
+    "title": "Tank Chair",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Tank-Chair.jpg",
+    "studios": "Polygon Pictures",
+    "score": "",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "tank-chair-sub-indo",
+    "href": "/anime/anime/tank-chair-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Walau dijuluki sebagai pembunuh bayaran terkuat, Nagi Taira justru terbaring tak sadarkan diri akibat melindungi sang adik dari hantaman peluru. Untuk bisa membangunkan dirinya, ia perlu merasakan niat membunuh.",
+      "Sang adik, Shizuka mencoba untuk membantu kakaknya agar bisa bangkit. Maka dari itu, ia mengirim Taira ke sebuah pusat rehabilitasi. Disana, Taira menghadapi berbagai musuh kuat dengan menggunakan sebuah kursi roda yang telah dimodifikasi menjadi sebuah alat tempur.",
+      "Mampukah Taira kembali bangkit dan menyandang gelar segala pembunuh bayaran terkuat?"
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Gore",
+      "genreId": "gore",
+      "href": "/anime/genre/gore"
+     },
+     {
+      "title": "Super Power",
+      "genreId": "super-power",
+      "href": "/anime/genre/super-power"
+     }
+    ]
+   },
+   {
+    "title": "Yozakura-san Chi no Daisakusen Season 2 Part 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160135.jpg",
+    "studios": "SILVER LINK.",
+    "score": "",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "yozakura-daisakusen-s2p2-sub-indo",
+    "href": "/anime/anime/yozakura-daisakusen-s2p2-sub-indo",
+    "synopsis": {
+     "paragraphs": []
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Comedy",
+      "genreId": "comedy",
+      "href": "/anime/genre/comedy"
+     },
+     {
+      "title": "Shounen",
+      "genreId": "shounen",
+      "href": "/anime/genre/shounen"
+     }
+    ]
+   },
+   {
+    "title": "Vertex Force",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160012.jpg",
+    "studios": "Shogakukan Music & Digital Entertainment",
+    "score": "",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "vrtex-force-sub-indo",
+    "href": "/anime/anime/vrtex-force-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Suatu hari, dunia mengalami kejadian yakni koneksi internet menghilang dan membuat seluruh komputer menjadi bermasalah. Kejadian ini disebut dengan Power Down. Hingga saat ini, penyebabnya belum diketahui secara pasti.Cerita pun berpusat kepada Akira Toudou, seorang siswa SMP yang tinggal di Okinawa. Di sana, ia menjalani kehidupan seperti biasa bersama dengan sang kakak, Haruka serta ibunya.",
+      "Menariknya, sang kakak yakni Haruka ternyata memiliki sebuah kemampuan yang disebut Engine. Kemampuan ini berasal dari sang ayah. Karena hal tersebut, keluarganya harus menyembunyikan kemampuan milik Haruka.Di tengah kejadian misterius tersebut, kini keluarga Haruka menjadi incaran dan harus terlibat di dalamnya."
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Sci-Fi",
+      "genreId": "sci-fi",
+      "href": "/anime/genre/sci-fi"
+     }
+    ]
+   },
+   {
+    "title": "Black Clover Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Black-Clover-Season-2-Sub.jpg",
+    "studios": "Studio Pierrot",
+    "score": "8.53",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "blk-clver-s2-sub-indo",
+    "href": "/anime/anime/blk-clver-s2-sub-indo",
+    "synopsis": {
+     "paragraphs": []
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Fantasy",
+      "genreId": "fantasy",
+      "href": "/anime/genre/fantasy"
+     },
+     {
+      "title": "Shounen",
+      "genreId": "shounen",
+      "href": "/anime/genre/shounen"
+     }
+    ]
+   },
+   {
+    "title": "Kashita Maryoku wa \"Revo Barai\" de Kyousei Choushuu",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159735.jpg",
+    "studios": "SynergySP",
+    "score": "",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "kashita-evo-barai-choushuu-sub-indo",
+    "href": "/anime/anime/kashita-evo-barai-choushuu-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Di dunia ini, kehidupan seseorang akan ditentukan melalui Gift atau bakat khusus yang dianugerahkan oleh dewa. Lent, seorang pria berhati lembut mendapatkan kemampuan bernama Mazo-ko, sebuah kemampuan pendukung yang mampu meminjamkan MP miliknya.",
+      "Setelah itu, Lent dengan teman masa kecilnya membentuk sebuah party bernama Dankuu no Ken. Bersama partynya, Lent kerap kali membantu dari belakang. Walau begitu, kemampuan Lent tetap dianggap kurang dan ia pun tersingkir dari party tersebut.",
+      "Karena kejadian tersebut, kemampuan Lent justru mendapatkan evolusi dan membangkitkan sebuah Gift baru bernama Kyousei Choushuu. Ini adalah kemampuan yang membuatnya mampu menarik kembali energi sihir yang selama ini dirinya pinjamkan.Kini, Lent pun bertekad untuk membalas dendam kepada orang yang telah mengusirnya."
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Fantasy",
+      "genreId": "fantasy",
+      "href": "/anime/genre/fantasy"
+     }
+    ]
+   },
+   {
+    "title": "Tensei shita Daiseijo wa, Seijo de Aru Koto wo Hitakakusu",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/156338.jpg",
+    "studios": "Felix Film",
+    "score": "",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "tensei-shita-daiseijo-sub-indo",
+    "href": "/anime/anime/tensei-shita-daiseijo-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Fia, seorang gadis yang memiliki cita-cita untuk menjadi seorang ksatria. Sayangnya, Dia tidak memiliki ilmu pedang. Walau begitu, ia tetap bertekad untuk meraih mimpinya tersebut.",
+      "Namun suatu hari, Fia yang berada di ambang kematian justru kembali mengingat kehidupan sebelumnya saat ia menjadi seorang Saint Agung 300 tahun lalu. Saat itu, Fia dibunuh oleh Raja Iblis.",
+      "Kembali ke masa kini, Fia yang telah memiliki ingatan sebagai seorang Saint Agung justru dihadapkan dalam situasi sulit. Pasalnya, jika sang Raja Iblis tahu bahwa Fia terlahir kembali sebagai Saint maka nyawanya berada dalam ancaman.",
+      "Maka dari itu, ia menyembunyikan fakta tersebut. Walau begitu, sifatnya yang tidak bisa melihat orang terluka justru sering menggunakan kekuatan Saint miliknya. Sekarang, mampukah ia tetap menyembunyikan identitas aslinya tersebut.",
+      " "
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Adventure",
+      "genreId": "adventure",
+      "href": "/anime/genre/adventure"
+     },
+     {
+      "title": "Fantasy",
+      "genreId": "fantasy",
+      "href": "/anime/genre/fantasy"
+     },
+     {
+      "title": "Reincarnation",
+      "genreId": "reincarnation",
+      "href": "/anime/genre/reincarnation"
+     }
+    ]
+   },
+   {
+    "title": "Romelia Senki",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Romelia-Senki.jpg",
+    "studios": "Atra",
+    "score": "",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "romelia-senki-sub-indo",
+    "href": "/anime/anime/romelia-senki-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Romelia, seorang putri yang membatalkan pertunangannya tepat setelah ia dan Pangeran Henri berhasil mengalahkan Raja Iblis. Keputusan ini membuat Romelia ditinggalkan oleh Henri dan rekan-rekannya.",
+      "Walau begitu, Romelia tidak berhenti begitu saja. Ia kini memiliki pekerjaan untuk menyelamatkan orang-orang yang ditawan oleh bangsa Iblis. Untuk itu, Romelia mulai melatih para tentara baru di wilayah perbatasan.",
+      "Selain itu, ia juga melakukan kerjasama dengan pedagang dan mengumpulkan dana guna menghadapi pasukan Raja Iblis."
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Fantasy",
+      "genreId": "fantasy",
+      "href": "/anime/genre/fantasy"
+     },
+     {
+      "title": "Military",
+      "genreId": "military",
+      "href": "/anime/genre/military"
+     }
+    ]
+   },
+   {
+    "title": "Shuiro no Kamen",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159977.jpg",
+    "studios": "100studio",
+    "score": "7.10",
+    "episodes": null,
+    "season": "Fall 2026",
+    "animeId": "shuiro-kamen-sub-indo",
+    "href": "/anime/anime/shuiro-kamen-sub-indo",
+    "synopsis": {
+     "paragraphs": [
+      "Perjalanan seorang pemuda bertahan hidup demi satu tujuan: hari di mana ia sanggup memaafkan kesalahannya sendiri.",
+      "‎Daftar artefak seperti Topeng Dewa Perang, Topeng Laba-laba, Topeng Naga Api, Topeng Keberanian, sampai Topeng Merah Tua dikenal mampu memberi daya magis yang masif. Benda-benda ini memang bisa melipatgandakan batas kemampuan seseorang secara instan, namun risikonya juga sepadan dengan malapetaka mengerikan yang dibawanya.",
+      "‎Kisah bermula ketika Pelle, anak didik perajin topeng termasyhur Gaston Lou, tak sengaja terseret pengaruh “Topeng Dewa Perang” yang dipungutnya. Hilangnya kesadaran membuat ia lepas kendali, mengamuk brutal, dan merenggut nyawa orang-orang terdekatnya, termasuk sang guru. Tertimpa rasa bersalah yang begitu pekat, Pelle lantas membulatkan tekad untuk melacak dan melenyapkan setiap topeng ciptaan gurunya yang telah mencemari berbagai belahan dunia.",
+      "‎Sambil memikul dosa masa lalu yang teramat kelam, ia pun mantap melangkah menyusuri jalan penebusan."
+     ]
+    },
+    "genreList": [
+     {
+      "title": "Action",
+      "genreId": "action",
+      "href": "/anime/genre/action"
+     },
+     {
+      "title": "Fantasy",
+      "genreId": "fantasy",
+      "href": "/anime/genre/fantasy"
+     },
+     {
+      "title": "Seinen",
+      "genreId": "seinen",
+      "href": "/anime/genre/seinen"
+     }
+    ]
+   }
+  ]
+ },
+ "pagination": {
+  "currentPage": 1,
+  "hasPrevPage": false,
+  "prevPage": null,
+  "hasNextPage": true,
+  "nextPage": 2,
+  "totalPages": 47
+ }
+}

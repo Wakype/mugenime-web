@@ -1,0 +1,340 @@
+{
+ "status": "success",
+ "creator": "Sanka Vollerei",
+ "data": [
+  {
+   "day": "Senin",
+   "anime_list": [
+    {
+     "title": "Doumo, Suki na Hito ni Horegusuri wo Irai sareta Majo desu.",
+     "slug": "doumo-suki-majo-sub-indo",
+     "url": "/anime/anime/doumo-suki-majo-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160033.jpg"
+    },
+    {
+     "title": "Kanata kara",
+     "slug": "kanata-kara-sub-indo",
+     "url": "/anime/anime/kanata-kara-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159816.jpg"
+    },
+    {
+     "title": "Seihantai na Kimi to Boku Season 2",
+     "slug": "seihantai-kimi-boku-s2-sub-indo",
+     "url": "/anime/anime/seihantai-kimi-boku-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/07/Seihantai-na-Kimi-to-Boku-Season-2-Sub.jpg"
+    },
+    {
+     "title": "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku",
+     "slug": "shinja-zero-megami-hajimeru-isekai-kouryaku-sub-indo",
+     "url": "/anime/anime/shinja-zero-megami-hajimeru-isekai-kouryaku-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159863.jpg"
+    },
+    {
+     "title": "Tempal: Item no Chikara",
+     "slug": "tempal-chikara-sub-indo",
+     "url": "/anime/anime/tempal-chikara-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/09/160022.jpg"
+    },
+    {
+     "title": "Tensei Goblin dakedo Shitsumon Aru",
+     "slug": "tensei-goblin-shitsumon-sub-indo",
+     "url": "/anime/anime/tensei-goblin-shitsumon-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159941.jpg"
+    },
+    {
+     "title": "Tensei Kizoku, Kantei Skill de Nariagaru Season 3",
+     "slug": "tensei-skill-nariagaru-s3-sub-ind",
+     "url": "/anime/anime/tensei-skill-nariagaru-s3-sub-ind",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/09/159859.jpg"
+    }
+   ]
+  },
+  {
+   "day": "Selasa",
+   "anime_list": [
+    {
+     "title": "Chii Fuyo",
+     "slug": "chii-fuyo-sub-indo",
+     "url": "/anime/anime/chii-fuyo-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160339.jpg"
+    },
+    {
+     "title": "Chitose-kun wa Ramune Bin no Naka Part 2",
+     "slug": "chitose-ramune-bin-naka-p2-sub-indo",
+     "url": "/anime/anime/chitose-ramune-bin-naka-p2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Chitose-kun-wa-Ramune-Bin-no-Naka-Part-2.jpg"
+    },
+    {
+     "title": "Kyouran Reijou Nia Liston",
+     "slug": "kyouran-reijou-liston-sub-indo",
+     "url": "/anime/anime/kyouran-reijou-liston-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Kyouran-Reijou-Nia-Liston.jpg"
+    },
+    {
+     "title": "Psyren",
+     "slug": "psyren-sub-indo",
+     "url": "/anime/anime/psyren-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160405.jpg"
+    }
+   ]
+  },
+  {
+   "day": "Rabu",
+   "anime_list": [
+    {
+     "title": "Sekai Saikyou no Majo, Hajimemashita",
+     "slug": "sekai-hajimemashita-sub-indo",
+     "url": "/anime/anime/sekai-hajimemashita-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159753.jpg"
+    },
+    {
+     "title": "Sora wa Akai Kawa no Hotori",
+     "slug": "sora-akai-kawa-hotori-sub-indo",
+     "url": "/anime/anime/sora-akai-kawa-hotori-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/07/Sora-wa-Akai-Kawa-no-Hotori-Sub.jpg"
+    },
+    {
+     "title": "Tantei wa Mou, Shindeiru. Season 2",
+     "slug": "tante-mou-shindeiru-s2-sub-indo",
+     "url": "/anime/anime/tante-mou-shindeiru-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160406.jpg"
+    }
+   ]
+  },
+  {
+   "day": "Kamis",
+   "anime_list": [
+    {
+     "title": "FX Senshi Kurumi-chan",
+     "slug": "fx-senshi-kurumi-sub-indo",
+     "url": "/anime/anime/fx-senshi-kurumi-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160253.jpg"
+    },
+    {
+     "title": "Kikansha no Mahou wa Tokubetsu desu Season 2",
+     "slug": "kikansha-mahou-tokubetsu-s2-sub-indo",
+     "url": "/anime/anime/kikansha-mahou-tokubetsu-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160052.jpg"
+    },
+    {
+     "title": "Koori no Jouheki Season 2",
+     "slug": "koori-jouheki-s2-sub-indo",
+     "url": "/anime/anime/koori-jouheki-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159754.jpg"
+    },
+    {
+     "title": "Sasaki to Pii-chan Season 2",
+     "slug": "sasaki-pii-chan-s2-sub-indo",
+     "url": "/anime/anime/sasaki-pii-chan-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159979.jpg"
+    },
+    {
+     "title": "Shin Tennis no Oujisama: U-17 World Cup - Kesshou Member Ketteisen",
+     "slug": "shin-u-17-world-cup-sub-indo",
+     "url": "/anime/anime/shin-u-17-world-cup-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159518.jpg"
+    },
+    {
+     "title": "Tensei shitara Ken deshita Season 2",
+     "slug": "tensei-deshita-s2-sub-indo",
+     "url": "/anime/anime/tensei-deshita-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/09/159559.jpg"
+    }
+   ]
+  },
+  {
+   "day": "Jumat",
+   "anime_list": [
+    {
+     "title": "Hyouken no Majutsushi ga Sekai wo Suberu Season 2",
+     "slug": "hyouken-suberu-s2-sub-indo",
+     "url": "/anime/anime/hyouken-suberu-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159644.jpg"
+    },
+    {
+     "title": "Steel Ball Run: JoJo no Kimyou na Bouken",
+     "slug": "jojo-steel-ball-run-sub-indo",
+     "url": "/anime/anime/jojo-steel-ball-run-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/03/154111.jpg"
+    },
+    {
+     "title": "Tetsuryou! Meet with Tetsudou Musume",
+     "slug": "tetsuryou-meet-tetsudou-sub-indo",
+     "url": "/anime/anime/tetsuryou-meet-tetsudou-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Tetsuryou-Meet-with-Tetsudou-Musume.jpg"
+    },
+    {
+     "title": "Tokyo Revengers Season 4",
+     "slug": "tokyo-revs-sanhen-sub-indo",
+     "url": "/anime/anime/tokyo-revs-sanhen-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159720.jpg"
+    },
+    {
+     "title": "Tsuihou sareta Tensei Juukishi wa Game Chishiki de Musou suru",
+     "slug": "tsuihou-game-chishiki-suru-sub-indo",
+     "url": "/anime/anime/tsuihou-game-chishiki-suru-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/07/Tsuihou-sareta-Tensei-Juukishi-wa-Game-Chishiki-de-Musou-suru.jpg"
+    }
+   ]
+  },
+  {
+   "day": "Sabtu",
+   "anime_list": [
+    {
+     "title": "Gensou Suikoden",
+     "slug": "genso-suikoden-sub-indo",
+     "url": "/anime/anime/genso-suikoden-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160352.jpg"
+    },
+    {
+     "title": "Hotaru no Yomeiri",
+     "slug": "hotaru-yomeiri-sub-indo",
+     "url": "/anime/anime/hotaru-yomeiri-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Hotaru-no-Yomeiri.jpg"
+    },
+    {
+     "title": "Kusuriya no Hitorigoto Season 3",
+     "slug": "kusuriya-hitorigoto-s3-sub-indo",
+     "url": "/anime/anime/kusuriya-hitorigoto-s3-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160277-1.jpg"
+    },
+    {
+     "title": "Romelia Senki",
+     "slug": "romelia-senki-sub-indo",
+     "url": "/anime/anime/romelia-senki-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Romelia-Senki.jpg"
+    },
+    {
+     "title": "Shiotaiou no Satou-san ga Ore ni dake Amai",
+     "slug": "shiotaiou-satou-amai-sub-indo",
+     "url": "/anime/anime/shiotaiou-satou-amai-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160129.jpg"
+    },
+    {
+     "title": "Shuiro no Kamen",
+     "slug": "shuiro-kamen-sub-indo",
+     "url": "/anime/anime/shuiro-kamen-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159977.jpg"
+    },
+    {
+     "title": "Tensei shita Daiseijo wa, Seijo de Aru Koto wo Hitakakusu",
+     "slug": "tensei-shita-daiseijo-sub-indo",
+     "url": "/anime/anime/tensei-shita-daiseijo-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/156338.jpg"
+    },
+    {
+     "title": "Toaru Anbu no Item",
+     "slug": "toaru-anbu-item-sub-indo",
+     "url": "/anime/anime/toaru-anbu-item-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159988.jpg"
+    },
+    {
+     "title": "Tougen Anki: Nikko Kegon no Taki-hen",
+     "slug": "tougen-nikko-kegon-sub-indo",
+     "url": "/anime/anime/tougen-nikko-kegon-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160147.jpg"
+    },
+    {
+     "title": "Uchi no Otouto-domo ga Sumimasen",
+     "slug": "uchi-otouto-sumimasen-sub-indo",
+     "url": "/anime/anime/uchi-otouto-sumimasen-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/07/Uchi-no-Otouto-domo-ga-Sumimasen.jpg"
+    },
+    {
+     "title": "Yasei no Last Boss ga Arawareta! Season 2",
+     "slug": "yasei-last-bos-s2-sub-indo",
+     "url": "/anime/anime/yasei-last-bos-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/09/160128.jpg"
+    }
+   ]
+  },
+  {
+   "day": "Minggu",
+   "anime_list": [
+    {
+     "title": "#Zombie Sagashitemasu",
+     "slug": "zombie-saga-sub-indo",
+     "url": "/anime/anime/zombie-saga-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160025.jpg"
+    },
+    {
+     "title": "Ao Ashi Season 2",
+     "slug": "aoashi-s2-sub-indo",
+     "url": "/anime/anime/aoashi-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/158726.jpg"
+    },
+    {
+     "title": "Ao no Hako Season 2",
+     "slug": "ao-hako-s2-sub-indo",
+     "url": "/anime/anime/ao-hako-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160267.jpg"
+    },
+    {
+     "title": "Black Clover Season 2",
+     "slug": "blk-clver-s2-sub-indo",
+     "url": "/anime/anime/blk-clver-s2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Black-Clover-Season-2-Sub.jpg"
+    },
+    {
+     "title": "Kashita Maryoku wa \"Revo Barai\" de Kyousei Choushuu",
+     "slug": "kashita-evo-barai-choushuu-sub-indo",
+     "url": "/anime/anime/kashita-evo-barai-choushuu-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159735.jpg"
+    },
+    {
+     "title": "Magical★Explorer",
+     "slug": "magic-explor-sub-indo",
+     "url": "/anime/anime/magic-explor-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/09/160106.jpg"
+    },
+    {
+     "title": "One Piece",
+     "slug": "1piece-sub-indo",
+     "url": "/anime/anime/1piece-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2021/05/One-Piece-Sub-Indo.jpg"
+    },
+    {
+     "title": "Saikyosoubi",
+     "slug": "saikyosoubi-sub-indo",
+     "url": "/anime/anime/saikyosoubi-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160053.jpg"
+    },
+    {
+     "title": "Tank Chair",
+     "slug": "tank-chair-sub-indo",
+     "url": "/anime/anime/tank-chair-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Tank-Chair.jpg"
+    },
+    {
+     "title": "Vertex Force",
+     "slug": "vrtex-force-sub-indo",
+     "url": "/anime/anime/vrtex-force-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160012.jpg"
+    },
+    {
+     "title": "Yowaki Max",
+     "slug": "yowaki-max-sub-indo",
+     "url": "/anime/anime/yowaki-max-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159886.jpg"
+    },
+    {
+     "title": "Yozakura-san Chi no Daisakusen Season 2 Part 2",
+     "slug": "yozakura-daisakusen-s2p2-sub-indo",
+     "url": "/anime/anime/yozakura-daisakusen-s2p2-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160135.jpg"
+    }
+   ]
+  },
+  {
+   "day": "Random",
+   "anime_list": [
+    {
+     "title": "Seitokai ni mo Ana wa Aru!",
+     "slug": "seitokai-ana-aru-sub-indo",
+     "url": "/anime/anime/seitokai-ana-aru-sub-indo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160134.jpg"
+    }
+   ]
+  }
+ ]
+}

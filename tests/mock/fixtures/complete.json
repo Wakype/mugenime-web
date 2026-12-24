@@ -1,0 +1,245 @@
+{
+ "status": "success",
+ "creator": "Sanka Vollerei",
+ "statusCode": 200,
+ "statusMessage": "OK",
+ "message": "",
+ "ok": true,
+ "data": {
+  "animeList": [
+   {
+    "title": "Futsutsuka na Akujo dewa Gozaimasu ga",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/12/Futsutsuka-na-Akujo-dewa-Gozaimasu-ga-Sub-Indo.jpg",
+    "episodes": 11,
+    "score": "8.18",
+    "lastReleaseDate": "17 Des",
+    "animeId": "futsutsuka-akujo-gozaimasu-sub-indo",
+    "href": "/anime/anime/futsutsuka-akujo-gozaimasu-sub-indo"
+   },
+   {
+    "title": "Yomi no Tsugai",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/12/Yomi-no-Tsugai-Sub-Indo.jpg",
+    "episodes": 24,
+    "score": "7.80",
+    "lastReleaseDate": "04 Des",
+    "animeId": "yomi-tsugai-sub-indo",
+    "href": "/anime/anime/yomi-tsugai-sub-indo"
+   },
+   {
+    "title": "Youjo Senki Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/11/Youjo-Senki-Season-2-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "8.09",
+    "lastReleaseDate": "26 Nov",
+    "animeId": "youjo-senki-s2-sub-indo",
+    "href": "/anime/anime/youjo-senki-s2-sub-indo"
+   },
+   {
+    "title": "KokoOre",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/KokoOre-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "6.18",
+    "lastReleaseDate": "24 Nov",
+    "animeId": "kokoore-sub-indo",
+    "href": "/anime/anime/kokoore-sub-indo"
+   },
+   {
+    "title": "Mujikaku Seijo wa Kyou mo Muishiki ni Chikara wo Tare Nagasu",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Mujikaku-Seijo-wa-Kyou-mo-Muishiki-ni-Chikara-wo-Tare-Nagasu-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "6.28",
+    "lastReleaseDate": "23 Nov",
+    "animeId": "mujikaku-seijo-nagasu-sub-indo",
+    "href": "/anime/anime/mujikaku-seijo-nagasu-sub-indo"
+   },
+   {
+    "title": "Tai-Ari deshita. Ojousama wa Kakutou Game nante Shinai",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Tai-Ari-deshita.-Ojousama-wa-Kakutou-Game-nante-Shinai-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "7.48",
+    "lastReleaseDate": "17 Nov",
+    "animeId": "yai-ari-deshita-sub-indo",
+    "href": "/anime/anime/yai-ari-deshita-sub-indo"
+   },
+   {
+    "title": "Super no Ura de Yani Suu Futari",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Super-no-Ura-de-Yani-Suu-Futari-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "8.20",
+    "lastReleaseDate": "03 Nov",
+    "animeId": "super-yani-suu-futari-sub-indo",
+    "href": "/anime/anime/super-yani-suu-futari-sub-indo"
+   },
+   {
+    "title": "Saijo no Osewa",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Saijo-no-Osewa-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "6.88",
+    "lastReleaseDate": "14 Okt",
+    "animeId": "saijo-osewa-sub-indo",
+    "href": "/anime/anime/saijo-osewa-sub-indo"
+   },
+   {
+    "title": "World Is Dancing",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/World-Is-Dancing-Sub-Indo.jpg",
+    "episodes": 13,
+    "score": "7.27",
+    "lastReleaseDate": "14 Okt",
+    "animeId": "world-dancing-sub-indo",
+    "href": "/anime/anime/world-dancing-sub-indo"
+   },
+   {
+    "title": "Otome Kaijuu Carameliser",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Otome-Kaijuu-Carameliser-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "7.49",
+    "lastReleaseDate": "12 Okt",
+    "animeId": "kaijuu-carameliser-sub-indo",
+    "href": "/anime/anime/kaijuu-carameliser-sub-indo"
+   },
+   {
+    "title": "Sayonara Lara",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Sayonara-Lara-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "7.65",
+    "lastReleaseDate": "12 Okt",
+    "animeId": "sayonara-lara-sub-indo",
+    "href": "/anime/anime/sayonara-lara-sub-indo"
+   },
+   {
+    "title": "Oni no Hanayome",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Oni-no-Hanayome-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "6.82",
+    "lastReleaseDate": "03 Okt",
+    "animeId": "oni-hanayome-sub-indo",
+    "href": "/anime/anime/oni-hanayome-sub-indo"
+   },
+   {
+    "title": "Hyakkano Season 3",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Hyakkano-Season-3-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "8.08",
+    "lastReleaseDate": "30 Sep",
+    "animeId": "hyakkano-s3-sub-ind",
+    "href": "/anime/anime/hyakkano-s3-sub-ind"
+   },
+   {
+    "title": "Ryoumin 0-nin Start no Henkyou Ryoushu-sama",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Ryoumin-0-nin-Start-no-Henkyou-Ryoushu-sama-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "6.84",
+    "lastReleaseDate": "28 Sep",
+    "animeId": "ryoumin-ryoushu-sub-indo",
+    "href": "/anime/anime/ryoumin-ryoushu-sub-indo"
+   },
+   {
+    "title": "Hanazakari no Kimitachi e Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Hanazakari-no-Kimitachi-e-Season-2-Sub-Indo.jpg",
+    "episodes": 13,
+    "score": "7.25",
+    "lastReleaseDate": "26 Sep",
+    "animeId": "hanazakari-kimitachi-s2-sub-indo",
+    "href": "/anime/anime/hanazakari-kimitachi-s2-sub-indo"
+   },
+   {
+    "title": "Lv999 no Murabito",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Lv999-no-Murabito-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "6.12",
+    "lastReleaseDate": "26 Sep",
+    "animeId": "lv999-murabito-sub-indo",
+    "href": "/anime/anime/lv999-murabito-sub-indo"
+   },
+   {
+    "title": "Snowball Earth",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Snowball-Earth-Sub-Indo.jpg",
+    "episodes": 13,
+    "score": "6.95",
+    "lastReleaseDate": "19 Sep",
+    "animeId": "snowball-earth-sub-indo",
+    "href": "/anime/anime/snowball-earth-sub-indo"
+   },
+   {
+    "title": "Replica datte, Koi wo Suru.",
+    "poster": "https://otakudesu.show/wp-content/themes/Animestream/inc/img/noimage.jpg",
+    "episodes": 13,
+    "score": "7.07",
+    "lastReleaseDate": "16 Sep",
+    "animeId": "replica-datte-suru-sub-indo",
+    "href": "/anime/anime/replica-datte-suru-sub-indo"
+   },
+   {
+    "title": "Rakudai Kenja no Gakuin Musou",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Rakudai-Kenja-no-Gakuin-Musou-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "6.20",
+    "lastReleaseDate": "16 Sep",
+    "animeId": "rakudai-kenja-gakuin-musou-sub-indo",
+    "href": "/anime/anime/rakudai-kenja-gakuin-musou-sub-indo"
+   },
+   {
+    "title": "Neko to Ryuu",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Neko-to-Ryuu-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "7.84",
+    "lastReleaseDate": "15 Sep",
+    "animeId": "neko-ryuu-sub-indo",
+    "href": "/anime/anime/neko-ryuu-sub-indo"
+   },
+   {
+    "title": "Nippon Sangoku",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Nippon-Sangoku-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "8.53",
+    "lastReleaseDate": "15 Sep",
+    "animeId": "nippon-sangoku-sub-indo",
+    "href": "/anime/anime/nippon-sangoku-sub-indo"
+   },
+   {
+    "title": "Megami \"Isekai Tensei Nani ni Naritai desu ka\" Ore \"Yuusha no Rokkotsu de\"",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Megami-Isekai-Tensei-Nani-ni-Naritai-desu-ka-Ore-Yuusha-no-Rokkotsu-de-Sub-Indo.jpg",
+    "episodes": 12,
+    "score": "7.35",
+    "lastReleaseDate": "14 Sep",
+    "animeId": "my-ribdiculous-reincarnation-sub-indo",
+    "href": "/anime/anime/my-ribdiculous-reincarnation-sub-indo"
+   },
+   {
+    "title": "Marriagetoxin",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Marriagetoxin-Sub-Indo.jpg",
+    "episodes": 13,
+    "score": "7.57",
+    "lastReleaseDate": "14 Sep",
+    "animeId": "marratoxin-sub-indo",
+    "href": "/anime/anime/marratoxin-sub-indo"
+   },
+   {
+    "title": "Koori no Jouheki",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Koori-no-Jouheki-Sub-Indo.jpg",
+    "episodes": 14,
+    "score": "8.25",
+    "lastReleaseDate": "10 Sep",
+    "animeId": "koori-jouheki-sub-indo",
+    "href": "/anime/anime/koori-jouheki-sub-indo"
+   },
+   {
+    "title": "Hidarikiki no Eren",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Hidarikiki-no-Eren-Sub-Indo.jpg",
+    "episodes": 13,
+    "score": "6.27",
+    "lastReleaseDate": "08 Sep",
+    "animeId": "hidarikiki-eren-sub-indo",
+    "href": "/anime/anime/hidarikiki-eren-sub-indo"
+   }
+  ]
+ },
+ "pagination": {
+  "currentPage": 1,
+  "hasPrevPage": false,
+  "prevPage": null,
+  "hasNextPage": true,
+  "nextPage": 2,
+  "totalPages": 68
+ }
+}

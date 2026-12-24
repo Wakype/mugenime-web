@@ -1,0 +1,246 @@
+{
+ "status": "success",
+ "creator": "Sanka Vollerei",
+ "statusCode": 200,
+ "statusMessage": "OK",
+ "message": "",
+ "ok": true,
+ "data": {
+  "ongoing": {
+   "href": "/anime/ongoing-anime",
+   "animeList": [
+    {
+     "title": "Hyouken no Majutsushi ga Sekai wo Suberu Season 2",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159644.jpg",
+     "episodes": 12,
+     "releaseDay": "Jumat",
+     "latestReleaseDate": "25 Des",
+     "animeId": "hyouken-suberu-s2-sub-indo",
+     "href": "/anime/anime/hyouken-suberu-s2-sub-indo"
+    },
+    {
+     "title": "Tsuihou sareta Tensei Juukishi wa Game Chishiki de Musou suru",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/07/Tsuihou-sareta-Tensei-Juukishi-wa-Game-Chishiki-de-Musou-suru.jpg",
+     "episodes": 26,
+     "releaseDay": "Jumat",
+     "latestReleaseDate": "25 Des",
+     "animeId": "tsuihou-game-chishiki-suru-sub-indo",
+     "href": "/anime/anime/tsuihou-game-chishiki-suru-sub-indo"
+    },
+    {
+     "title": "Koori no Jouheki Season 2",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159754.jpg",
+     "episodes": 13,
+     "releaseDay": "Kamis",
+     "latestReleaseDate": "24 Des",
+     "animeId": "koori-jouheki-s2-sub-indo",
+     "href": "/anime/anime/koori-jouheki-s2-sub-indo"
+    },
+    {
+     "title": "Kikansha no Mahou wa Tokubetsu desu Season 2",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160052.jpg",
+     "episodes": 12,
+     "releaseDay": "Kamis",
+     "latestReleaseDate": "24 Des",
+     "animeId": "kikansha-mahou-tokubetsu-s2-sub-indo",
+     "href": "/anime/anime/kikansha-mahou-tokubetsu-s2-sub-indo"
+    },
+    {
+     "title": "Shin Tennis no Oujisama: U-17 World Cup - Kesshou Member Ketteisen",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159518.jpg",
+     "episodes": 13,
+     "releaseDay": "Kamis",
+     "latestReleaseDate": "24 Des",
+     "animeId": "shin-u-17-world-cup-sub-indo",
+     "href": "/anime/anime/shin-u-17-world-cup-sub-indo"
+    },
+    {
+     "title": "Tantei wa Mou, Shindeiru. Season 2",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160406.jpg",
+     "episodes": 12,
+     "releaseDay": "Rabu",
+     "latestReleaseDate": "23 Des",
+     "animeId": "tante-mou-shindeiru-s2-sub-indo",
+     "href": "/anime/anime/tante-mou-shindeiru-s2-sub-indo"
+    },
+    {
+     "title": "Sekai Saikyou no Majo, Hajimemashita",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159753.jpg",
+     "episodes": 12,
+     "releaseDay": "Rabu",
+     "latestReleaseDate": "23 Des",
+     "animeId": "sekai-hajimemashita-sub-indo",
+     "href": "/anime/anime/sekai-hajimemashita-sub-indo"
+    },
+    {
+     "title": "Sasaki to Pii-chan Season 2",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159979.jpg",
+     "episodes": 12,
+     "releaseDay": "Kamis",
+     "latestReleaseDate": "23 Des",
+     "animeId": "sasaki-pii-chan-s2-sub-indo",
+     "href": "/anime/anime/sasaki-pii-chan-s2-sub-indo"
+    },
+    {
+     "title": "Shiotaiou no Satou-san ga Ore ni dake Amai",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160129.jpg",
+     "episodes": 12,
+     "releaseDay": "Sabtu",
+     "latestReleaseDate": "23 Des",
+     "animeId": "shiotaiou-satou-amai-sub-indo",
+     "href": "/anime/anime/shiotaiou-satou-amai-sub-indo"
+    },
+    {
+     "title": "Chitose-kun wa Ramune Bin no Naka Part 2",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Chitose-kun-wa-Ramune-Bin-no-Naka-Part-2.jpg",
+     "episodes": 11,
+     "releaseDay": "Selasa",
+     "latestReleaseDate": "23 Des",
+     "animeId": "chitose-ramune-bin-naka-p2-sub-indo",
+     "href": "/anime/anime/chitose-ramune-bin-naka-p2-sub-indo"
+    },
+    {
+     "title": "Chii Fuyo",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160339.jpg",
+     "episodes": 12,
+     "releaseDay": "Selasa",
+     "latestReleaseDate": "23 Des",
+     "animeId": "chii-fuyo-sub-indo",
+     "href": "/anime/anime/chii-fuyo-sub-indo"
+    },
+    {
+     "title": "Gensou Suikoden",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160352.jpg",
+     "episodes": 12,
+     "releaseDay": "Sabtu",
+     "latestReleaseDate": "23 Des",
+     "animeId": "genso-suikoden-sub-indo",
+     "href": "/anime/anime/genso-suikoden-sub-indo"
+    },
+    {
+     "title": "Kyouran Reijou Nia Liston",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Kyouran-Reijou-Nia-Liston.jpg",
+     "episodes": 12,
+     "releaseDay": "Selasa",
+     "latestReleaseDate": "22 Des",
+     "animeId": "kyouran-reijou-liston-sub-indo",
+     "href": "/anime/anime/kyouran-reijou-liston-sub-indo"
+    },
+    {
+     "title": "Psyren",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160405.jpg",
+     "episodes": 9,
+     "releaseDay": "Selasa",
+     "latestReleaseDate": "21 Des",
+     "animeId": "psyren-sub-indo",
+     "href": "/anime/anime/psyren-sub-indo"
+    },
+    {
+     "title": "Tensei Goblin dakedo Shitsumon Aru",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159941.jpg",
+     "episodes": 12,
+     "releaseDay": "Senin",
+     "latestReleaseDate": "21 Des",
+     "animeId": "tensei-goblin-shitsumon-sub-indo",
+     "href": "/anime/anime/tensei-goblin-shitsumon-sub-indo"
+    }
+   ]
+  },
+  "completed": {
+   "href": "/anime/complete-anime",
+   "animeList": [
+    {
+     "title": "Futsutsuka na Akujo dewa Gozaimasu ga",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/12/Futsutsuka-na-Akujo-dewa-Gozaimasu-ga-Sub-Indo.jpg",
+     "episodes": 11,
+     "score": "8.18",
+     "lastReleaseDate": "17 Des",
+     "animeId": "futsutsuka-akujo-gozaimasu-sub-indo",
+     "href": "/anime/anime/futsutsuka-akujo-gozaimasu-sub-indo"
+    },
+    {
+     "title": "Yomi no Tsugai",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/12/Yomi-no-Tsugai-Sub-Indo.jpg",
+     "episodes": 24,
+     "score": "7.80",
+     "lastReleaseDate": "04 Des",
+     "animeId": "yomi-tsugai-sub-indo",
+     "href": "/anime/anime/yomi-tsugai-sub-indo"
+    },
+    {
+     "title": "Youjo Senki Season 2",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/11/Youjo-Senki-Season-2-Sub-Indo.jpg",
+     "episodes": 12,
+     "score": "8.09",
+     "lastReleaseDate": "26 Nov",
+     "animeId": "youjo-senki-s2-sub-indo",
+     "href": "/anime/anime/youjo-senki-s2-sub-indo"
+    },
+    {
+     "title": "KokoOre",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/09/KokoOre-Sub-Indo.jpg",
+     "episodes": 12,
+     "score": "6.18",
+     "lastReleaseDate": "24 Nov",
+     "animeId": "kokoore-sub-indo",
+     "href": "/anime/anime/kokoore-sub-indo"
+    },
+    {
+     "title": "Mujikaku Seijo wa Kyou mo Muishiki ni Chikara wo Tare Nagasu",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Mujikaku-Seijo-wa-Kyou-mo-Muishiki-ni-Chikara-wo-Tare-Nagasu-Sub-Indo.jpg",
+     "episodes": 12,
+     "score": "6.28",
+     "lastReleaseDate": "23 Nov",
+     "animeId": "mujikaku-seijo-nagasu-sub-indo",
+     "href": "/anime/anime/mujikaku-seijo-nagasu-sub-indo"
+    },
+    {
+     "title": "Tai-Ari deshita. Ojousama wa Kakutou Game nante Shinai",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Tai-Ari-deshita.-Ojousama-wa-Kakutou-Game-nante-Shinai-Sub-Indo.jpg",
+     "episodes": 12,
+     "score": "7.48",
+     "lastReleaseDate": "17 Nov",
+     "animeId": "yai-ari-deshita-sub-indo",
+     "href": "/anime/anime/yai-ari-deshita-sub-indo"
+    },
+    {
+     "title": "Super no Ura de Yani Suu Futari",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Super-no-Ura-de-Yani-Suu-Futari-Sub-Indo.jpg",
+     "episodes": 12,
+     "score": "8.20",
+     "lastReleaseDate": "03 Nov",
+     "animeId": "super-yani-suu-futari-sub-indo",
+     "href": "/anime/anime/super-yani-suu-futari-sub-indo"
+    },
+    {
+     "title": "Saijo no Osewa",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/09/Saijo-no-Osewa-Sub-Indo.jpg",
+     "episodes": 12,
+     "score": "6.88",
+     "lastReleaseDate": "14 Okt",
+     "animeId": "saijo-osewa-sub-indo",
+     "href": "/anime/anime/saijo-osewa-sub-indo"
+    },
+    {
+     "title": "World Is Dancing",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/World-Is-Dancing-Sub-Indo.jpg",
+     "episodes": 13,
+     "score": "7.27",
+     "lastReleaseDate": "14 Okt",
+     "animeId": "world-dancing-sub-indo",
+     "href": "/anime/anime/world-dancing-sub-indo"
+    },
+    {
+     "title": "Otome Kaijuu Carameliser",
+     "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Otome-Kaijuu-Carameliser-Sub-Indo.jpg",
+     "episodes": 12,
+     "score": "7.49",
+     "lastReleaseDate": "12 Okt",
+     "animeId": "kaijuu-carameliser-sub-indo",
+     "href": "/anime/anime/kaijuu-carameliser-sub-indo"
+    }
+   ]
+  }
+ },
+ "pagination": null
+}

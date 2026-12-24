@@ -1,76 +1,39 @@
 "use server";
 
-import { fetchAnime, fetchKomik } from "@/lib/api";
-import { AnimeDetail, SearchResult } from "@/lib/types";
-import { AdvanceSearchKomikResponse, KomikItem } from "@/lib/komikTypes";
+import { fetchKomik } from "@/lib/api";
+import { getAnimeIndex, optional } from "@/lib/catalogue";
+import type { AdvanceSearchKomikResponse, KomikItem } from "@/lib/komikTypes";
+import { matchTitles, normalizeKeyword } from "@/lib/search";
+import { allowVisitor } from "@/lib/visitorLimit";
 
-interface ApiSearchRawItem {
-  title: string;
-  poster: string;
-  status: string;
-  score: string;
-  animeId: string;
-  genreList: { title: string; genreId: string }[];
+export interface Suggestions {
+  anime: { title: string; slug: string }[];
+  komik: KomikItem[];
 }
 
-interface ApiSearchResponse {
-  animeList: ApiSearchRawItem[];
-}
+const EMPTY: Suggestions = { anime: [], komik: [] };
 
-export async function getAnimeDetailAction(
-  slug: string,
-): Promise<AnimeDetail | null> {
-  try {
-    const data = await fetchAnime<AnimeDetail>(`anime/anime/${slug}`, {
-      next: { revalidate: 86400 },
-    });
-    return data;
-  } catch (error) {
-    console.error(`Gagal fetch detail untuk ${slug}:`, error);
-    return null;
-  }
-}
+/**
+ * Saran selama pengunjung mengetik. Judul anime dicocokkan dengan daftar A–Z
+ * yang sudah tersimpan di cache, jadi mengetik tidak memakai kuota API anime.
+ */
+export async function suggestAction(input: string): Promise<Suggestions> {
+  if (typeof input !== "string") return EMPTY;
+  const keyword = normalizeKeyword(input);
+  if (keyword.length < 3) return EMPTY;
+  if (!(await allowVisitor("suggest", 40))) return EMPTY;
 
-export async function searchAnimeAction(
-  keyword: string,
-): Promise<SearchResult[]> {
-  if (!keyword || keyword.trim().length < 3) return [];
+  const [index, komik] = await Promise.all([
+    optional(getAnimeIndex()),
+    optional(
+      fetchKomik<AdvanceSearchKomikResponse>(
+        `advanceSearch?page=1&take=5&sort=latest&sortOrder=desc&search=${encodeURIComponent(keyword)}`,
+      ),
+    ),
+  ]);
 
-  try {
-    const res = await fetchAnime<ApiSearchResponse>(
-      `anime/search/${encodeURIComponent(keyword)}`,
-    );
-
-    if (res && Array.isArray(res.animeList)) {
-      return res.animeList.map((item) => ({
-        title: item.title,
-        slug: item.animeId,
-        poster: item.poster,
-        status: item.status,
-        rating: item.score,
-        genres: item.genreList,
-        url: `/anime/${item.animeId}`,
-      }));
-    }
-
-    return [];
-  } catch (error) {
-    console.error("Search Error:", error);
-    return [];
-  }
-}
-
-export async function searchKomikAction(keyword: string): Promise<KomikItem[]> {
-  if (!keyword || keyword.trim().length < 3) return [];
-
-  try {
-    const res = await fetchKomik<AdvanceSearchKomikResponse>(
-      `advanceSearch?page=1&take=5&sort=latest&sortOrder=desc&search=${encodeURIComponent(keyword)}`,
-    );
-
-    return res?.data?.data || [];
-  } catch (error) {
-    console.error("Komik Search Error:", error);
-    return [];
-  }
+  return {
+    anime: matchTitles(index?.list ?? [], keyword, 6),
+    komik: komik?.data?.data?.slice(0, 5) ?? [],
+  };
 }

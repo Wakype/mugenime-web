@@ -6,11 +6,12 @@ export interface Anime {
   releaseDay?: string;
   latestReleaseDate?: string;
   otakudesu_url?: string;
-  episodes?: string;
+  episodes?: number | string | null;
   score?: string;
   lastReleaseDate?: string;
   genres?: Genre[];
-  synopsis?: string;
+  /** Nama field dari endpoint genre dan pencarian. */
+  genreList?: Genre[];
   season?: string;
   studios?: string;
 }
@@ -170,26 +171,6 @@ export interface AnimeConnection {
   otakudesuUrl: string;
 }
 
-export interface BatchResponse {
-  title: string;
-  animeId: string;
-  poster: string;
-  status: string;
-  downloadUrl: {
-    formats: {
-      title: string;
-      qualities: {
-        title: string;
-        size: string;
-        urls: {
-          title: string;
-          url: string;
-        }[];
-      }[];
-    }[];
-  };
-}
-
 export interface ScheduleAnime {
   title: string;
   url: string;
@@ -270,6 +251,7 @@ export interface BatchResponse {
   title: string;
   animeId: string;
   poster: string;
+  status?: string;
   downloadUrl: {
     formats: BatchFormat[];
   };
@@ -285,6 +267,13 @@ export interface SearchResult {
   url: string;
 }
 
-export interface SearchResponse {
-  data: SearchResult[];
+export interface SearchAnimeResponse {
+  animeList: {
+    title: string;
+    poster: string;
+    status: string;
+    score: string;
+    animeId: string;
+    genreList?: Genre[];
+  }[];
 }

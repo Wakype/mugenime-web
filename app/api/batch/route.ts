@@ -1,25 +1,25 @@
-import { fetchAnime } from "@/lib/api";
-import { BatchResponse } from "@/lib/types";
 import { NextRequest, NextResponse } from "next/server";
+import { getBatch } from "@/lib/catalogue";
+import { toSegment } from "@/lib/slug";
+import { UpstreamBusyError } from "@/lib/upstream/limiter";
+import { allowVisitor } from "@/lib/visitorLimit";
 
 export async function GET(request: NextRequest) {
-  const searchParams = request.nextUrl.searchParams;
-  const slug = searchParams.get("slug");
-
-  if (!slug) {
-    return NextResponse.json({ error: "Slug is required" }, { status: 400 });
+  const slug = request.nextUrl.searchParams.get("slug") ?? "";
+  if (!toSegment(slug)) {
+    return NextResponse.json({ error: "Slug tidak valid" }, { status: 400 });
+  }
+  if (!(await allowVisitor("batch", 20))) {
+    return NextResponse.json({ error: "Terlalu banyak permintaan" }, { status: 429 });
   }
 
   try {
-    // Memanggil fungsi fetchAnime yang ada di lib/api.ts
-    // Endpoint: /anime/batch/:slug
-    const data = await fetchAnime<BatchResponse>(`anime/batch/${slug}`);
-    return NextResponse.json({ data });
+    return NextResponse.json({ data: await getBatch(slug) });
   } catch (error) {
-    console.error("[API Batch Error]", error);
+    console.error("[API Batch]", error);
     return NextResponse.json(
-      { error: "Failed to fetch batch" },
-      { status: 500 }
+      { error: "Gagal mengambil data batch" },
+      { status: error instanceof UpstreamBusyError ? 503 : 502 },
     );
   }
 }

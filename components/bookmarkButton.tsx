@@ -1,81 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Bookmark } from "lucide-react";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { useStore, BookmarkItem } from "@/lib/store";
+import { useStoreReady } from "@/hooks/useStoreReady";
+import { useStore, type BookmarkItem } from "@/lib/store";
+import { cn } from "@/lib/utils";
 
 interface BookmarkButtonProps {
-  data?: BookmarkItem;
+  data: BookmarkItem;
   className?: string;
 }
 
-export default function BookmarkButton({
-  data,
-  className,
-}: Readonly<BookmarkButtonProps>) {
-  const [mounted, setMounted] = useState(false);
+/** Bookmark disimpan di perangkat ini, bukan di akun. */
+export default function BookmarkButton({ data, className }: Readonly<BookmarkButtonProps>) {
+  const ready = useStoreReady();
   const { bookmarks, addBookmark, removeBookmark } = useStore();
+  const isSaved = ready && bookmarks.some((item) => item.slug === data.slug);
 
-  useEffect(() => {
-    useStore.persist.rehydrate();
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
-
-  if (!mounted || !data) {
-    return (
-      <Button
-        disabled
-        variant="outline"
-        size="lg"
-        className={cn("w-full rounded-xl gap-2", className)}
-      >
-        <Bookmark className="w-5 h-5" />
-        Bookmark
-      </Button>
-    );
-  }
-
-  const isBookmarked = bookmarks.some((b) => b.slug === data.slug);
-
-  const handleToggle = () => {
-    if (isBookmarked) {
+  const toggle = () => {
+    if (isSaved) {
       removeBookmark(data.slug);
-      toast.info("Dihapus dari Bookmark", {
-        description: `${data.title} telah dihapus dari daftar simpan.`,
-      });
+      toast("Dihapus dari bookmark");
     } else {
       addBookmark(data);
-      toast.success("Ditambahkan ke Bookmark", {
-        description: `${data.title} berhasil disimpan.`,
-      });
+      toast.success("Disimpan ke bookmark");
     }
   };
 
   return (
     <Button
-      onClick={handleToggle}
-      size="lg"
-      variant={isBookmarked ? "default" : "outline"}
-      className={cn(
-        "w-full rounded-xl transition-all duration-300 gap-2 shadow-sm cursor-pointer",
-        isBookmarked && "shadow-lg shadow-primary/20",
-        !isBookmarked && "hover:bg-secondary",
-        className,
-      )}
+      onClick={toggle}
+      disabled={!ready}
+      size="xl"
+      variant={isSaved ? "soft" : "secondary"}
+      aria-pressed={isSaved}
+      className={cn("disabled:opacity-100", className)}
     >
-      <Bookmark
-        className={cn(
-          "w-5 h-5 transition-transform duration-300",
-          isBookmarked ? "fill-current scale-110" : "fill-transparent",
-        )}
-      />
-      <span className="font-semibold">
-        {isBookmarked ? "Tersimpan" : "Bookmark"}
-      </span>
+      <Bookmark className={cn(isSaved && "fill-current")} />
+      {isSaved ? "Tersimpan" : "Simpan"}
     </Button>
   );
 }

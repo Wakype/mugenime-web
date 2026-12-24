@@ -1,47 +1,32 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { ArrowUp } from "lucide-react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      // Show button when page is scrolled down 400px
-      if (window.scrollY > 400) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener("scroll", toggleVisibility);
-
-    // Clean up the event listener on component unmount
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    const onScroll = () => setIsVisible(window.scrollY > 900);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
 
   return (
     <button
-      onClick={scrollToTop}
+      type="button"
+      data-scroll-top
+      aria-label="Kembali ke atas"
+      inert={!isVisible}
+      // Gerakannya mengikuti scroll-behavior di CSS, jadi menghormati reduced motion.
+      onClick={() => window.scrollTo({ top: 0 })}
       className={cn(
-        "cursor-pointer fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground ring-1 ring-white/10 transition-all duration-500 hover:bg-primary/90 hover:scale-110 active:scale-95 focus:outline-none",
-        isVisible
-          ? "translate-y-0 opacity-100"
-          : "translate-y-16 opacity-0 pointer-events-none",
+        "bg-popover hover:bg-accent fixed right-4 bottom-[calc(var(--bottom-bar)+env(safe-area-inset-bottom)+1rem)] z-40 grid size-11 place-items-center rounded-full border shadow-lg transition-[opacity,transform,background-color] duration-200 sm:right-8",
+        !isVisible && "translate-y-4 opacity-0",
       )}
-      aria-label="Scroll to top"
     >
-      <ArrowUp className="h-4 w-4 stroke-[2.5]" />
+      <ArrowUp className="size-5" aria-hidden />
     </button>
   );
 }

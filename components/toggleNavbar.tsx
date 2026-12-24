@@ -1,70 +1,53 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import Navbar from "@/components/navbar";
 import { cn } from "@/lib/utils";
 
-export default function ToggleNavbar() {
-  const pathname = usePathname();
-  const [isVisible, setIsVisible] = useState(true);
+/** Halaman baca komik: /komik/[slug]/[chapter]. */
+const isReader = (pathname: string) =>
+  pathname.startsWith("/komik/") && pathname.split("/").length === 4;
 
-  // Deteksi apakah user berada di route /komik/[slug]/[chapter]
-  // Contoh path: /komik/tokidoki-bosotto.../chapter-2
-  const isReaderPage =
-    pathname?.startsWith("/komik/") && pathname.split("/").length === 4;
+export default function ToggleNavbar() {
+  const pathname = usePathname() ?? "/";
+  // key mengulang keadaan tersembunyi setiap kali pindah chapter.
+  return isReader(pathname) ? <ReaderNavbar key={pathname} /> : <Navbar />;
+}
+
+/** Tersembunyi saat membaca, muncul dan hilang saat layar diketuk. */
+function ReaderNavbar() {
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    if (!isReaderPage) {
-      setIsVisible(true); // Selalu tampilkan jika bukan di halaman baca
-      return;
-    }
-
-    // Default tersembunyi saat pertama kali masuk ke halaman chapter
-    setIsVisible(false);
-
-    let lastScrollY = window.scrollY;
-
-    const handleScroll = () => {
-      // Sembunyikan navbar jika ada aktivitas scroll ke bawah (melewati 50px)
-      if (window.scrollY > lastScrollY && window.scrollY > 50) {
-        setIsVisible(false);
-      }
-      lastScrollY = window.scrollY;
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      if (window.scrollY > lastY && window.scrollY > 50) setIsVisible(false);
+      lastY = window.scrollY;
     };
-
-    const handleClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      // Jangan toggle jika user mengklik bagian dalam navbar itu sendiri
-      if (target.closest("#navbar-wrapper")) return;
-
-      // Munculkan / Sembunyikan saat layar diklik
-      setIsVisible((prev) => !prev);
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (target.closest("#navbar-wrapper, [role=dialog]")) return;
+      setIsVisible((visible) => !visible);
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("click", handleClick);
-
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("click", onClick);
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("click", handleClick);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("click", onClick);
     };
-  }, [isReaderPage]);
-
-  // Jika bukan halaman reader, render Navbar normal tanpa wrapper animasi tambahan
-  if (!isReaderPage) {
-    return <Navbar />;
-  }
+  }, []);
 
   return (
     <div
       id="navbar-wrapper"
+      inert={!isVisible}
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-transform duration-500 ease-in-out",
-        isVisible ? "translate-y-0" : "-translate-y-full",
+        "fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out",
+        !isVisible && "-translate-y-full",
       )}
     >
-      <Navbar />
+      <Navbar solid />
     </div>
   );
 }

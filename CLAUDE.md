@@ -64,4 +64,4 @@ One persisted Zustand store (`mugenime-storage` in localStorage). Bookmarks are 
 - User-facing text is Indonesian; toasts come from `sonner`.
 - Components are camelCase files in `components/`; `components/ui/` is shadcn (new-york, zinc).
 - Colour through the theme tokens in `app/globals.css` (`bg-card`, `text-muted-foreground`, `text-primary`) so light and dark both work. There is no `tailwind.config`.
-- New remote image hosts go in `images.remotePatterns` in `next.config.ts`.
+- New remote image hosts go in `images.remotePatterns` in `next.config.ts`. `/api/image-proxy` has its own allowlist (`otakudesu.*` posters only); extend it there if the anime API changes poster host.

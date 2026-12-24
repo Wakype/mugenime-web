@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchAnime } from "@/lib/api";
 import { ScheduleDay } from "@/lib/types";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -5,6 +6,12 @@ import { Calendar, Info } from "lucide-react";
 import ScheduleCard from "@/components/scheduleCard";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: "Jadwal Rilis Anime Sub Indo Setiap Hari - Mugenime",
+  description:
+    "Jadwal tayang anime subtitle Indonesia dari Senin sampai Minggu, diperbarui otomatis. Cek anime yang rilis hari ini.",
+};
 
 export default async function JadwalPage() {
   const scheduleData = await fetchAnime<ScheduleDay[]>("anime/schedule").catch(

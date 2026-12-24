@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchKomik } from "@/lib/api";
 import { PopularKomikResponse, KomikItem } from "@/lib/komikTypes";
 import { Separator } from "@/components/ui/separator";
@@ -7,6 +8,12 @@ import PopularFilter from "@/components/popularKomikFilter";
 import Pagination from "@/components/pagination";
 
 export const revalidate = 1800;
+
+export const metadata: Metadata = {
+  title: "Komik Populer Bahasa Indonesia - Mugenime",
+  description:
+    "Kumpulan manga, manhwa, dan manhua terpopuler yang sedang ramai dibaca, lengkap dalam bahasa Indonesia.",
+};
 
 interface PageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;

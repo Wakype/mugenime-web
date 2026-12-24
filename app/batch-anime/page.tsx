@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchKS } from "@/lib/api";
 import { KS_LatestResponse } from "@/lib/batchAnimeTypes";
 import { PackageOpen } from "lucide-react";
@@ -5,6 +6,12 @@ import BatchAnimeCard from "@/components/batchAnimeCard";
 import Pagination from "@/components/pagination";
 
 export const revalidate = 1800;
+
+export const metadata: Metadata = {
+  title: "Download Anime Batch Sub Indo - Mugenime",
+  description:
+    "Download anime batch subtitle Indonesia beresolusi tinggi. Seluruh episode tersedia dalam satu paket praktis.",
+};
 
 interface PageProps {
   searchParams: Promise<{ page?: string }>;

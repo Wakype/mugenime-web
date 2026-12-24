@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchAnime } from "@/lib/api";
 import { CompleteAnimeResponse } from "@/lib/types";
 import { CheckCircle2 } from "lucide-react";
@@ -5,6 +6,12 @@ import CompletedCard from "@/components/completedAnimeCard";
 import Pagination from "@/components/pagination";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: "Anime Tamat Sub Indo Lengkap - Mugenime",
+  description:
+    "Koleksi anime tamat subtitle Indonesia dengan episode lengkap. Maraton nonton tanpa menunggu episode baru setiap minggu.",
+};
 
 interface PageProps {
   searchParams: Promise<{ page?: string }>;

@@ -37,7 +37,7 @@ Three upstreams, each with its own fetcher, response shape and types file:
 
 Page pattern: an async server component exports `revalidate`, catches the fetch to `null`, and throws an `Error` with an Indonesian message when the essential data is missing (rendered by `app/error.tsx`). Optional data degrades to `null`. Interactive parts live in a client component that receives the data as props (`app/watch/...` → `components/watchView.tsx`).
 
-`/`, `/list-anime`, `/jadwal-anime` and `/komik` are prerendered, so `pnpm build` calls the live APIs and a dead anime API fails the deploy. `/komik` alone renders a maintenance notice during the build (`NEXT_PHASE` check); at runtime it throws like the others, so ISR keeps the last good page.
+`/`, `/list-anime`, `/jadwal-anime` and `/komik` are prerendered, so `pnpm build` calls the live APIs and a dead anime API fails the deploy. `/komik` alone renders a maintenance notice instead of throwing, and recovers on the next revalidate once its API is back.
 
 Listing pages share `components/pagination.tsx`. Server components pass it `pageUrlTemplate` (a string containing `{page}`), since functions cannot cross the server/client boundary.
 
@@ -61,6 +61,7 @@ One persisted Zustand store (`mugenime-storage` in localStorage). Bookmarks are 
 
 ## Conventions
 
+- Every indexable page exports its own Indonesian `title` (ending in `- Mugenime`) and `description`. A page without them silently inherits the home page's, which search engines treat as duplicates.
 - User-facing text is Indonesian; toasts come from `sonner`.
 - Components are camelCase files in `components/`; `components/ui/` is shadcn (new-york, zinc).
 - Colour through the theme tokens in `app/globals.css` (`bg-card`, `text-muted-foreground`, `text-primary`) so light and dark both work. There is no `tailwind.config`.

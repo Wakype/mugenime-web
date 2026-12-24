@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { fetchAnime } from "@/lib/api";
 import { AnimeListResponse } from "@/lib/types";
 import Link from "next/link";
 import { Library, ArrowUpRight } from "lucide-react";
 
 export const revalidate = 86400;
+
+export const metadata: Metadata = {
+  title: "Daftar Anime A-Z Sub Indo - Mugenime",
+  description:
+    "Indeks lengkap seluruh anime subtitle Indonesia di Mugenime, tersusun dari A sampai Z agar judul favoritmu mudah ditemukan.",
+};
 
 export default async function ListAnimePage() {
   const response = await fetchAnime<AnimeListResponse>("anime/unlimited").catch(

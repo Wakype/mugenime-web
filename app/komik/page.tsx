@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { fetchKomik } from "@/lib/api";
 import { KomikHomeResponse } from "@/lib/komikTypes";
 import { Megaphone, MessageCircle } from "lucide-react";
@@ -12,6 +13,12 @@ import ErrorFallback from "@/components/errorFallback";
 
 export const revalidate = 1800;
 
+export const metadata: Metadata = {
+  title: "Baca Komik Bahasa Indonesia: Manga, Manhwa, Manhua - Mugenime",
+  description:
+    "Baca manga, manhwa, dan manhua bahasa Indonesia. Temukan komik populer dan chapter terbaru di Mugenime.",
+};
+
 export default async function KomikHomePage() {
   const response = await fetchKomik<KomikHomeResponse>("home").catch((err) => {
     console.error("Failed to fetch komik home:", err);
@@ -21,20 +28,14 @@ export default async function KomikHomePage() {
   const data = response?.data;
 
   if (!data) {
-    // Halaman ini di-prerender saat build: tampilkan maintenance agar API komik
-    // yang mati tidak menggagalkan deploy. Saat runtime tetap throw supaya ISR
-    // mempertahankan halaman terakhir yang berhasil.
-    if (process.env.NEXT_PHASE === "phase-production-build") {
-      return (
-        <ErrorFallback
-          title="Komik Sedang Maintenance"
-          message="Layanan komik sedang dalam perbaikan. Silakan kembali lagi nanti."
-        />
-      );
-    }
-
-    throw new Error(
-      "Gagal memuat beranda komik. Server API mungkin sedang sibuk atau lambat, silakan muat ulang (refresh) halaman ini.",
+    // Jangan throw: halaman ini di-prerender, jadi API komik yang mati akan
+    // menggagalkan deploy dan sesekali menjawab 500 saat runtime. Halaman pulih
+    // sendiri pada revalidate berikutnya setelah API hidup lagi.
+    return (
+      <ErrorFallback
+        title="Komik Sedang Maintenance"
+        message="Layanan komik sedang dalam perbaikan. Silakan kembali lagi nanti."
+      />
     );
   }
 

@@ -23,6 +23,7 @@ import {
   getAdminComments,
   computeAdminCommentStats,
 } from "@/services/admin-comment-service";
+import { sanitizeCommentHtml } from "@/lib/sanitizeComment";
 
 export const revalidate = 0;
 
@@ -420,7 +421,7 @@ export default async function AdminDashboard() {
                                     <div
                                       className="text-sm text-foreground/80 leading-relaxed prose dark:prose-invert prose-sm max-w-none line-clamp-3"
                                       dangerouslySetInnerHTML={{
-                                        __html: c.content,
+                                        __html: sanitizeCommentHtml(c.content),
                                       }}
                                     />
                                   </div>

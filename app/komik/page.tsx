@@ -8,6 +8,7 @@ import PopularSlider from "@/components/popularKomikSlider";
 import CommentSection from "@/components/commentSection";
 import NewestKomikSection from "@/components/newestKomikSection";
 import AnnouncementSlider from "@/components/announcementSlider";
+import ErrorFallback from "@/components/errorFallback";
 
 export const revalidate = 1800;
 
@@ -20,6 +21,18 @@ export default async function KomikHomePage() {
   const data = response?.data;
 
   if (!data) {
+    // Halaman ini di-prerender saat build: tampilkan maintenance agar API komik
+    // yang mati tidak menggagalkan deploy. Saat runtime tetap throw supaya ISR
+    // mempertahankan halaman terakhir yang berhasil.
+    if (process.env.NEXT_PHASE === "phase-production-build") {
+      return (
+        <ErrorFallback
+          title="Komik Sedang Maintenance"
+          message="Layanan komik sedang dalam perbaikan. Silakan kembali lagi nanti."
+        />
+      );
+    }
+
     throw new Error(
       "Gagal memuat beranda komik. Server API mungkin sedang sibuk atau lambat, silakan muat ulang (refresh) halaman ini.",
     );

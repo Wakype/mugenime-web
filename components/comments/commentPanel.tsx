@@ -18,11 +18,17 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useComments } from "@/hooks/useComments";
 import { buildThreads, isDeleted, type CommentSort } from "@/lib/comments";
+import { cn } from "@/lib/utils";
 import type { CommentData } from "@/services/comment-service";
+
+const SORTS: { value: CommentSort; label: string }[] = [
+  { value: "newest", label: "Terbaru" },
+  { value: "oldest", label: "Terlama" },
+  { value: "popular", label: "Populer" },
+];
 
 interface CommentPanelProps {
   identifier: string;
@@ -44,29 +50,37 @@ export default function CommentPanel({ identifier, pageUrl, title, prompt }: Rea
         <h2 className="heading flex items-center gap-2.5 text-2xl lg:text-3xl">
           <MessageCircle className="text-primary size-6 shrink-0" aria-hidden />
           {title}
-          {count > 0 && <span className="text-muted-foreground font-bold tabular-nums">{count}</span>}
+          {count > 0 && (
+            <span className="bg-tint text-primary rounded-full px-3 py-0.5 text-lg font-bold tabular-nums">{count}</span>
+          )}
         </h2>
         {threads.length > 1 && (
-          <Select value={sort} onValueChange={(value) => setSort(value as CommentSort)}>
-            <SelectTrigger aria-label="Urutkan komentar">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent align="end">
-              <SelectItem value="newest">Terbaru</SelectItem>
-              <SelectItem value="oldest">Terlama</SelectItem>
-              <SelectItem value="popular">Populer</SelectItem>
-            </SelectContent>
-          </Select>
+          <div role="group" aria-label="Urutkan komentar" className="bg-veil flex rounded-full p-0.5 max-sm:w-full">
+            {SORTS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={sort === option.value}
+                onClick={() => setSort(option.value)}
+                className={cn(
+                  "min-h-11 flex-1 rounded-full px-4.5 text-[0.9375rem] font-semibold transition-colors",
+                  sort === option.value ? "bg-raised" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
         )}
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-10">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-6">
         <aside className="grid gap-3 lg:sticky lg:top-[calc(var(--header)+1rem)] lg:order-2">
           <Reactions prompt={prompt} reactions={reactions} onReact={(type) => void react(type)} />
           <Rules />
         </aside>
 
-        <div className="min-w-0 space-y-7">
+        <div className="min-w-0 space-y-3.5">
           <Composer onSubmit={(html) => post(html)} />
           {status === "loading" && <CommentSkeleton />}
           {status === "error" && (
@@ -85,7 +99,7 @@ export default function CommentPanel({ identifier, pageUrl, title, prompt }: Rea
             />
           )}
           {threads.length > 0 && (
-            <ul className="space-y-5 [&>li+li]:border-t [&>li+li]:pt-5">
+            <ul className="space-y-3.5">
               {threads.map((thread) => (
                 <CommentThread
                   key={thread.root.id}
@@ -126,9 +140,9 @@ export default function CommentPanel({ identifier, pageUrl, title, prompt }: Rea
 
 export function CommentSkeleton() {
   return (
-    <div className="space-y-7" role="status" aria-label="Memuat komentar">
+    <div className="space-y-3.5" role="status" aria-label="Memuat komentar">
       {[0, 1, 2].map((item) => (
-        <div key={item} className="flex gap-3.5">
+        <div key={item} className="bg-card flex gap-3.5 rounded-3xl p-5">
           <Skeleton className="size-11 shrink-0 rounded-full" />
           <div className="flex-1 space-y-2.5 pt-1">
             <Skeleton className="h-4 w-36" />

@@ -1,13 +1,17 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import CommentItem from "@/components/comments/commentItem";
+import LazyEditor from "@/components/comments/lazyEditor";
+import { Button } from "@/components/ui/button";
 import type { CommentActions } from "@/hooks/useComments";
 import type { Thread } from "@/lib/comments";
 import type { CommentData } from "@/services/comment-service";
 
 const VISIBLE_REPLIES = 2;
+/** Tombolnya baru berguna kalau yang disembunyikan lebih dari satu. */
+const COLLAPSE_FROM = VISIBLE_REPLIES + 2;
 
 interface CommentThreadProps {
   thread: Thread;
@@ -15,44 +19,61 @@ interface CommentThreadProps {
   onDelete: (comment: CommentData) => void;
 }
 
+/** Satu komentar beserta balasannya. Garis penghubungnya ada di app/globals.css (.thread). */
 export default function CommentThread({ thread, actions, onDelete }: Readonly<CommentThreadProps>) {
   const [showAll, setShowAll] = useState(false);
+  const [replyTo, setReplyTo] = useState<CommentData | null>(null);
   const { root, replies } = thread;
-  // Balasan yang baru dikirim langsung terlihat.
-  const ownActions: CommentActions = {
-    ...actions,
-    post: async (html, parentId) => {
-      const sent = await actions.post(html, parentId);
-      if (sent) setShowAll(true);
-      return sent;
-    },
-  };
-  const visible = showAll ? replies : replies.slice(0, VISIBLE_REPLIES);
+  const visible = showAll || replies.length < COLLAPSE_FROM ? replies : replies.slice(0, VISIBLE_REPLIES);
   const hiddenCount = replies.length - visible.length;
 
+  const item = (comment: CommentData, isReply = false) => (
+    <CommentItem
+      comment={comment}
+      actions={actions}
+      onDelete={onDelete}
+      onReply={(target) => setReplyTo((current) => (current?.id === target.id ? null : target))}
+      isReplying={replyTo?.id === comment.id}
+      isReply={isReply}
+    />
+  );
+
   return (
-    <li>
-      <CommentItem comment={root} actions={ownActions} onDelete={onDelete} />
+    <li className="thread bg-card rounded-3xl p-4 sm:p-5">
+      <div data-has-replies={replies.length > 0 || undefined}>{item(root)}</div>
       {replies.length > 0 && (
-        <ul className="mt-3 ml-5.5 space-y-4 border-l-2 pl-4 sm:pl-8">
+        <ul data-replies>
           {visible.map((reply) => (
-            <li key={reply.id}>
-              <CommentItem comment={reply} actions={ownActions} onDelete={onDelete} isReply />
-            </li>
+            <li key={reply.id}>{item(reply, true)}</li>
           ))}
           {hiddenCount > 0 && (
-            <li>
-              <button
-                type="button"
-                onClick={() => setShowAll(true)}
-                className="text-primary inline-flex min-h-11 items-center gap-2 font-semibold"
-              >
-                <ChevronDown className="size-4.5" aria-hidden />
+            <li style={{ "--turn": "2.375rem" } as CSSProperties}>
+              <Button variant="soft" onClick={() => setShowAll(true)}>
+                <ChevronDown />
                 Lihat {hiddenCount} balasan lagi
-              </button>
+              </Button>
             </li>
           )}
         </ul>
+      )}
+      {replyTo && (
+        <div className="mt-4 border-t pt-4">
+          <LazyEditor
+            key={replyTo.id}
+            replyTo={replyTo.profiles?.full_name || "Pengguna"}
+            submitLabel="Balas"
+            onCancel={() => setReplyTo(null)}
+            onSubmit={async (html) => {
+              const sent = await actions.post(html, replyTo.id);
+              if (sent) {
+                setReplyTo(null);
+                // Balasan yang baru dikirim langsung terlihat.
+                setShowAll(true);
+              }
+              return sent;
+            }}
+          />
+        </div>
       )}
     </li>
   );

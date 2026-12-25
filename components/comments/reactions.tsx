@@ -23,9 +23,12 @@ export default function Reactions({ prompt, reactions, onReact }: Readonly<React
   const mine = user && reactions.find((reaction) => reaction.user_id === user.id)?.reaction_type;
 
   return (
-    <div className="bg-card rounded-3xl p-4">
+    <div className="bg-card rounded-3xl p-4 sm:p-5">
       <h3 className="heading text-lg">{prompt}</h3>
-      <div className="mt-2 grid grid-cols-6 gap-1 lg:grid-cols-3">
+      <p className="text-muted-foreground text-sm">
+        {reactions.length > 0 ? `${reactions.length} orang sudah memberi reaksi` : "Jadilah yang pertama memberi reaksi"}
+      </p>
+      <div className="mt-3 grid grid-cols-3 gap-2">
         {TYPES.map(({ type, emoji, label }) => {
           const count = reactions.filter((reaction) => reaction.reaction_type === type).length;
           return (
@@ -34,9 +37,9 @@ export default function Reactions({ prompt, reactions, onReact }: Readonly<React
               type="button"
               aria-pressed={mine === type}
               onClick={() => onReact(type)}
-              className="hover:bg-accent aria-pressed:bg-tint aria-pressed:text-primary flex min-h-20 w-full flex-col items-center justify-center rounded-2xl py-2 transition-[background-color,transform] active:scale-95"
+              className="group bg-background hover:bg-accent aria-pressed:bg-tint aria-pressed:text-primary aria-pressed:ring-link flex min-h-24 w-full flex-col items-center justify-center rounded-2xl py-2.5 transition-[background-color,transform] active:scale-95 aria-pressed:ring-2"
             >
-              <span className="text-2xl leading-tight" aria-hidden>
+              <span className="text-3xl leading-tight transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110" aria-hidden>
                 {emoji}
               </span>
               <span className="mt-1 font-bold tabular-nums">{count}</span>

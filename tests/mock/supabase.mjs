@@ -24,9 +24,14 @@ const profiles = everyone.map(({ id, name, role }) => ({
 let nextId = 100;
 const uuid = () => `aaaaaaaa-0000-4000-8000-${String(nextId++).padStart(12, "0")}`;
 const parentId = uuid();
+// Ditulis tepat setelah nama, seperti hasil editor. Gambarnya harus turun ke baris sendiri.
+const picture = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#5f4df7"/></svg>').toString("base64");
+const mentionWithImage = `<p><span label="@Raka" data-mention="true" contenteditable="false">@Raka</span> <span class="uc-image-wrapper"><img src="data:image/svg+xml;base64,${picture}"></span></p>`;
 const seed = [
   { id: parentId, user_id: others[0].id, content: "<p>Animasi bagian pertarungannya rapi banget.</p>", parent_id: null, created_at: ago(120) },
   { id: uuid(), user_id: USERS.admin.id, content: "<p>Setuju. Versi 1080p sudah ada di daftar unduhan.</p>", parent_id: parentId, created_at: ago(60) },
+  { id: uuid(), user_id: others[1].id, content: mentionWithImage, parent_id: parentId, created_at: ago(50) },
+  { id: uuid(), user_id: others[0].id, content: "<p>Mantap, langsung unduh.</p>", parent_id: parentId, created_at: ago(40) },
   { id: uuid(), user_id: others[1].id, content: '<p>Bagian akhirnya bikin kaget. <span data-spoiler="true" class="spoiler-text">Tokohnya ternyata bersaudara.</span></p>', parent_id: null, created_at: ago(300) },
   // Isi berbahaya: test memastikan semuanya tersaring.
   { id: uuid(), user_id: others[1].id, content: '<p class="fixed inset-0">Aman<img src="x" onerror="window.__xss=1"><script>window.__xss=1</script><a href="javascript:window.__xss=1">tautan</a></p>', parent_id: null, created_at: ago(600) },

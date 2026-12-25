@@ -15,7 +15,10 @@ export interface SearchHit {
   score?: string;
   /** Status, format, atau penanda pendek lain. */
   label?: string;
-  detail?: string;
+  isBluray?: boolean;
+  /** Jumlah episode atau chapter terakhir. */
+  extra?: string;
+  genres?: string;
 }
 
 interface AnimeLike {
@@ -24,6 +27,7 @@ interface AnimeLike {
   poster?: string;
   score?: string;
   status?: string;
+  episodes?: number | string | null;
   genreList?: Genre[];
 }
 
@@ -49,14 +53,15 @@ export const toAnimeHit = (anime: AnimeLike): SearchHit => ({
   poster: anime.poster,
   score: anime.score,
   label: anime.status,
-  detail: anime.genreList?.map((genre) => genre.title).join(", "),
+  extra: /^\d+$/.test(String(anime.episodes)) ? `${anime.episodes} episode` : undefined,
+  genres: anime.genreList?.map((genre) => genre.title).join(", "),
 });
 
 export const toBatchHit = (batch: KS_AnimeItem): SearchHit => ({
   slug: batch.slug,
   title: batch.title,
   poster: batch.poster,
-  detail: batch.genres?.map((genre) => genre.name).join(", "),
+  genres: batch.genres?.map((genre) => genre.name).join(", "),
 });
 
 export function rememberAnime(list: AnimeLike[] | undefined) {

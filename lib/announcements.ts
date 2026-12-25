@@ -1,4 +1,4 @@
-import { MessageCircle, Package2, RectangleHorizontal, Sparkles, type LucideIcon } from "lucide-react";
+import { MessageCircle, Sparkles, type LucideIcon } from "lucide-react";
 
 export interface AnnouncementItem {
   date: string;
@@ -18,22 +18,9 @@ export const announcements: AnnouncementItem[] = [
     href: "/report",
   },
   {
-    date: "3 Mei 2026",
-    icon: RectangleHorizontal,
-    title: "Mode teater sudah hadir",
-    content: "Tekan T saat menonton di laptop untuk memperbesar player.",
-  },
-  {
     date: "26 April 2026",
     icon: MessageCircle,
     title: "Kolom komentar sudah dibuka",
     content: "Masuk dengan Google untuk ikut ngobrol.",
-  },
-  {
-    date: "20 April 2026",
-    icon: Package2,
-    title: "Batch punya halaman sendiri",
-    content: "Unduh satu musim atau movie sekaligus dari sana.",
-    href: "/batch-anime",
   },
 ];

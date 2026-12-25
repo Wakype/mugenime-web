@@ -3,9 +3,10 @@ import robots from "@/app/robots";
 import { buildThreads, DELETED_PLACEHOLDER, isDeleted } from "@/lib/comments";
 import { animeDownloads, batchDownloads } from "@/lib/downloads";
 import { toEpisodes } from "@/lib/episodes";
-import { batchTitle, episodeNumber, isValidPoster, shortDuration } from "@/lib/format";
+import { batchTitle, episodeNumber, isValidPoster, shortDuration, splitIndexTitle } from "@/lib/format";
 import { pageNumbers } from "@/lib/pagination";
 import { groupIndex } from "@/lib/search";
+import { isSeoCrawler } from "@/lib/seoCrawlers";
 import type { HistoryItem } from "@/lib/store";
 import type { AnimeListGroup, DownloadData, EpisodeList } from "@/lib/types";
 import { isSitePath } from "@/lib/validation";
@@ -150,6 +151,18 @@ it("robots.txt menutup perayap SEO tanpa menutup mesin pencari", () => {
   expect(closed.some((agent) => /\*|google|bing|duckduck|yandex/i.test(agent ?? "*"))).toBe(false);
 });
 
+it("isSeoCrawler tidak salah menahan pengunjung dan mesin pencari", () => {
+  expect(
+    [
+      "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+      "Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)",
+      "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36",
+      null,
+    ].map(isSeoCrawler),
+  ).toEqual([true, true, false, false, false]);
+});
+
 describe("server video", () => {
   const server = (title: string, serverId = title) => ({ title, serverId, href: "" });
 
@@ -166,4 +179,9 @@ describe("server video", () => {
     expect(pickServer([{ title: "480p", serverList: [server("otakuwatch7"), server("desudrive")] }])).toBeNull();
     expect(pickServer([])).toBeNull();
   });
+});
+
+it("memisahkan tanda tayang dari judul di daftar A–Z", () => {
+  expect(splitIndexTitle("Sousou no Frieren Season 2 On-Going")).toEqual({ title: "Sousou no Frieren Season 2", isOngoing: true });
+  expect(splitIndexTitle("Sousou no Frieren")).toEqual({ title: "Sousou no Frieren", isOngoing: false });
 });

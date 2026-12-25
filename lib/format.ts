@@ -17,6 +17,13 @@ const LEADING_NAME = /\s*(subtitle indonesia|sub indo)\s*$/i;
 /** Buang akhiran "Subtitle Indonesia" yang berulang di setiap judul. */
 export const cleanTitle = (title: string) => title.replace(LEADING_NAME, "").trim();
 
+const ONGOING_MARK = /\s*\bon-?going\s*$/i;
+/** Daftar A–Z menempelkan "On-Going" di belakang judul anime yang masih tayang. */
+export const splitIndexTitle = (title: string) => ({
+  title: cleanTitle(title.replace(ONGOING_MARK, "")),
+  isOngoing: ONGOING_MARK.test(title),
+});
+
 /** Nomor episode dari judul, misalnya "… Episode 12 Subtitle Indonesia". */
 export function episodeNumber(title: string): string | null {
   return /episode\s+(\d+(?:\.\d+)?)/i.exec(title)?.[1] ?? null;

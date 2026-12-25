@@ -1,15 +1,18 @@
+import { Megaphone } from "lucide-react";
 import Link from "next/link";
+import SectionHeading from "@/components/sectionHeading";
 import { Badge } from "@/components/ui/badge";
 import { announcements, type AnnouncementItem } from "@/lib/announcements";
 import { cn } from "@/lib/utils";
 
-/** Pengumuman yang digeser di mobile dan berjejer di layar lebar. */
+/** Pengumuman bertumpuk di HP dan berjejer mulai layar tablet. */
 export default function Announcement() {
   return (
-    <section aria-label="Pengumuman">
-      <ul className="no-scrollbar bleed grid snap-x auto-cols-[84%] grid-flow-col gap-3 overflow-x-auto scroll-px-(--gutter) sm:auto-cols-[46%] xl:auto-cols-fr">
+    <section>
+      <SectionHeading icon={Megaphone} title="Pengumuman" />
+      <ul className="grid gap-3 md:auto-cols-fr md:grid-flow-col">
         {announcements.map((item, index) => (
-          <li key={item.title} className="snap-start">
+          <li key={item.title}>
             <Card item={item} isNew={index === 0} />
           </li>
         ))}
@@ -19,7 +22,7 @@ export default function Announcement() {
 }
 
 function Card({ item, isNew }: Readonly<{ item: AnnouncementItem; isNew: boolean }>) {
-  const className = cn("flex h-full gap-3.5 rounded-2xl p-4", isNew ? "bg-tint" : "bg-card");
+  const className = cn("flex h-full gap-4 rounded-2xl p-4 sm:p-5", isNew ? "bg-tint" : "bg-card");
   const content = (
     <>
       <item.icon className="text-primary mt-0.5 size-5.5 shrink-0" aria-hidden />

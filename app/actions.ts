@@ -1,8 +1,8 @@
 "use server";
 
 import { fetchKomik } from "@/lib/api";
-import { getAnimeIndex, optional, searchAnime, searchBatch } from "@/lib/catalogue";
-import { batchTitle, cleanTitle, statusLabel } from "@/lib/format";
+import { getAnimeIndex, getHome, getSchedule, optional, searchAnime, searchBatch } from "@/lib/catalogue";
+import { batchTitle, splitIndexTitle, statusLabel } from "@/lib/format";
 import type { AdvanceSearchKomikResponse } from "@/lib/komikTypes";
 import { matchTitles, normalizeKeyword } from "@/lib/search";
 import { knownAnime, knownBatches, recallAnime, toAnimeHit, toBatchHit, type SearchHit } from "@/lib/titleBook";
@@ -22,15 +22,26 @@ const readKeyword = (input: unknown) => {
   return keyword.length < 3 ? null : keyword;
 };
 
-const showAnime = (hit: SearchHit): SearchHit => ({
-  ...hit,
-  title: cleanTitle(hit.title),
-  label: statusLabel(hit.label),
-});
+const showAnime = (hit: SearchHit): SearchHit => {
+  const { title, isOngoing } = splitIndexTitle(hit.title);
+  return { ...hit, title, label: statusLabel(hit.label || (isOngoing ? "Ongoing" : "")) };
+};
 const showBatch = (hit: SearchHit): SearchHit => {
   const { title, isBluray } = batchTitle(hit.title);
-  return { ...hit, title, label: isBluray ? "BD" : "Batch" };
+  return { ...hit, title, isBluray, label: "Batch" };
 };
+
+const WARM_FOR_MS = 30 * 60_000;
+let warmUntil = 0;
+/**
+ * Server yang baru menyala belum punya catatan poster. Data beranda dan jadwal
+ * sudah tersimpan untuk halamannya sendiri, jadi dibaca dari sana.
+ */
+async function warmTitleBook() {
+  if (Date.now() < warmUntil) return;
+  warmUntil = Date.now() + WARM_FOR_MS;
+  await Promise.all([optional(getHome()), optional(getSchedule())]);
+}
 
 /**
  * Saran selama pengunjung mengetik. Judul anime dan batch dicocokkan dengan
@@ -47,6 +58,7 @@ export async function suggestAction(input: string): Promise<Suggestions> {
         `advanceSearch?page=1&take=6&sort=latest&sortOrder=desc&search=${encodeURIComponent(keyword)}`,
       ),
     ),
+    warmTitleBook(),
   ]);
   const titles = new Map(knownAnime().map((hit) => [hit.slug, { animeId: hit.slug, title: hit.title }]));
   for (const group of index?.list ?? []) for (const anime of group.animeList) titles.set(anime.animeId, anime);
@@ -68,7 +80,11 @@ export async function suggestAction(input: string): Promise<Suggestions> {
         poster: item.cover,
         score: item.rating,
         label: item.format,
-        detail: item.chapters?.[0] ? `Chapter ${item.chapters[0].chapterIndex}` : undefined,
+        extra: item.chapters?.[0] ? `Chapter ${item.chapters[0].chapterIndex}` : undefined,
+        genres: item.genres
+          ?.map((genre) => genre.data?.name)
+          .filter(Boolean)
+          .join(", "),
       })) ?? null,
   };
 }

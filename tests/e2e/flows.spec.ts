@@ -66,11 +66,11 @@ test("mengetik tidak memanggil API anime, tombol batch melengkapi hasilnya", asy
   };
   await page.getByRole("searchbox", { name: "Cari anime atau komik" }).first().fill(word);
   const batch = page.getByRole("region", { name: "Batch dan movie" });
-  const searchAll = batch.getByRole("button", { name: "Cari di semua batch" });
+  const searchAll = page.getByRole("button", { name: "Muat poster dan batch" });
   await expect(searchAll).toBeVisible();
   expect(await searches()).toEqual([]);
   await searchAll.click();
-  await expect(batch.getByRole("link", { name: /Naruto/ }).first()).toBeVisible();
+  await expect(batch.getByRole("link", { name: /Naruto.*BD.*Batch/ }).first()).toBeVisible();
   await expect(page.getByRole("region", { name: "Anime", exact: true }).getByRole("link", { name: /Boruto/ })).toBeVisible();
 });
 

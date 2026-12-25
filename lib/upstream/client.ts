@@ -15,7 +15,11 @@ export type UpstreamResult = { found: true; json: unknown } | { found: false };
 
 const REQUEST_TIMEOUT_MS = 12_000;
 const WARNING_PATTERN =
-  /peringatan|rate.?limit|too many request|terlalu banyak|banned|blokir|blocked/i;
+  /peringatan|rate.?limit|too many request|terlalu banyak|\bban(ned)?\b|blokir|blocked|mencurigakan/i;
+const BAN_PATTERN = /\bban\b.*?(\d+)\s*(menit|jam|hari)/i;
+const UNIT_MS: Record<string, number> = { menit: 60_000, jam: 60 * 60_000, hari: 24 * 60 * 60_000 };
+/** Jam penyedia dan jam kita bisa berbeda sedikit, jadi ditunggu lebih lama. */
+const BAN_MARGIN_MS = 5 * 60_000;
 
 const isBuild = process.env.NEXT_PHASE === "phase-production-build";
 
@@ -70,8 +74,8 @@ function parseJson(body: string): unknown {
 /** Pesan peringatan bisa datang dengan status 200, jadi isinya ikut dibaca. */
 export function findWarning(json: unknown): string | null {
   if (typeof json !== "object" || json === null) return null;
-  const { status, message, error, warning } = json as Record<string, unknown>;
-  if (typeof warning === "string" && warning) return warning;
+  const { status, message, error, warning, warn } = json as Record<string, unknown>;
+  for (const text of [warn, warning]) if (typeof text === "string" && text) return text;
   for (const text of [message, error, status]) {
     if (typeof text === "string" && WARNING_PATTERN.test(text)) return text;
   }
@@ -101,6 +105,15 @@ function logRequest(url: string, startedAt: number, response: Response | null, p
   if (process.env.VERCEL_REGION) parts.push(`region: ${process.env.VERCEL_REGION}`);
   parts.push(problem.replace(/\s+/g, " ").slice(0, 300));
   console.error(parts.join(" | "));
+}
+
+/** Judul yang tidak ada dijawab status 500, dan 404-nya hanya tertulis di isinya. */
+const isMissing = (json: unknown) => (json as { statusCode?: unknown } | null)?.statusCode === 404;
+
+/** "IP mu akan di Ban Selama 30 Menit". Meminta lagi sebelum selesai bisa dihitung pelanggaran baru. */
+export function banMs(warning: string | null): number {
+  const [, amount, unit] = BAN_PATTERN.exec(warning ?? "") ?? [];
+  return amount ? Number(amount) * UNIT_MS[unit.toLowerCase()] + BAN_MARGIN_MS : 0;
 }
 
 /**
@@ -137,12 +150,12 @@ export async function requestUpstream(
       logRequest(url, startedAt, response, `dibatasi atau diblokir: ${warning ?? body}`);
       limiter.penalize(
         `status ${response.status} dengan isi "${(warning ?? body).slice(0, 200)}"`,
-        retryAfterMs(response),
+        Math.max(retryAfterMs(response), banMs(warning)),
       );
       throw new UpstreamBusyError("Upstream membatasi request", limiter.pausedForMs());
     }
 
-    if (response.status === 404) {
+    if (response.status === 404 || isMissing(json)) {
       logRequest(url, startedAt, response);
       limiter.report(true);
       return { found: false };

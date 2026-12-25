@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { FetchError, findWarning, requestUpstream } from "@/lib/upstream/client";
+import { banMs, FetchError, findWarning, requestUpstream } from "@/lib/upstream/client";
 import { createLimiter, UpstreamBusyError } from "@/lib/upstream/limiter";
 
 const newLimiter = () =>
@@ -38,6 +38,14 @@ describe("requestUpstream", () => {
     expect(await request()).toEqual({ found: false });
   });
 
+  it("membaca 404 yang dibungkus status 500, tanpa menghitungnya sebagai gangguan", async () => {
+    // Jawaban asli penyedia untuk episode yang tidak ada.
+    const body = { status: "success", statusCode: 404, message: "data tidak ditemukan", ok: false, data: null };
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(body), { status: 500 })));
+    for (let i = 0; i < 5; i++) expect(await request()).toEqual({ found: false });
+    expect(limiter.pausedForMs()).toBe(0);
+  });
+
   it.each([
     ["429", respond("", { status: 429 })],
     ["403", respond("Forbidden", { status: 403 })],
@@ -53,6 +61,21 @@ describe("requestUpstream", () => {
     vi.stubGlobal("fetch", respond("<html>Bad gateway</html>", { status: 502 }));
     await expect(request()).rejects.toBeInstanceOf(FetchError);
     expect(limiter.pausedForMs()).toBe(0);
+  });
+
+  it("menunggu sampai masa ban dari penyedia selesai", async () => {
+    // Jawaban asli penyedia pada 25 Desember 2026.
+    const body = {
+      status: "Plana AI Detector",
+      message: "Lu mau ngapain bangg??? System Plana AI Mendeteksi Hal Yang Mencurigakan!!",
+      warn: "*IP mu akan di Ban Selama 30 Menit!*",
+    };
+    vi.stubGlobal("fetch", respond(body, { status: 403 }));
+    await expect(request()).rejects.toBeInstanceOf(UpstreamBusyError);
+    expect(limiter.pausedForMs()).toBeGreaterThan(30 * 60_000);
+    expect(failure.mock.calls[0][0]).toContain("Ban Selama 30 Menit");
+    expect(banMs("di Ban Selama 2 Jam")).toBe(125 * 60_000);
+    expect(banMs("Peringatan 1 dari 3")).toBe(0);
   });
 
   it("mencatat status, alamat, dan alasan saat gagal, tanpa membocorkan kunci", async () => {

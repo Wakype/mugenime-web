@@ -1,7 +1,11 @@
-import { type NextRequest } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
+import { isSeoCrawler } from "@/lib/seoCrawlers";
 import { updateSession } from "@/utils/supabase/middleware";
 
 export async function proxy(request: NextRequest) {
+  if (isSeoCrawler(request.headers.get("user-agent")) && request.nextUrl.pathname !== "/robots.txt") {
+    return new NextResponse(null, { status: 403 });
+  }
   return await updateSession(request);
 }
 

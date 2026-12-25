@@ -92,6 +92,10 @@ function episodeDetail(slug) {
 function anime(path, page) {
   const [kind, slug] = path;
   if (slug === "gagal") return { status: 500 };
+  // API aslinya membungkus 404 di dalam status 500.
+  if (slug === "terbungkus") {
+    return { status: 500, json: { status: "success", statusCode: 404, message: "data tidak ditemukan", data: null } };
+  }
   switch (kind) {
     case "home":
       return { json: home };
@@ -183,7 +187,7 @@ createServer(async (req, res) => {
   if (path[0] === "komik-api") return handleKomik(path.slice(1), url, send);
   if (path[0] === "anime") {
     const { status, json } = anime(path.slice(1), page);
-    if (json) return send(200, json);
+    if (json) return send(status ?? 200, json);
     return send(status ?? 404, { status: "error", message: "Data tidak ditemukan" });
   }
   send(404, { status: "error", message: "Alamat mock tidak dikenal" });

@@ -36,7 +36,10 @@ export const test = base.extend<Fixtures>({
       page.on("console", (message) => {
         if (message.type() === "error" && !IGNORED.test(message.text())) errors.push(message.text());
       });
-      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("pageerror", (error) => {
+        // WebKit melaporkan fetch yang terpotong saat halaman ditutup dengan pesan ini.
+        if (!error.message.endsWith("due to access control checks.")) errors.push(error.message);
+      });
       await provide(errors);
       expect(errors, "error di console").toEqual([]);
     },

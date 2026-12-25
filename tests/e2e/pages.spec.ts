@@ -91,7 +91,7 @@ test("tautan yang dibagikan punya gambar dan keterangan", async ({ request }, in
   }
   const card = await request.get("/og/halaman/about");
   expect(card.headers()["content-type"]).toBe("image/png");
-  for (const path of ["/og/halaman/palsu", "/og/anime/tidak-ada", "/og/anime/x/teks-bebas"]) {
+  for (const path of ["/og/halaman/palsu", "/og/batch/tidak-ada", "/og/teks/bebas"]) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
 });

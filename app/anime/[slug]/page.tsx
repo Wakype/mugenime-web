@@ -22,7 +22,7 @@ import { getAnimeDetail, getBatch, optional, required } from "@/lib/catalogue";
 import { animeDownloads } from "@/lib/downloads";
 import { toEpisodes } from "@/lib/episodes";
 import { cleanTitle, shortDuration, statusLabel, synopsisText } from "@/lib/format";
-import { facts, pageMeta, shorten } from "@/lib/seo";
+import { facts, pageMeta, posterImage, shorten } from "@/lib/seo";
 import type { AnimeDetail } from "@/lib/types";
 import { toJsonLd } from "@/lib/validation";
 
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Readonly<Props>): Promise<Met
   return pageMeta({
     title,
     description,
-    image: `/og/anime/${slug}`,
+    image: posterImage(anime.poster),
     canonical: `/anime/${slug}`,
     type: "video.tv_show",
     share: {

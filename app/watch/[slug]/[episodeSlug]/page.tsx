@@ -5,7 +5,7 @@ import { WatchProgressProvider } from "@/components/watchProgress";
 import { getAnimeDetail, getEpisode, optional, required } from "@/lib/catalogue";
 import { toEpisodes } from "@/lib/episodes";
 import { cleanTitle, episodeNumber, statusLabel, synopsisText } from "@/lib/format";
-import { facts, pageMeta, shorten } from "@/lib/seo";
+import { facts, pageMeta, posterImage, shorten } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string; episodeSlug: string }>;
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Readonly<Props>): Promise<Met
     return pageMeta({
       title: `Nonton ${title} - Mugenime`,
       description,
-      image: anime ? `/og/anime/${slug}${number ? `/${number}` : ""}` : "beranda",
+      image: posterImage(anime?.poster),
       type: "video.episode",
       share: {
         title: anime && number ? `${cleanTitle(anime.title)} Episode ${number} Sub Indo` : cleanTitle(title),

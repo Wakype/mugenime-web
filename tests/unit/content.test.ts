@@ -6,7 +6,7 @@ import { toEpisodes } from "@/lib/episodes";
 import { batchTitle, episodeNumber, isValidPoster, shortDuration, splitIndexTitle } from "@/lib/format";
 import { pageNumbers } from "@/lib/pagination";
 import { groupIndex } from "@/lib/search";
-import { facts, pageMeta, shorten } from "@/lib/seo";
+import { facts, pageMeta, posterImage, shorten } from "@/lib/seo";
 import { isSeoCrawler } from "@/lib/seoCrawlers";
 import type { HistoryItem } from "@/lib/store";
 import type { AnimeListGroup, DownloadData, EpisodeList } from "@/lib/types";
@@ -193,6 +193,14 @@ describe("metadata halaman", () => {
     expect(meta.openGraph).toMatchObject({ title: "Tentang Kami", siteName: "Mugenime", images: [{ url: "/og/halaman/about", width: 1200, height: 630 }] });
     expect(meta.twitter).toMatchObject({ card: "summary_large_image", images: ["/og/halaman/about"] });
     expect(meta.alternates).toBeUndefined();
+  });
+
+  it("memakai poster asli tanpa menebak ukurannya, atau kartu umum kalau tidak ada", () => {
+    const poster = "https://contoh.test/poster.jpg";
+    const meta = pageMeta({ title: "Judul - Mugenime", description: "Isi", image: posterImage(poster) });
+    expect(meta.openGraph?.images).toEqual([{ url: poster, alt: "Judul" }]);
+    expect(posterImage("")).toBe("beranda");
+    expect(posterImage(undefined)).toBe("beranda");
   });
 
   it("melewati keterangan yang kosong dan memotong sinopsis di batas kata", () => {

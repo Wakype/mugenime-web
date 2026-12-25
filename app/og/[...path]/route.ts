@@ -1,7 +1,7 @@
 import { notFound, unstable_rethrow } from "next/navigation";
 import { fetchKomik } from "@/lib/api";
-import { getAnimeDetail, getBatchDetail, getGenres, getHome, optional } from "@/lib/catalogue";
-import { batchTitle, cleanTitle, statusLabel } from "@/lib/format";
+import { getBatchDetail, getGenres, getHome, optional } from "@/lib/catalogue";
+import { batchTitle } from "@/lib/format";
 import type { KomikDetailResponse } from "@/lib/komikTypes";
 import { facts } from "@/lib/seo";
 import { shareImage } from "@/lib/shareImage";
@@ -14,7 +14,7 @@ import { toSegment } from "@/lib/slug";
  * tidak ada yang bisa membuat gambar palsu atas nama Mugenime.
  */
 export async function GET(_: Request, { params }: { params: Promise<{ path: string[] }> }) {
-  const [kind, slug, episode] = (await params).path;
+  const [kind, slug] = (await params).path;
   if (!slug) notFound();
   try {
     switch (kind) {
@@ -22,8 +22,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ path: stri
         return await pageCard(slug);
       case "genre":
         return await genreCard(slug);
-      case "anime":
-        return await animeCard(slug, episode);
       case "batch":
         return await batchCard(slug);
       case "komik":
@@ -59,19 +57,6 @@ async function genreCard(slug: string) {
 
 /** Skor punya tempat sendiri di kartu, jadi dipisahkan dari keterangan lain. */
 const scoreOf = (score?: string) => (Number(score) > 0 ? score : undefined);
-
-async function animeCard(slug: string, episode?: string) {
-  if (episode !== undefined && !/^\d{1,4}(\.\d)?$/.test(episode)) notFound();
-  const anime = await getAnimeDetail(slug);
-  const about = facts({ status: statusLabel(anime.status), episodes: anime.episodes });
-  return shareImage({
-    title: cleanTitle(anime.title),
-    score: scoreOf(anime.score),
-    chips: episode ? [`Episode ${episode}`] : about,
-    detail: anime.genreList?.map((genre) => genre.title).join(", "),
-    posters: [anime.poster],
-  });
-}
 
 async function batchCard(slug: string) {
   const { detail } = await getBatchDetail(slug);

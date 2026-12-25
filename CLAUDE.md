@@ -71,7 +71,7 @@ One persisted Zustand store (`mugenime-storage` in localStorage). Bookmarks are 
 
 ## Conventions
 
-- Metadata goes through `pageMeta` (`lib/seo.ts`), which also fills the Discord, WhatsApp and X preview. Its image is drawn by `app/og/[...path]` from catalogue data or `lib/sharePages.ts`, never from text in the URL.
+- Metadata goes through `pageMeta` (`lib/seo.ts`), which also fills the Discord, WhatsApp and X preview. Its image is drawn by `app/og/[...path]` from catalogue data or `lib/sharePages.ts`, never from text in the URL. Anime and episode pages use the poster itself (`posterImage`), because its host did not serve it to our server in production.
 - Every indexable page exports its own Indonesian `title` (ending in `- Mugenime`) and `description`. A page without them silently inherits the home page's, which search engines treat as duplicates.
 - User-facing text is Indonesian; toasts come from `sonner`.
 - Components are camelCase files in `components/`; `components/ui/` is shadcn (new-york, zinc), added through its CLI.

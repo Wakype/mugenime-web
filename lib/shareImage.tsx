@@ -33,7 +33,11 @@ async function loadPoster(src: string | null | undefined): Promise<string | null
   if (!src?.startsWith("https://")) return null;
   try {
     const response = await fetch(src, { signal: AbortSignal.timeout(IMAGE_TIMEOUT_MS), cache: "no-store" });
-    if (!response.ok || Number(response.headers.get("content-length") ?? 0) > MAX_IMAGE_BYTES) return null;
+    if (!response.ok) {
+      console.error(`Poster untuk kartu pratinjau ditolak (${response.status}): ${new URL(src).host}`);
+      return null;
+    }
+    if (Number(response.headers.get("content-length") ?? 0) > MAX_IMAGE_BYTES) return null;
     const bytes = Buffer.from(await response.arrayBuffer());
     const type = bytes.length <= MAX_IMAGE_BYTES ? imageType(bytes) : null;
     return type && toDataUrl(type, bytes);

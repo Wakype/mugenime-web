@@ -83,6 +83,9 @@ function episodeDetail(slug) {
     hasNextEpisode: current < total,
     nextEpisode: current < total ? near(current + 1) : null,
   });
+  // Episode 5 memakai host yang menolak iframe. Episode 4 bahkan tidak punya server lain.
+  if (current === 4 || current === 5) result.data.defaultStreamingUrl = "https://desustream.net/embed";
+  if (current === 4) for (const quality of result.data.server.qualities) quality.serverList = [];
   return result;
 }
 

@@ -40,7 +40,7 @@ export default function WatchView({
   nextSlug,
 }: Readonly<WatchViewProps>) {
   const { watched, record } = useWatchProgress();
-  const player = usePlayer(episode.defaultStreamingUrl);
+  const player = usePlayer(episode.defaultStreamingUrl, episode.server?.qualities ?? []);
   const [isTheater, setIsTheater] = useState(false);
   const watchedCount = episodes.filter((item) => watched.has(item.slug)).length;
   const prevHref = prevSlug && `/watch/${animeSlug}/${prevSlug}`;

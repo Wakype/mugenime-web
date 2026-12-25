@@ -14,8 +14,12 @@ const chip =
   "bg-background hover:bg-accent aria-pressed:bg-primary aria-pressed:text-primary-foreground min-h-12 rounded-xl px-4 text-[0.9375rem] font-semibold transition-colors";
 
 export default function ServerPicker({ qualities, player }: Readonly<ServerPickerProps>) {
-  const firstFilled = qualities.find((quality) => quality.serverList.length > 0) ?? qualities[0];
-  const [quality, setQuality] = useState(firstFilled?.title);
+  // Buka di kualitas yang sedang diputar, atau yang pertama kali punya server.
+  const initial =
+    qualities.find((item) => item.serverList.some((server) => server.serverId === player.serverId)) ??
+    qualities.find((item) => item.serverList.length > 0) ??
+    qualities[0];
+  const [quality, setQuality] = useState(initial?.title);
   const servers = qualities.find((item) => item.title === quality)?.serverList ?? [];
 
   return (
@@ -42,7 +46,7 @@ export default function ServerPicker({ qualities, player }: Readonly<ServerPicke
             <button
               type="button"
               aria-pressed={player.serverId === null}
-              onClick={() => void player.select(null)}
+              onClick={() => player.select(null)}
               className={chip}
             >
               Server utama
@@ -53,7 +57,7 @@ export default function ServerPicker({ qualities, player }: Readonly<ServerPicke
               key={server.serverId}
               type="button"
               aria-pressed={player.serverId === server.serverId}
-              onClick={() => void player.select(server.serverId)}
+              onClick={() => player.select(server.serverId)}
               className={`${chip} capitalize`}
             >
               {server.title.trim()}

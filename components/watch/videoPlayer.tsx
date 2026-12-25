@@ -1,6 +1,8 @@
-import { Loader2, MonitorX } from "lucide-react";
+import { ExternalLink, Loader2, MonitorX } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { Player } from "@/components/watch/usePlayer";
 import { cn } from "@/lib/utils";
+import { canEmbed } from "@/lib/videoServer";
 
 interface VideoPlayerProps {
   player: Player;
@@ -19,7 +21,17 @@ export default function VideoPlayer({ player, title, isTheater }: Readonly<Video
           : "lg:col-span-1 lg:col-start-2 lg:mt-5 lg:rounded-2xl",
       )}
     >
-      {player.url ? (
+      {player.url && !canEmbed(player.url) ? (
+        <div className="grid size-full place-content-center justify-items-center gap-4 p-6 text-center">
+          <p>Server ini hanya bisa diputar di tab baru.</p>
+          <Button asChild>
+            <a href={player.url} target="_blank" rel="noopener noreferrer">
+              <ExternalLink />
+              Putar di tab baru
+            </a>
+          </Button>
+        </div>
+      ) : player.url ? (
         <iframe
           key={player.url}
           src={player.url}

@@ -1,6 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { ServerQuality } from "@/lib/types";
+import { canEmbed, pickServer } from "@/lib/videoServer";
 
 interface PlayerState {
   /** null berarti server bawaan. */
@@ -11,18 +13,21 @@ interface PlayerState {
 
 const isPlayable = (url: unknown): url is string => typeof url === "string" && url.startsWith("https://");
 
-/** Alamat video yang sedang diputar. Alamat server lain diambil saat dipilih. */
-export function usePlayer(defaultUrl: string | null | undefined) {
+/**
+ * Alamat video yang sedang diputar. Alamat server lain diambil saat dipilih,
+ * kecuali server bawaannya tidak bisa tampil di sini: penggantinya langsung
+ * diambil, satu kali saja supaya hemat kuota API.
+ */
+export function usePlayer(defaultUrl: string | null | undefined, qualities: ServerQuality[]) {
   const initial: PlayerState = { serverId: null, url: isPlayable(defaultUrl) ? defaultUrl : null, status: "ready" };
-  const [state, setState] = useState(initial);
-  const latest = useRef<string | null>(null);
+  const replacement = initial.url && canEmbed(initial.url) ? null : (pickServer(qualities)?.serverId ?? null);
 
-  const select = async (serverId: string | null) => {
-    if (serverId === state.serverId && state.status !== "failed") return;
-    latest.current = serverId;
-    if (serverId === null) return setState(initial);
+  const [state, setState] = useState<PlayerState>(
+    replacement ? { serverId: replacement, url: null, status: "loading" } : initial,
+  );
+  const latest = useRef<string | null>(replacement);
 
-    setState({ serverId, url: null, status: "loading" });
+  const load = useCallback(async (serverId: string) => {
     let next: PlayerState = { serverId, url: null, status: "failed" };
     try {
       const response = await fetch(`/api/server?id=${encodeURIComponent(serverId)}`);
@@ -33,6 +38,18 @@ export function usePlayer(defaultUrl: string | null | undefined) {
     }
     // Jawaban server yang sudah ditinggalkan diabaikan.
     if (latest.current === serverId) setState(next);
+  }, []);
+
+  useEffect(() => {
+    if (replacement) void load(replacement);
+  }, [replacement, load]);
+
+  const select = (serverId: string | null) => {
+    if (serverId === state.serverId && state.status !== "failed") return;
+    latest.current = serverId;
+    if (serverId === null) return setState(initial);
+    setState({ serverId, url: null, status: "loading" });
+    void load(serverId);
   };
 
   return { ...state, hasDefault: initial.url !== null, select };

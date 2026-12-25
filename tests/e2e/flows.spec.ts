@@ -28,6 +28,22 @@ test("ganti server dan episode", async ({ page, isMobile }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("9");
 });
 
+test("server utama yang menolak iframe langsung diganti", async ({ page }) => {
+  await page.goto(EPISODE.replace("episode-10", "episode-5"));
+  await expect(page.locator("iframe")).toHaveAttribute("src", /embed\?server=/);
+  const servers = page.getByRole("group", { name: "Server" });
+  await expect(servers.getByRole("button", { name: "mega" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "480p" })).toHaveAttribute("aria-pressed", "true");
+
+  await servers.getByRole("button", { name: "Server utama" }).click();
+  const newTab = page.getByRole("link", { name: "Putar di tab baru" });
+  await expect(newTab).toHaveAttribute("href", "https://desustream.net/embed");
+  await expect(page.locator("iframe")).toHaveCount(0);
+
+  await page.goto(EPISODE.replace("episode-10", "episode-4"));
+  await expect(newTab).toBeVisible();
+});
+
 test("pencarian memberi saran, lalu hasil lengkap", async ({ page, isMobile }) => {
   await page.goto("/");
   if (isMobile) await page.getByRole("button", { name: "Cari", exact: true }).click();

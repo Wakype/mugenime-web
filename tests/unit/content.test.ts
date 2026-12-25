@@ -9,6 +9,7 @@ import { groupIndex } from "@/lib/search";
 import type { HistoryItem } from "@/lib/store";
 import type { AnimeListGroup, DownloadData, EpisodeList } from "@/lib/types";
 import { isSitePath } from "@/lib/validation";
+import { canEmbed, pickServer } from "@/lib/videoServer";
 import { groupHistory } from "@/lib/watchHistory";
 import type { CommentData } from "@/services/comment-service";
 
@@ -147,4 +148,22 @@ it("robots.txt menutup perayap SEO tanpa menutup mesin pencari", () => {
   const closed = rules.filter((rule) => rule.disallow === "/").flatMap((rule) => rule.userAgent);
   expect(closed).toContain("AhrefsBot");
   expect(closed.some((agent) => /\*|google|bing|duckduck|yandex/i.test(agent ?? "*"))).toBe(false);
+});
+
+describe("server video", () => {
+  const server = (title: string, serverId = title) => ({ title, serverId, href: "" });
+
+  it("mengenali host yang menolak iframe", () => {
+    expect(
+      ["https://desustream.net/x", "https://a.desustream.com/x", "https://odvidhide.com/x", "bukan alamat"].map(canEmbed),
+    ).toEqual([false, false, true, false]);
+  });
+
+  it("memilih Vidhide 480p lebih dulu, lalu server lain yang bisa tampil", () => {
+    const low = { title: "360p", serverList: [server("vidhide ", "rendah")] };
+    expect(pickServer([low, { title: " 480p", serverList: [server("mega"), server("vidhide", "sedang")] }])?.serverId).toBe("sedang");
+    expect(pickServer([{ title: "720p", serverList: [server("odstreamhd"), server("mega")] }])?.title).toBe("mega");
+    expect(pickServer([{ title: "480p", serverList: [server("otakuwatch7"), server("desudrive")] }])).toBeNull();
+    expect(pickServer([])).toBeNull();
+  });
 });

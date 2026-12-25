@@ -1,12 +1,12 @@
 "use server";
 
 import { fetchKomik } from "@/lib/api";
-import { getAnimeIndex, getHome, getSchedule, optional, searchAnime, searchBatch } from "@/lib/catalogue";
-import { batchTitle, splitIndexTitle, statusLabel } from "@/lib/format";
+import { getAnimeIndex, getHome, getSchedule, optional } from "@/lib/catalogue";
+import { showAnime, showBatch } from "@/lib/fullSearch";
 import type { AdvanceSearchKomikResponse } from "@/lib/komikTypes";
-import { matchTitles, normalizeKeyword } from "@/lib/search";
-import { knownAnime, knownBatches, recallAnime, toAnimeHit, toBatchHit, type SearchHit } from "@/lib/titleBook";
-import { allowVisitor, SEARCHES_PER_MINUTE } from "@/lib/visitorLimit";
+import { matchTitles, MIN_KEYWORD, normalizeKeyword } from "@/lib/search";
+import { knownAnime, knownBatches, recallAnime, type SearchHit } from "@/lib/titleBook";
+import { allowVisitor } from "@/lib/visitorLimit";
 
 export interface Suggestions {
   anime: SearchHit[];
@@ -19,16 +19,7 @@ const EMPTY: Suggestions = { anime: [], batch: [], komik: [] };
 
 const readKeyword = (input: unknown) => {
   const keyword = typeof input === "string" ? normalizeKeyword(input) : "";
-  return keyword.length < 3 ? null : keyword;
-};
-
-const showAnime = (hit: SearchHit): SearchHit => {
-  const { title, isOngoing } = splitIndexTitle(hit.title);
-  return { ...hit, title, label: statusLabel(hit.label || (isOngoing ? "Ongoing" : "")) };
-};
-const showBatch = (hit: SearchHit): SearchHit => {
-  const { title, isBluray } = batchTitle(hit.title);
-  return { ...hit, title, isBluray, label: "Batch" };
+  return keyword.length < MIN_KEYWORD ? null : keyword;
 };
 
 const WARM_FOR_MS = 30 * 60_000;
@@ -86,22 +77,5 @@ export async function suggestAction(input: string): Promise<Suggestions> {
           .filter(Boolean)
           .join(", "),
       })) ?? null,
-  };
-}
-
-export type FullResults = Pick<Suggestions, "anime" | "batch">;
-
-/**
- * Hasil lengkap dengan poster dan skor. Memakai dua kuota API, jadi hanya
- * dipanggil saat tombolnya ditekan, bukan saat mengetik.
- */
-export async function fullSearchAction(input: string): Promise<FullResults | null> {
-  const keyword = readKeyword(input);
-  if (!keyword || !(await allowVisitor("search", SEARCHES_PER_MINUTE))) return null;
-  const [anime, batch] = await Promise.all([optional(searchAnime(keyword)), optional(searchBatch(keyword))]);
-  if (!anime || !batch) return null;
-  return {
-    anime: (anime.animeList ?? []).map((item) => showAnime(toAnimeHit(item))),
-    batch: (batch.anime_list ?? []).map((item) => showBatch(toBatchHit(item))),
   };
 }

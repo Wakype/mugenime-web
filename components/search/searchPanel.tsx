@@ -3,11 +3,12 @@
 import { ArrowRight, BookOpen, ImageDown, Layers, Loader2, Play, SearchX, Tv, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { FullResults, Suggestions } from "@/app/actions";
+import type { Suggestions } from "@/app/actions";
 import Poster from "@/components/poster";
 import Score from "@/components/score";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import type { FullResults } from "@/lib/fullSearch";
 import type { SearchHit } from "@/lib/titleBook";
 import { cn } from "@/lib/utils";
 

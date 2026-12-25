@@ -90,6 +90,19 @@ describe("pembatas upstream", () => {
     await check;
   });
 
+  it("melaporkan sisa kuota, dan nol selagi dihentikan", async () => {
+    const { limiter, advance } = setup();
+    expect(limiter.freeSlots()).toBe(5);
+    const jobs = [limiter.run(async () => 1), limiter.run(async () => 2)];
+    await advance(1_000);
+    await Promise.all(jobs);
+    expect(limiter.freeSlots()).toBe(3);
+    await advance(60_000);
+    expect(limiter.freeSlots()).toBe(5);
+    limiter.penalize("429");
+    expect(limiter.freeSlots()).toBe(0);
+  });
+
   it("berhenti total setelah penalti, makin lama bila berulang", async () => {
     const { limiter, advance, logs } = setup();
     let calls = 0;

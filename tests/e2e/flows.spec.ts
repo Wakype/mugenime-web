@@ -55,7 +55,7 @@ test("pencarian memberi saran, lalu hasil lengkap", async ({ page, isMobile }) =
   await expect(page.locator("main").getByRole("link", { name: /naruto/i }).first()).toBeVisible();
 });
 
-test("mengetik tidak memanggil API anime, tombol batch melengkapi hasilnya", async ({ page, isMobile, request }, info) => {
+test("kata yang tidak cocok dengan judul mana pun baru dicari lewat tombol", async ({ page, isMobile, request }, info) => {
   await page.goto("/about");
   if (isMobile) await page.getByRole("button", { name: "Cari", exact: true }).click();
   // Kata kunci tiap perangkat berbeda, supaya catatan di mock tidak tercampur.
@@ -68,10 +68,45 @@ test("mengetik tidak memanggil API anime, tombol batch melengkapi hasilnya", asy
   const batch = page.getByRole("region", { name: "Batch dan movie" });
   const searchAll = page.getByRole("button", { name: "Muat poster dan batch" });
   await expect(searchAll).toBeVisible();
+  await page.waitForTimeout(1_500);
   expect(await searches()).toEqual([]);
   await searchAll.click();
   await expect(batch.getByRole("link", { name: /Naruto.*BD.*Batch/ }).first()).toBeVisible();
   await expect(page.getByRole("region", { name: "Anime", exact: true }).getByRole("link", { name: /Boruto/ })).toBeVisible();
+});
+
+test("poster dan batch dimuat sendiri setelah berhenti mengetik", async ({ page, isMobile, request }, info) => {
+  // Kata kunci tiap perangkat berbeda, supaya catatan di mock tidak tercampur.
+  const word = { desktop: "fairy tail", android: "dandadan", iphone: "haikyuu" }[info.project.name]!;
+  await page.goto("/about");
+  if (isMobile) await page.getByRole("button", { name: "Cari", exact: true }).click();
+  await page.getByRole("searchbox", { name: "Cari anime atau komik" }).first().pressSequentially(word, { delay: 60 });
+  const anime = page.getByRole("region", { name: "Anime", exact: true });
+  // Gambar luar diblokir saat test. Skornya datang bersama poster, dan tidak ada di saran biasa.
+  await expect(anime.getByRole("link", { name: /6\.15/ }).first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "Batch dan movie" }).getByRole("link").first()).toBeVisible();
+  await expect(page.getByRole("button", { name: /Muat poster|Memuat poster/ })).toHaveCount(0);
+
+  const paths: string[] = await (await request.get("http://127.0.0.1:4010/__requests")).json();
+  const searched = paths
+    .filter((path) => path.includes("/search/") && !path.startsWith("/komik-api"))
+    .map((path) => decodeURIComponent(path.split("/search/")[1]));
+  // Potongan kata selama mengetik tidak ikut dicari.
+  expect(searched.filter((text) => word.startsWith(text) && text !== word)).toEqual([]);
+  expect(searched.filter((text) => text === word).length).toBeLessThanOrEqual(2);
+});
+
+test("poster yang gagal dimuat sendiri menyisakan tombolnya tanpa pesan error", async ({ page, isMobile }) => {
+  await page.route("**/api/search?*", (route) => route.fulfill({ status: 429, json: { error: "penuh" } }));
+  await page.goto("/about");
+  if (isMobile) await page.getByRole("button", { name: "Cari", exact: true }).click();
+  await page.getByRole("searchbox", { name: "Cari anime atau komik" }).first().fill("edens zero");
+  const button = page.getByRole("button", { name: "Muat poster dan batch" });
+  await expect(button).toBeEnabled();
+  await expect(page.getByRole("link", { name: /Edens Zero/ }).first()).toBeVisible();
+  await expect(page.getByText("Server datanya sedang sibuk")).toHaveCount(0);
+  await button.click();
+  await expect(page.getByText("Server datanya sedang sibuk")).toBeVisible();
 });
 
 test("hero berganti sendiri dan bisa dijeda", async ({ page }) => {

@@ -1,5 +1,8 @@
 import type { AnimeListGroup } from "@/lib/types";
 
+/** Kata kunci yang lebih pendek dari ini tidak dicari. */
+export const MIN_KEYWORD = 3;
+
 /** Bentuk baku kata kunci, supaya "Naruto " dan "naruto" berbagi cache. */
 export function normalizeKeyword(input: string): string {
   return input.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim().slice(0, 80);

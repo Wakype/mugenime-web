@@ -37,6 +37,8 @@ export interface Limiter {
   /** Laporkan hasil supaya gangguan beruntun menghentikan request sejenak. */
   report(ok: boolean): void;
   pausedForMs(): number;
+  /** Sisa kuota menit ini, atau 0 selagi request dihentikan. */
+  freeSlots(): number;
 }
 
 const WINDOW_MS = 60_000;
@@ -147,5 +149,11 @@ export function createLimiter(options: LimiterOptions): Limiter {
     },
 
     pausedForMs,
+
+    freeSlots() {
+      if (pausedForMs() > 0) return 0;
+      const windowStart = now() - WINDOW_MS;
+      return Math.max(0, maxPerMinute - starts.filter((start) => start > windowStart).length);
+    },
   };
 }

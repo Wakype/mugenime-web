@@ -124,7 +124,10 @@ function anime(path, page) {
       };
     case "search": {
       const result = load("search");
-      if (!/naruto/i.test(slug)) result.data.animeList = [];
+      if (!/naruto/i.test(slug)) {
+        const [sample] = result.data.animeList;
+        result.data.animeList = indexTitles(slug).map((anime) => ({ ...sample, ...anime }));
+      }
       return { json: result };
     }
     case "kusonime":
@@ -134,12 +137,21 @@ function anime(path, page) {
   }
 }
 
+/** Judul di daftar A–Z yang memuat kata kuncinya. */
+const indexTitles = (keyword) =>
+  load("unlimited")
+    .data.list.flatMap((group) => group.animeList)
+    .filter((anime) => anime.title.toLowerCase().includes(keyword.toLowerCase()));
+
 function kusonime([kind, slug], page) {
   if (slug === "gagal") return { status: 500 };
   if (kind === "latest") return { json: page > 3 ? { ...batchLatest, anime_list: [] } : batchLatest };
   if (kind === "search") {
     const result = load("ks-search");
-    if (!/naruto/i.test(slug)) result.anime_list = [];
+    if (!/naruto/i.test(slug)) {
+      const [sample] = result.anime_list;
+      result.anime_list = indexTitles(slug).map(({ title, animeId }) => ({ ...sample, slug: `${animeId}-batch`, title: `${title} BD Batch Subtitle Indonesia` }));
+    }
     return { json: result };
   }
   if (kind === "detail") {

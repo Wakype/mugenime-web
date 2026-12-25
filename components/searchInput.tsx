@@ -3,17 +3,31 @@
 import { ArrowRight, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { fullSearchAction, suggestAction, type FullResults, type Suggestions } from "@/app/actions";
+import { suggestAction, type Suggestions } from "@/app/actions";
 import SearchPanel, { type FullSearch } from "@/components/search/searchPanel";
-import { normalizeKeyword } from "@/lib/search";
+import type { FullResults } from "@/lib/fullSearch";
+import { MIN_KEYWORD, normalizeKeyword } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
-const MIN_LENGTH = 3;
 const TYPING_PAUSE_MS = 350;
+/** Dihitung sejak sarannya tampil, jadi sekitar satu detik setelah berhenti mengetik. */
+const POSTER_PAUSE_MS = 650;
 const NOTHING: Suggestions = { anime: [], batch: [], komik: null };
 /** Yang sudah pernah diminta tidak diminta lagi selama halaman terbuka. */
 const suggestionCache = new Map<string, Suggestions>();
 const fullCache = new Map<string, FullResults>();
+/** Poster dimuat sendiri sekali saja per kata kunci. Kalau gagal, tombolnya masih ada. */
+const autoLoaded = new Set<string>();
+
+async function fetchFull(keyword: string, isAutomatic: boolean): Promise<FullResults | null> {
+  const query = new URLSearchParams({ q: keyword, ...(isAutomatic && { auto: "1" }) });
+  try {
+    const response = await fetch(`/api/search?${query}`);
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
+}
 
 interface SearchInputProps {
   /** "bar" menampilkan hasil melayang di bawah navbar, "page" di bawah kolomnya. */
@@ -45,12 +59,12 @@ export default function SearchInput({
 
   const isBar = variant === "bar";
   const keyword = normalizeKeyword(query);
-  const canSearch = keyword.length >= MIN_LENGTH;
+  const canSearch = keyword.length >= MIN_KEYWORD;
   const suggestions = suggestionCache.get(keyword) ?? (result?.keyword === keyword ? result.data : null);
   const fullSearch = fullCache.get(keyword) ?? (full?.keyword === keyword ? full.state : "idle");
 
   useEffect(() => {
-    if (!isOpen || keyword.length < MIN_LENGTH || suggestionCache.has(keyword)) return;
+    if (!isOpen || keyword.length < MIN_KEYWORD || suggestionCache.has(keyword)) return;
     let current = true;
     const timer = setTimeout(async () => {
       const data = await suggestAction(keyword).catch(() => NOTHING);
@@ -62,6 +76,33 @@ export default function SearchInput({
       clearTimeout(timer);
     };
   }, [keyword, isOpen]);
+
+  const showPanel = canSearch && isOpen && !(collapsed && keyword === normalizeKeyword(defaultValue));
+  // Kata yang tidak cocok dengan judul mana pun biasanya salah ketik, jadi tidak memakai kuota.
+  const willLoadPosters =
+    showPanel &&
+    fullSearch === "idle" &&
+    !autoLoaded.has(keyword) &&
+    Boolean(suggestions?.anime.length || suggestions?.batch.length);
+
+  const loadFull = async (word: string, isAutomatic: boolean) => {
+    setFull({ keyword: word, state: "loading" });
+    const data = await fetchFull(word, isAutomatic);
+    if (data) fullCache.set(word, data);
+    // Yang gagal tanpa diminta cukup mengembalikan tombolnya, tanpa pesan error.
+    const state = data ?? (isAutomatic ? "idle" : "failed");
+    // Jawaban yang terlambat tidak menimpa kata kunci yang sudah berganti.
+    setFull((current) => (current?.keyword === word ? { keyword: word, state } : current));
+  };
+
+  useEffect(() => {
+    if (!willLoadPosters) return;
+    const timer = setTimeout(() => {
+      autoLoaded.add(keyword);
+      void loadFull(keyword, true);
+    }, POSTER_PAUSE_MS);
+    return () => clearTimeout(timer);
+  }, [willLoadPosters, keyword]);
 
   useEffect(() => {
     if (!isBar) return;
@@ -95,13 +136,6 @@ export default function SearchInput({
     inputRef.current?.blur();
     router.push(`/search?q=${encodeURIComponent(query.trim())}`);
   };
-  const searchAll = async () => {
-    setFull({ keyword, state: "loading" });
-    const data = await fullSearchAction(keyword).catch(() => null);
-    if (data) fullCache.set(keyword, data);
-    // Jawaban yang terlambat tidak menimpa kata kunci yang sudah berganti.
-    setFull((current) => (current?.keyword === keyword ? { keyword, state: data ?? "failed" } : current));
-  };
 
   /** Panah atas dan bawah berpindah antar-hasil, Escape menutup. */
   const onKeyDown = (event: KeyboardEvent) => {
@@ -119,8 +153,6 @@ export default function SearchInput({
     if (next < 0) inputRef.current?.focus();
     else items[Math.min(next, items.length - 1)].focus();
   };
-
-  const showPanel = canSearch && isOpen && !(collapsed && keyword === normalizeKeyword(defaultValue));
 
   return (
     // Panel "bar" menempel ke navbar, jadi pembungkus ini sengaja tidak relative.
@@ -190,7 +222,7 @@ export default function SearchInput({
       </form>
 
       {!isBar && !collapsed && !canSearch && (
-        <p className="text-muted-foreground mt-4 px-1">Ketik minimal {MIN_LENGTH} huruf untuk melihat hasil.</p>
+        <p className="text-muted-foreground mt-4 px-1">Ketik minimal {MIN_KEYWORD} huruf untuk melihat hasil.</p>
       )}
 
       {showPanel && (
@@ -198,8 +230,8 @@ export default function SearchInput({
           id={panelId}
           query={query.trim()}
           suggestions={suggestions}
-          fullSearch={fullSearch}
-          onSearchAll={() => void searchAll()}
+          fullSearch={willLoadPosters ? "loading" : fullSearch}
+          onSearchAll={() => void loadFull(keyword, false)}
           onNavigate={leave}
           variant={variant}
         />

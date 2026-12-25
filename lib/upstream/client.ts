@@ -35,24 +35,30 @@ function perMinuteFromEnv(): number {
   return Number.isInteger(value) && value > 0 ? Math.min(value, 20) : 10;
 }
 
+// Tiap halaman punya bundel sendiri. Lewat globalThis, semuanya memakai satu hitungan.
+const shared = globalThis as typeof globalThis & {
+  mugenimeLimiters?: { anime?: Limiter; komik?: Limiter };
+};
+const limiters = (shared.mugenimeLimiters ??= {});
+
 /** API anime dan kusonime berada di penyedia yang sama, jadi berbagi kuota. */
-export const animeLimiter = createLimiter({
+export const animeLimiter = (limiters.anime ??= createLimiter({
   name: "anime",
   maxPerMinute: perMinuteFromEnv(),
   maxConcurrent: 2,
   minSpacingMs: isMock ? 0 : 300,
   // Build boleh menunggu kuota. Pengunjung tidak.
   maxWaitMs: isBuild ? 120_000 : 8_000,
-});
+}));
 
 /** API komik milik sendiri: cukup dibatasi supaya tidak membanjir. */
-export const komikLimiter = createLimiter({
+export const komikLimiter = (limiters.komik ??= createLimiter({
   name: "komik",
   maxPerMinute: 120,
   maxConcurrent: 3,
   minSpacingMs: 50,
   maxWaitMs: 10_000,
-});
+}));
 
 function retryAfterMs(response: Response): number {
   const header = response.headers.get("retry-after");

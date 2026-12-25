@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import robots from "@/app/robots";
 import { buildThreads, DELETED_PLACEHOLDER, isDeleted } from "@/lib/comments";
 import { animeDownloads, batchDownloads } from "@/lib/downloads";
 import { toEpisodes } from "@/lib/episodes";
@@ -139,4 +140,11 @@ it("isSitePath menolak alamat luar", () => {
   expect(["/anime/x", "//jahat.test", "/\\jahat.test", "https://jahat.test", "javascript:1", null].map(isSitePath)).toEqual([
     true, false, false, false, false, false,
   ]);
+});
+
+it("robots.txt menutup perayap SEO tanpa menutup mesin pencari", () => {
+  const rules = [robots().rules].flat();
+  const closed = rules.filter((rule) => rule.disallow === "/").flatMap((rule) => rule.userAgent);
+  expect(closed).toContain("AhrefsBot");
+  expect(closed.some((agent) => /\*|google|bing|duckduck|yandex/i.test(agent ?? "*"))).toBe(false);
 });

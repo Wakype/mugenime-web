@@ -78,6 +78,31 @@ export function findWarning(json: unknown): string | null {
   return null;
 }
 
+/** Penanda dari penyedia yang membedakan blokir, tantangan bot, dan kuota habis. */
+const LOGGED_HEADERS = ["retry-after", "server", "cf-mitigated", "cf-ray"];
+
+/**
+ * Satu baris per request yang benar-benar terkirim, untuk dicari di log Vercel
+ * dengan kata kunci "[api]". Header permintaan tidak ditulis karena berisi kunci.
+ */
+function logRequest(url: string, startedAt: number, response: Response | null, problem?: string) {
+  const parts = [
+    `[api] ${problem ? "GAGAL" : "OK"} ${response?.status ?? "tanpa jawaban"}`,
+    `${Date.now() - startedAt}ms`,
+    // Tetap ditulis walau tidak sah: itu tanda variabel alamat API belum diisi.
+    url.replace(/^https?:\/\//, ""),
+  ];
+  if (!problem) return console.log(parts.join(" | "));
+
+  for (const name of LOGGED_HEADERS) {
+    const value = response?.headers.get(name);
+    if (value) parts.push(`${name}: ${value}`);
+  }
+  if (process.env.VERCEL_REGION) parts.push(`region: ${process.env.VERCEL_REGION}`);
+  parts.push(problem.replace(/\s+/g, " ").slice(0, 300));
+  console.error(parts.join(" | "));
+}
+
 /**
  * Satu request ke upstream lewat pembatasnya. Tidak pernah mencoba ulang
  * sendiri: percobaan ulang justru yang paling cepat memicu peringatan.
@@ -88,6 +113,7 @@ export async function requestUpstream(
   headers: Record<string, string> = {},
 ): Promise<UpstreamResult> {
   return limiter.run(async () => {
+    const startedAt = Date.now();
     let response: Response;
     try {
       response = await fetch(url, {
@@ -96,6 +122,8 @@ export async function requestUpstream(
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
     } catch (error) {
+      const { name, message, cause } = error as Error & { cause?: { code?: string } };
+      logRequest(url, startedAt, null, [name, message, cause?.code].filter(Boolean).join(" "));
       limiter.report(false);
       throw error;
     }
@@ -106,6 +134,7 @@ export async function requestUpstream(
 
     // 403 dari penyedia ini berarti diblokir, jadi diperlakukan seperti 429.
     if (response.status === 429 || response.status === 403 || warning) {
+      logRequest(url, startedAt, response, `dibatasi atau diblokir: ${warning ?? body}`);
       limiter.penalize(
         `status ${response.status} dengan isi "${(warning ?? body).slice(0, 200)}"`,
         retryAfterMs(response),
@@ -114,14 +143,17 @@ export async function requestUpstream(
     }
 
     if (response.status === 404) {
+      logRequest(url, startedAt, response);
       limiter.report(true);
       return { found: false };
     }
     if (!response.ok || json === null) {
+      logRequest(url, startedAt, response, json === null ? `bukan JSON: ${body || "kosong"}` : body);
       limiter.report(false);
       throw new FetchError(`API Error: ${response.status} ${response.statusText}`, response.status);
     }
 
+    logRequest(url, startedAt, response);
     limiter.report(true);
     return { found: true, json };
   });

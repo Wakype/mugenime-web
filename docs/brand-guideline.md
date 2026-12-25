@@ -42,7 +42,8 @@ Semua pasangan di bawah memenuhi WCAG 2.2 AA (4,5:1 untuk teks, 3:1 untuk batas 
 
 ## Ruang, sudut, dan bayangan
 
-- `shell` mengatur lebar isi (paling lebar 1280 px) dan jarak tepi: 16 px di HP, 32 px mulai 640 px.
+- `shell` mengatur lebar isi. Di desktop lebarnya sama dengan class `container` Tailwind: 1024, 1280, lalu 1536 px. Jarak tepinya 16 px di HP dan desktop, 32 px di tablet.
+- `bleed` dipakai di dalam `shell` untuk deret yang digeser atau latar yang harus sampai ke tepi.
 - Jarak antarbagian 52 px di HP dan 72 px di desktop (`mt-13 lg:mt-18`).
 - Makin besar permukaannya, makin besar sudutnya: poster `rounded-xl`, kontrol dalam panel `rounded-xl`, kartu kecil `rounded-2xl`, panel `rounded-3xl`, tombol `rounded-full`.
 - Kartu dibedakan lewat `bg-card`, tanpa garis tepi dan bayangan. Bayangan hanya untuk poster besar dan elemen yang mengambang.
@@ -56,6 +57,7 @@ Pakai `lucide-react`, 18–20 px di samping teks. Ikon hiasan diberi `aria-hidde
 
 - 150 ms untuk hover dan tekan, 240 ms untuk panel, dengan `--ease-out`. Hanya `transform`, `opacity`, dan warna yang bergerak.
 - Gerakan menjawab tindakan pengunjung. Jangan memunculkan bagian halaman satu per satu saat digulir.
+- Satu-satunya yang bergerak sendiri adalah hero di beranda (`hooks/useSlideshow.ts`). Slide otomatis wajib punya tombol jeda, berhenti saat disorot atau difokus, dan diam kalau perangkat meminta gerakan dikurangi.
 - Konten utama langsung terlihat tanpa menunggu animasi.
 - `prefers-reduced-motion` sudah ditangani di `app/globals.css`. Pakai CSS dulu, lalu `motion/react` kalau memang tidak cukup.
 
@@ -94,7 +96,9 @@ Pakai `lucide-react`, 18–20 px di samping teks. Ikon hiasan diberi `aria-hidde
 | Poster dan deretnya | `Poster`, `AnimeCard`, `AnimeGrid`, `AnimeRow` |
 | Keadaan kosong, gangguan sehalaman | `EmptyState`, `StatusPage` |
 | Kerangka saat memuat | `PageSkeleton`, `DetailSkeleton` |
-| Halaman teks | `InfoPage`, `InfoSection`, `Steps` |
+| Pilihan yang berdampingan | wadah `bg-veil rounded-full p-0.5`, yang aktif `bg-raised` |
+| Halaman informasi | `InfoPage`, `InfoSection`, `InfoCards`, `Steps`, dan `LegalText` untuk teks hukum |
+| Ajakan melapor | `ReportLink`, satu-satunya tautan berwarna bahaya |
 
 Ukuran tombol: `default` 44 px, `lg` 48 px, `xl` 52 px. `sm` 36 px di mouse dan otomatis 44 px di layar sentuh.
 

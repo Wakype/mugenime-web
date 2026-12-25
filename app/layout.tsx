@@ -56,6 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${inter.variable} ${outfit.variable}`}
     >

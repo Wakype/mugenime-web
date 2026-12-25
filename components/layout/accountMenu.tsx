@@ -22,9 +22,9 @@ export default function AccountMenu() {
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger
-        className="bg-veil hover:bg-veil-strong flex min-h-11 items-center gap-2 rounded-full p-1.25 text-[0.9375rem] font-semibold transition-colors xl:pr-3"
+        className="bg-veil hover:bg-veil-strong flex h-12 items-center gap-2.5 rounded-full p-1.25 text-[0.9375rem] font-semibold transition-colors xl:pr-3.5"
       >
-        <UserAvatar name={name} src={user.db_avatar_url} className="size-8.5 text-[0.9375rem]" />
+        <UserAvatar name={name} src={user.db_avatar_url} className="size-9.5 text-[0.9375rem]" />
         <span className="sr-only">Akun </span>
         <span className="max-w-24 truncate max-xl:sr-only">{name}</span>
         <ChevronDown className="size-4 opacity-60 max-xl:mr-1" aria-hidden />

@@ -28,7 +28,7 @@ export default async function GenrePage({ searchParams }: Readonly<Props>) {
   return (
     <div className="shell">
       <PageHeader title="Genre anime" description="Mau nonton yang seperti apa hari ini?" />
-      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 lg:gap-3">
+      <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 lg:gap-3 2xl:grid-cols-5">
         {genres.map((item) => (
           <li key={item.genreId}>
             <Link

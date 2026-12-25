@@ -80,7 +80,7 @@ function Grid({ items }: Readonly<{ items: BookmarkItem[] }>) {
   };
 
   return (
-    <ul className="grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-4 sm:gap-x-4.5 lg:grid-cols-5 lg:gap-x-5.5 lg:gap-y-8">
+    <ul className="grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-4 sm:gap-x-4.5 lg:grid-cols-5 lg:gap-x-5.5 2xl:grid-cols-6 lg:gap-y-8">
       {items.map((item) => (
         <li key={item.slug} className="relative min-w-0">
           <Link href={hrefOf(item)} prefetch={false} className="group block">

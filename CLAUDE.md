@@ -37,7 +37,7 @@ pnpm lint
 Types: `lib/types.ts` (anime), `lib/batchAnimeTypes.ts` (`KS_*`), `lib/komikTypes.ts`.
 
 - Route every upstream call through these layers. The limiter allows 10 requests per minute **per server instance** (`ANIME_API_MAX_PER_MINUTE`, capped at 20) and stops for 5, 30, then 120 minutes after a 429, 403 or warning. It never retries. Several instances do not share the count.
-- `<Link>`s to catalogue pages use `prefetch={false}`, and typing in the search box only searches the cached A–Z index (`suggestAction`). Do not add an upstream call that a visitor triggers by hovering or typing.
+- `<Link>`s to catalogue pages use `prefetch={false}`, and typing in the search box only searches data the server already has (`suggestAction`): the cached A–Z index plus `lib/titleBook.ts`, an in-memory record of posters and scores from responses that passed through. The full results (`fullSearchAction`, two calls) load only when their button is pressed. Do not add an upstream call that a visitor triggers by hovering or typing.
 - Finished anime and older episodes are cached much longer than ongoing ones: see `settled` in `lib/catalogue.ts`.
 - `fetchKomik` sends `BYPASS_SECRET`, which exists only on the server. Client components reach it through the server actions in `app/actions.ts`.
 - An upstream 404 calls `notFound()`, which throws. A `.catch(() => null)` swallows it, so wrap calls in `required(promise, message)` (essential data) or `optional(promise)` (degrades to `null`) instead.
@@ -58,6 +58,7 @@ Tables: `profiles` (with `role`: `user` | `admin` | `superadmin`), `comments`, `
 - `proxy.ts` (Next 16's name for middleware) refreshes the session on every request and forwards stray OAuth `?code=` params to `/auth/callback`. Google is the only login.
 - Client components use `useAuth()` from `context/auth-context.tsx`, which merges the `profiles` row into the user. Server code uses `createClient(await cookies())` from `utils/supabase/server.ts` and authorises with `getUser()`.
 - `services/comment-service.ts` runs in the browser and relies on RLS. `app/admin/actions.ts` uses the service-role client, which **bypasses RLS**, and server actions are publicly callable endpoints: each one must check the caller's role itself, as the existing ones do.
+- The lines joining replies to their parent are CSS (`.thread` in `app/globals.css`) and depend on the avatar sizes in `commentItem.tsx`.
 - `components/commentSection.tsx` is the entry point and loads the rest of `components/comments/` when scrolled near. `hooks/useComments.ts` holds the data, `lib/comments.ts` the threading.
 - Comments are threaded by `CommentSection`'s `identifier` (stored as `page_slug`): the anime, batch or episode slug, `komik-<slug>`, `komik-<slug>-ch-<n>`, `general` (shared by `/` and `/komik`), or `report`. Changing an identifier orphans its existing comments.
 - Comment content is untrusted Tiptap HTML: render it only through `sanitizeCommentHtml` (`lib/sanitizeComment.ts`). That filter allowlists exactly what `components/comments/commentEditor.tsx` can produce, so a new editor extension, tag, attribute or class must be added there too or it is stripped on display. A deleted comment that has replies is kept with the content `[DELETED_COMMENT]`.

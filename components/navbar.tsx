@@ -18,7 +18,9 @@ import { cn } from "@/lib/utils";
 
 const CLOSE_DELAY_MS = 150;
 const navItem =
-  "relative inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-[0.9375rem] font-semibold transition-colors xl:px-4";
+  "relative inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 text-[0.9375rem] font-semibold transition-colors xl:px-4.5";
+/** Tombol yang sejenis berbagi satu wadah, seperti menu utamanya. */
+const capsule = "bg-veil rounded-full p-0.5";
 
 export default function Navbar({ solid = false }: Readonly<{ solid?: boolean }>) {
   const pathname = usePathname() ?? "/";
@@ -104,11 +106,11 @@ export default function Navbar({ solid = false }: Readonly<{ solid?: boolean }>)
       }}
       className={cn(
         "sticky top-0 z-50 w-full",
-        "before:bg-background/85 before:absolute before:inset-0 before:-z-10 before:border-b before:backdrop-blur-lg before:transition-opacity before:duration-200",
+        "before:bg-background/85 before:absolute before:inset-0 before:-z-10 before:border-border before:border-b before:backdrop-blur-lg before:transition-opacity before:duration-200",
         isSolid ? "before:opacity-100" : "before:opacity-0",
       )}
     >
-      <div className="shell flex h-(--header) items-center gap-1.5">
+      <div className="shell relative flex h-(--header) items-center gap-2.5 xl:gap-3.5">
         <Link
           href={pathname.includes("komik") ? "/komik" : "/"}
           prefetch={false}
@@ -117,11 +119,11 @@ export default function Navbar({ solid = false }: Readonly<{ solid?: boolean }>)
           <Logo />
         </Link>
 
-        <nav ref={navRef} aria-label="Utama" className="relative mr-auto hidden items-center gap-0.5 lg:flex">
+        <nav ref={navRef} aria-label="Utama" className={cn(capsule, "relative mr-auto hidden items-center lg:flex")}>
           <span
             ref={pillRef}
             aria-hidden
-            className="bg-veil absolute top-0 left-0 h-11 rounded-xl opacity-0 transition-[transform,width] duration-240 ease-out"
+            className="bg-raised absolute top-0.5 left-0 h-11 rounded-full opacity-0 transition-[transform,width] duration-240 ease-out"
           />
           <Link
             href="/"
@@ -133,7 +135,6 @@ export default function Navbar({ solid = false }: Readonly<{ solid?: boolean }>)
           >
             <House className={cn("size-4.5 max-xl:hidden", current === "Beranda" && "text-primary")} aria-hidden />
             Beranda
-            {current === "Beranda" && <ActiveBar />}
           </Link>
           {navGroups.map((group) => {
             const isActive = current === group.name;
@@ -163,15 +164,14 @@ export default function Navbar({ solid = false }: Readonly<{ solid?: boolean }>)
                   className={cn("size-4 opacity-55 transition-transform duration-200", isOpen && "rotate-180")}
                   aria-hidden
                 />
-                {isActive && <ActiveBar />}
               </button>
             );
           })}
         </nav>
 
-        <SearchInput className="hidden w-52 lg:block xl:w-72" />
+        <SearchInput className="hidden w-60 lg:block xl:w-80 2xl:w-96" />
 
-        <div className="hidden items-center lg:flex">
+        <div className={cn(capsule, "hidden items-center lg:flex")}>
           <Button asChild variant="ghost" size="icon">
             <Link href="/history" prefetch={false} aria-label="Riwayat tontonan" title="Riwayat tontonan">
               <History />
@@ -183,18 +183,19 @@ export default function Navbar({ solid = false }: Readonly<{ solid?: boolean }>)
             </Link>
           </Button>
           <ModeToggle />
-          <span className="bg-border mx-2 h-5.5 w-px" aria-hidden />
+        </div>
+        <div className="hidden lg:block">
           {user ? (
             <AccountMenu />
           ) : (
-            <Button onClick={() => loginWithGoogle()} disabled={isAuthLoading} className="disabled:opacity-100">
+            <Button size="lg" onClick={() => loginWithGoogle()} disabled={isAuthLoading} className="disabled:opacity-100">
               <LogIn />
               Masuk
             </Button>
           )}
         </div>
 
-        <div className="-mr-2 flex items-center lg:hidden">
+        <div className={cn(capsule, "flex items-center lg:hidden")}>
           <Button variant="ghost" size="icon" aria-label="Cari" onClick={() => setSearchOpen(true)} className="text-xl">
             <Search />
           </Button>
@@ -232,14 +233,5 @@ export default function Navbar({ solid = false }: Readonly<{ solid?: boolean }>)
         }}
       />
     </header>
-  );
-}
-
-function ActiveBar() {
-  return (
-    <span
-      aria-hidden
-      className="bg-link absolute bottom-0.5 left-1/2 h-0.75 w-4 -translate-x-1/2 rounded-full"
-    />
   );
 }

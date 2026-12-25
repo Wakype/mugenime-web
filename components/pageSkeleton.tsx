@@ -13,12 +13,12 @@ const CONTENT: Record<PageSkeletonProps["content"], React.ReactNode> = {
   posters: <AnimeGridSkeleton count={15} />,
   rows: <div className={rowGrid}>{times(12, (i) => <Skeleton key={i} className="h-26 rounded-2xl" />)}</div>,
   batch: (
-    <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
       {times(9, (i) => <Skeleton key={i} className="aspect-video" />)}
     </div>
   ),
   chips: (
-    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
       {times(24, (i) => <Skeleton key={i} className="h-14" />)}
     </div>
   ),

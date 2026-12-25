@@ -2,23 +2,15 @@ import { Facebook } from "lucide-react";
 import Link from "next/link";
 import Logo from "@/components/layout/logo";
 import { navGroups } from "@/components/layout/navLinks";
-
-const infoLinks = [
-  { name: "Tentang Mugenime", href: "/about" },
-  { name: "Cara streaming", href: "/guide/streaming" },
-  { name: "Cara unduh", href: "/guide/download" },
-  { name: "Lapor masalah", href: "/report" },
-  { name: "DMCA", href: "/dmca" },
-  { name: "Kebijakan privasi", href: "/privacy" },
-  { name: "Ketentuan layanan", href: "/terms" },
-];
+import ReportLink from "@/components/layout/reportLink";
+import { infoPages } from "@/lib/infoPages";
 
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61584752845992";
 
 export default function Footer() {
   const columns = [
     ...navGroups.map(({ name, links }) => ({ name, links: links.map(({ name, href }) => ({ name, href })) })),
-    { name: "Informasi", links: infoLinks },
+    { name: "Informasi", links: infoPages.filter((page) => page.href !== "/report") },
   ];
 
   return (
@@ -40,6 +32,7 @@ export default function Footer() {
             <Facebook className="size-5" aria-hidden />
             Facebook Mugenime
           </a>
+          <ReportLink className="max-w-sm" />
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:contents">
           {columns.map((column) => (

@@ -30,7 +30,7 @@ export default function ScheduleTabs({ days, builtOn }: Readonly<ScheduleTabsPro
 
   return (
     <Tabs value={value} onValueChange={setSelected} className="gap-6">
-      <div ref={listRef} className="no-scrollbar relative -mx-4 overflow-x-auto px-4 sm:-mx-8 sm:px-8">
+      <div ref={listRef} className="no-scrollbar bleed relative overflow-x-auto">
         <TabsList aria-label="Pilih hari">
           {days.map((item) => (
             <TabsTrigger key={item.day} value={item.day}>

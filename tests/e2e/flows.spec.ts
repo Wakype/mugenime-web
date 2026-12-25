@@ -39,6 +39,40 @@ test("pencarian memberi saran, lalu hasil lengkap", async ({ page, isMobile }) =
   await expect(page.locator("main").getByRole("link", { name: /naruto/i }).first()).toBeVisible();
 });
 
+test("mengetik tidak memanggil API anime, tombol batch melengkapi hasilnya", async ({ page, isMobile, request }, info) => {
+  await page.goto("/about");
+  if (isMobile) await page.getByRole("button", { name: "Cari", exact: true }).click();
+  // Kata kunci tiap perangkat berbeda, supaya catatan di mock tidak tercampur.
+  const word = `naruto ${info.project.name}`;
+  const searches = async (): Promise<string[]> => {
+    const paths: string[] = await (await request.get("http://127.0.0.1:4010/__requests")).json();
+    return paths.filter((path) => decodeURIComponent(path).includes(word) && !path.startsWith("/komik-api"));
+  };
+  await page.getByRole("searchbox", { name: "Cari anime atau komik" }).first().fill(word);
+  const batch = page.getByRole("region", { name: "Batch dan movie" });
+  const searchAll = batch.getByRole("button", { name: "Cari di semua batch" });
+  await expect(searchAll).toBeVisible();
+  expect(await searches()).toEqual([]);
+  await searchAll.click();
+  await expect(batch.getByRole("link", { name: /Naruto/ }).first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "Anime", exact: true }).getByRole("link", { name: /Boruto/ })).toBeVisible();
+});
+
+test("hero berganti sendiri dan bisa dijeda", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const slides = page.getByRole("group", { name: "Pilih rilis" }).getByRole("button");
+  await expect(slides.nth(0)).toHaveAttribute("aria-pressed", "true");
+  await expect(slides.nth(1)).toHaveAttribute("aria-pressed", "true", { timeout: 9_000 });
+  await page.getByRole("button", { name: "Jeda slide otomatis" }).click();
+  await slides.nth(3).click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(6_800);
+  await expect(slides.nth(3)).toHaveAttribute("aria-pressed", "true");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.getByRole("button", { name: /slide otomatis/ })).toHaveCount(0);
+});
+
 test("genre dan halaman berikutnya", async ({ page }) => {
   await page.goto("/genre-anime");
   await page.locator("main").getByRole("link", { name: "Action", exact: true }).click();
@@ -97,7 +131,7 @@ test("menu mobile membuka halaman", async ({ page, isMobile }) => {
 
 test("HTML berbahaya di komentar tersaring", async ({ page }) => {
   await page.goto("/report");
-  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await page.locator("#komentar").scrollIntoViewIfNeeded();
   const comment = page.getByRole("article", { name: "Komentar Dinda" }).last();
   await expect(comment).toContainText("Aman");
   expect(await comment.locator("[onerror], script, a[href^='javascript']").count()).toBe(0);
@@ -121,6 +155,42 @@ test("menulis, membalas, dan menghapus komentar", async ({ page, context }, info
   await page.getByRole("menuitem", { name: "Hapus" }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: /Hapus/ }).click();
   await expect(mine).toHaveCount(0);
+});
+
+test("balasan tersambung ke komentarnya, dan gambar turun ke bawah nama", async ({ page, context }, info) => {
+  await login(context, "user");
+  // Tiap perangkat memakai episodenya sendiri, karena balasannya tersimpan di mock yang sama.
+  const episode = { desktop: 7, android: 8, iphone: 9 }[info.project.name];
+  await page.goto(`/watch/futsutsuka-akujo-gozaimasu-sub-indo/fnadgg-episode-${episode}-sub-indo`);
+  await page.locator("#komentar").scrollIntoViewIfNeeded();
+  const thread = page.locator(".thread").filter({ hasText: "Animasi bagian pertarungannya" });
+  await expect(thread.getByRole("article").nth(2)).toBeVisible();
+  // Balasan dari putaran test sebelumnya bisa membuat utas ini terlipat.
+  const more = thread.getByRole("button", { name: /balasan lagi/ });
+  if (await more.isVisible()) await more.click();
+
+  const image = thread.getByRole("img", { name: "Gambar di komentar" });
+  const mention = thread.getByText("@Raka", { exact: true }).first();
+  const [imageBox, mentionBox] = [await image.boundingBox(), await mention.boundingBox()];
+  expect(imageBox!.y).toBeGreaterThanOrEqual(mentionBox!.y + mentionBox!.height);
+
+  // Garis berakhir tepat di tepi foto balasan.
+  const gap = await thread.locator("[data-replies] > li").first().evaluate((item) => {
+    const line = getComputedStyle(item, "::before");
+    const avatar = item.querySelector("article > span")!.getBoundingClientRect();
+    const end = item.getBoundingClientRect().left + parseFloat(line.left) + parseFloat(line.width);
+    return { x: Math.abs(avatar.left - end), y: Math.abs(avatar.top + avatar.height / 2 - (item.getBoundingClientRect().top + parseFloat(line.height))) };
+  });
+  expect(gap.x).toBeLessThanOrEqual(3);
+  expect(gap.y).toBeLessThanOrEqual(3);
+
+  const text = `Balasan uji ${info.project.name} ${Date.now()}`;
+  await thread.getByRole("button", { name: "Balas Bima" }).click();
+  await thread.getByRole("textbox", { name: "Balasan untuk Bima" }).click();
+  await page.keyboard.press("End");
+  await page.keyboard.type(text);
+  await thread.getByRole("button", { name: "Balas", exact: true }).click();
+  await expect(thread.getByRole("article").filter({ hasText: text })).toContainText("@Bima");
 });
 
 test("/admin menolak tamu dan pengguna biasa", async ({ page, context }) => {

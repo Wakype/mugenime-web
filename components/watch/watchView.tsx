@@ -83,10 +83,10 @@ export default function WatchView({
   return (
     <>
       {/* Kolom luar mengikuti lebar .shell, sedangkan player boleh memenuhi layar di mode teater. */}
-      <div className="grid grid-cols-1 gap-y-5 lg:grid-cols-[minmax(0.5rem,1fr)_minmax(0,53.5rem)_21rem_minmax(0.5rem,1fr)] lg:gap-x-6">
+      <div className="grid grid-cols-1 gap-y-5 lg:grid-cols-[minmax(1rem,1fr)_minmax(0,calc(var(--shell)-24.5rem))_22.5rem_minmax(1rem,1fr)]">
         <VideoPlayer player={player} title={episode.title} isTheater={isTheater} />
 
-        <div className="min-w-0 space-y-5 px-4 sm:px-8 lg:col-start-2 lg:row-start-2 lg:px-0">
+        <div className="min-w-0 space-y-5 px-(--gutter) lg:col-start-2 lg:row-start-2 lg:px-0">
           <div className="flex flex-col justify-between gap-x-6 gap-y-3 xl:flex-row xl:items-start">
             <div className="min-w-0">
               <h1 className="heading text-2xl lg:text-3xl">
@@ -128,7 +128,7 @@ export default function WatchView({
 
         <div
           className={cn(
-            "grid content-start gap-4 px-4 sm:px-8 lg:col-start-3 lg:px-0",
+            "grid content-start gap-4 px-(--gutter) lg:col-start-3 lg:pr-0 lg:pl-6",
             isTheater ? "lg:row-start-2" : "lg:row-span-2 lg:row-start-1 lg:mt-5",
           )}
         >

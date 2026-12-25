@@ -1,15 +1,29 @@
 "use client";
 
-import { Bookmark, History, House, LogIn, LogOut, Moon, Search, Settings, ShieldCheck, Sun, type LucideIcon } from "lucide-react";
+import {
+  Bookmark,
+  ChevronRight,
+  History,
+  House,
+  LogIn,
+  LogOut,
+  Moon,
+  Search,
+  ShieldCheck,
+  Sun,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { isStaff } from "@/components/layout/accountMenu";
 import Logo from "@/components/layout/logo";
 import { isLinkActive, navGroups } from "@/components/layout/navLinks";
+import ReportLink from "@/components/layout/reportLink";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import UserAvatar from "@/components/userAvatar";
 import { useAuth } from "@/context/auth-context";
 import { useThemeToggle } from "@/hooks/useThemeToggle";
+import { cn } from "@/lib/utils";
 
 interface MobileMenuProps {
   open: boolean;
@@ -27,7 +41,6 @@ export default function MobileMenu({ open, onOpenChange, pathname, onSearch }: R
     { name: "Beranda", href: "/", icon: House },
     { name: "Riwayat", href: "/history", icon: History },
     { name: "Bookmark", href: "/bookmark", icon: Bookmark },
-    ...(user ? [{ name: "Profil", href: "/profile", icon: Settings }] : []),
     ...(user && isStaff(user.role) ? [{ name: "Admin", href: "/admin", icon: ShieldCheck }] : []),
   ];
 
@@ -46,28 +59,44 @@ export default function MobileMenu({ open, onOpenChange, pathname, onSearch }: R
 
         <div className="custom-scrollbar flex-1 overflow-y-auto overscroll-contain p-4">
           {user && (
-            <div className="mb-4 flex items-center gap-3">
+            <Link
+              href="/profile"
+              prefetch={false}
+              onClick={close}
+              className="bg-tint mb-3 flex items-center gap-3 rounded-2xl p-3"
+            >
               <UserAvatar name={user.db_full_name} src={user.db_avatar_url} />
-              <div className="min-w-0">
-                <p className="truncate font-semibold">{user.db_full_name || "Pengguna"}</p>
-                <p className="text-muted-foreground truncate text-sm">{user.email}</p>
-              </div>
-            </div>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold">{user.db_full_name || "Pengguna"}</span>
+                <span className="text-muted-foreground block text-sm">Atur profil</span>
+              </span>
+              <ChevronRight className="text-primary size-5" aria-hidden />
+            </Link>
           )}
           <button
             type="button"
             onClick={onSearch}
-            className="bg-card text-muted-foreground flex h-12 w-full items-center gap-3 rounded-xl px-4"
+            className="bg-card text-muted-foreground flex h-12 w-full items-center gap-3 rounded-2xl px-4"
           >
             <Search className="size-5" aria-hidden />
             Cari anime atau komik
           </button>
 
-          <MenuGroup title="Utama" icon={House}>
-            {main.map((link) => (
-              <MenuTile key={link.href} {...link} isActive={pathname === link.href} onClick={close} />
+          <div className={cn("mt-3 grid gap-2", main.length > 3 ? "grid-cols-4" : "grid-cols-3")}>
+            {main.map(({ name, href, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                prefetch={false}
+                onClick={close}
+                aria-current={pathname === href ? "page" : undefined}
+                className="bg-card aria-[current=page]:bg-primary aria-[current=page]:text-primary-foreground active:bg-accent flex min-h-19 flex-col items-center justify-center gap-1.5 rounded-2xl text-sm font-semibold transition-colors"
+              >
+                <Icon className="size-5.5" aria-hidden />
+                {name}
+              </Link>
             ))}
-          </MenuGroup>
+          </div>
           {navGroups.map((group) => (
             <MenuGroup key={group.name} title={group.name} icon={group.icon}>
               {group.links.map((link) => (
@@ -75,6 +104,7 @@ export default function MobileMenu({ open, onOpenChange, pathname, onSearch }: R
               ))}
             </MenuGroup>
           ))}
+          <ReportLink onClick={close} className="mt-6 w-full" />
         </div>
 
         <div className="grid shrink-0 gap-2.5 border-t px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
@@ -130,7 +160,7 @@ function MenuGroup({
         <Icon className="text-primary size-4.5" aria-hidden />
         {title}
       </h2>
-      <div className="grid grid-cols-2 gap-2">{children}</div>
+      <div className="grid grid-cols-2 gap-x-2 gap-y-0.5">{children}</div>
     </section>
   );
 }
@@ -148,9 +178,16 @@ function MenuTile({
       prefetch={false}
       onClick={onClick}
       aria-current={isActive ? "page" : undefined}
-      className="bg-card aria-[current=page]:bg-tint aria-[current=page]:text-primary active:bg-accent flex min-h-13 items-center gap-2.5 rounded-xl px-3 text-[0.9375rem] leading-tight font-semibold transition-colors"
+      className="aria-[current=page]:bg-tint aria-[current=page]:text-primary active:bg-accent flex min-h-13 items-center gap-2.5 rounded-xl px-1.5 text-[0.9375rem] leading-tight font-semibold transition-colors"
     >
-      <Icon className="size-4.5 shrink-0 opacity-75" aria-hidden />
+      <span
+        className={cn(
+          "grid size-9.5 shrink-0 place-items-center rounded-lg",
+          isActive ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+        )}
+      >
+        <Icon className="size-4.5" aria-hidden />
+      </span>
       {name}
     </Link>
   );

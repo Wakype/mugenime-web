@@ -34,6 +34,8 @@
   --success: #0b7459;
   --star: #a15c00;
 
+  --raised: #ffffff;
+  --thread: #cfcfda;
   --border: #e1e1e8;
   --input: #8b8b9a;
   --ring: var(--link);
@@ -49,6 +51,9 @@
 
   --radius: 0.75rem;
   --header: 4rem;
+  /* Lebar paling besar dan jarak tepi untuk .shell dan .bleed. */
+  --shell: 100%;
+  --gutter: 1rem;
   /* Tinggi bilah tetap di bawah layar, diisi oleh halaman yang memakainya. */
   --bottom-bar: 0px;
 }
@@ -80,15 +85,34 @@
   --success: #5fd3a8;
   --star: #fbbf24;
 
+  --raised: #3a3a47;
+  --thread: #4a4a58;
   --border: #33333d;
   --input: #74748a;
 
   --ambient: 0.42;
 }
 
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
 @media (min-width: 64rem) {
   :root {
     --header: 4.5rem;
+    --shell: 64rem;
+    --gutter: 1rem;
+  }
+}
+@media (min-width: 80rem) {
+  :root {
+    --shell: 80rem;
+  }
+}
+@media (min-width: 96rem) {
+  :root {
+    --shell: 96rem;
   }
 }
 
@@ -137,6 +161,13 @@
 
   /* Durasi: 150 ms untuk hover dan tekan, 240 ms untuk panel. */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Sisa waktu slide. Durasinya diisi komponen yang memakainya. */
+  --animate-slide-progress: slide-progress 6s linear both;
+  @keyframes slide-progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
   --default-transition-duration: 150ms;
   --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -178,15 +209,17 @@
   }
 }
 
-/* Lebar isi halaman. */
+/* Lebar isi halaman. Di desktop sama dengan class `container` milik Tailwind. */
 @utility shell {
   width: 100%;
-  max-width: 80rem;
+  max-width: var(--shell);
   margin-inline: auto;
-  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
-  @media (min-width: 40rem) {
-    padding-inline: 2rem;
-  }
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+/* Di dalam .shell: latar dan geseran sampai ke tepinya. */
+@utility bleed {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
 }
 
 /* Judul halaman dan judul bagian. */
@@ -203,6 +236,12 @@
 }
 @utility bg-veil-strong {
   background-color: color-mix(in srgb, var(--foreground) 15%, transparent);
+}
+
+/* Pilihan aktif di dalam wadah bg-veil. */
+@utility bg-raised {
+  background-color: var(--raised);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
 }
 
 @utility no-scrollbar {
@@ -299,11 +338,17 @@
     color: var(--link);
     font-weight: 650;
   }
+  /* Gambar selalu di baris sendiri, juga saat ditulis tepat setelah nama. */
+  & .uc-image-wrapper {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-block: 0.5rem 0.25rem;
+  }
   & img {
-    max-height: 16rem;
+    max-height: 18rem;
     max-width: 100%;
     border-radius: 0.875rem;
-    margin-top: 0.5rem;
   }
   & .uc-image-wrapper::after {
     display: none;
@@ -312,6 +357,51 @@
     cursor: zoom-out;
     & img {
       max-height: none;
+    }
+  }
+}
+/* Garis dari foto komentar ke balasannya. --line adalah titik tengah foto itu,
+   --reply jarak balasan dari tepi kiri, --turn tinggi sampai tengah foto balasan. */
+.thread {
+  --line: 1.375rem;
+  --reply: 3.25rem;
+  --turn: 2.125rem;
+  @media (max-width: 39.999rem) {
+    --reply: 2.625rem;
+    --turn: 2rem;
+  }
+  & [data-has-replies] {
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--line) - 1px);
+      top: 2.75rem;
+      bottom: 0;
+      border-left: 2px solid var(--thread);
+    }
+  }
+  & [data-replies] > li {
+    position: relative;
+    padding: 1rem 0 0 var(--reply);
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--line) - 1px);
+      top: 0;
+      width: calc(var(--reply) - var(--line) + 1px);
+      height: var(--turn);
+      border-left: 2px solid var(--thread);
+      border-bottom: 2px solid var(--thread);
+      border-bottom-left-radius: 0.875rem;
+    }
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: calc(var(--line) - 1px);
+      top: 0;
+      bottom: 0;
+      border-left: 2px solid var(--thread);
     }
   }
 }

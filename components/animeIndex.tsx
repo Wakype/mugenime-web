@@ -23,7 +23,7 @@ export default function AnimeIndex({ groups }: Readonly<{ groups: AnimeListGroup
 
   return (
     <>
-      <div className="bg-background/90 sticky top-(--header) z-20 -mx-4 space-y-2.5 px-4 py-3 backdrop-blur-lg sm:-mx-8 sm:px-8">
+      <div className="bg-background/90 bleed sticky top-(--header) z-20 space-y-2.5 py-3 backdrop-blur-lg">
         <div className="relative max-w-md">
           <Search
             className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-4.5 -translate-y-1/2"
@@ -75,7 +75,7 @@ export default function AnimeIndex({ groups }: Readonly<{ groups: AnimeListGroup
             className="scroll-mt-[calc(var(--header)+8rem)] border-b py-7 [contain-intrinsic-size:auto_24rem] [content-visibility:auto] last:border-0 lg:grid lg:grid-cols-[7rem_minmax(0,1fr)]"
           >
             <h2 className="heading text-primary mb-2 text-4xl font-black lg:text-6xl">{group.startWith}</h2>
-            <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {group.animeList.map((anime) => (
                 <li key={anime.animeId} className="min-w-0">
                   <Link

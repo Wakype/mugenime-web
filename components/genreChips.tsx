@@ -18,7 +18,7 @@ export default function GenreChips({ genres, current }: Readonly<{ genres: Genre
     <nav
       ref={ref}
       aria-label="Pilih genre"
-      className="no-scrollbar relative -mx-4 mb-7 flex gap-2 overflow-x-auto px-4 py-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+      className="no-scrollbar bleed relative mb-7 flex gap-2 overflow-x-auto py-1 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
     >
       {genres.map((genre) => (
         <Link

@@ -35,6 +35,7 @@ export default async function HomePage() {
     <div className="shell space-y-13 lg:space-y-18">
       <MobileWelcomeDialog />
       <div>
+        <h1 className="sr-only">Nonton anime subtitle Indonesia di Mugenime</h1>
         <Hero list={ongoing.slice(0, HERO_COUNT)} />
         <div className="mt-8 lg:mt-6">
           <Announcement />
@@ -45,7 +46,11 @@ export default async function HomePage() {
 
       <section>
         <SectionHeading icon={Flame} title="Anime ongoing" href="/ongoing-anime" />
-        <AnimeGrid list={ongoing.slice(0, 10)} />
+        <AnimeGrid
+          list={ongoing.slice(0, 12)}
+          // Dua baris penuh: 10 poster, atau 12 di layar lebar.
+          className="[&>li:nth-child(n+11)]:hidden 2xl:[&>li:nth-child(n+11)]:block"
+        />
       </section>
 
       <section>

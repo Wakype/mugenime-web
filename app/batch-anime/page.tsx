@@ -28,7 +28,7 @@ export default async function BatchAnimePage({ searchParams }: Readonly<Props>) 
     <div className="shell">
       <PageHeader title="Batch dan movie" description="Satu musim penuh atau satu movie, diunduh sekaligus." />
       {list.length ? (
-        <ul className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {list.map((anime) => (
             <li key={anime.slug} className="min-w-0">
               <BatchAnimeCard anime={anime} />

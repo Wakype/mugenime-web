@@ -25,6 +25,8 @@ export interface NavGroup {
   name: string;
   icon: LucideIcon;
   description: string;
+  /** Jalan pintas di samping menu. */
+  highlight: { name: string; href: string };
   links: NavLink[];
 }
 
@@ -33,6 +35,7 @@ export const navGroups: NavGroup[] = [
     name: "Anime",
     icon: Tv,
     description: "Nonton anime dari berbagai kategori.",
+    highlight: { name: "Lihat yang baru rilis", href: "/ongoing-anime" },
     links: [
       { name: "Jadwal Rilis", href: "/jadwal-anime", icon: CalendarDays, description: "Jadwal tayang setiap minggu." },
       { name: "Ongoing", href: "/ongoing-anime", icon: Zap, description: "Anime yang sedang tayang musim ini." },
@@ -46,6 +49,7 @@ export const navGroups: NavGroup[] = [
     name: "Komik",
     icon: BookOpen,
     description: "Baca manga, manhwa, dan manhua favoritmu.",
+    highlight: { name: "Buka beranda komik", href: "/komik" },
     links: [
       { name: "Beranda Komik", href: "/komik", icon: House, description: "Halaman utama komik." },
       { name: "Update Terbaru", href: "/update-komik", icon: Zap, description: "Chapter yang rilis hari ini." },

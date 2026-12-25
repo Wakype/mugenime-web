@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { Anime } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const grid = "grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-4 sm:gap-x-4.5 lg:grid-cols-5 lg:gap-x-5.5 lg:gap-y-8";
+const grid = "grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-4 sm:gap-x-4.5 lg:grid-cols-5 lg:gap-x-5.5 2xl:grid-cols-6 lg:gap-y-8";
 
 export default function AnimeGrid({
   list,

@@ -39,15 +39,13 @@ describe("validasi", () => {
 });
 
 describe("pencarian judul", () => {
-  const groups = [
-    { startWith: "N", animeList: ["Naruto Shippuuden", "Naruto", "Boruto: Naruto Next"].map((title) => ({ title, animeId: title, href: "", otakudesuUrl: "" })) },
-  ];
+  const titles = ["Naruto Shippuuden", "Naruto", "Boruto: Naruto Next"].map((title) => ({ title, animeId: title }));
   it("mendahulukan judul yang diawali kata kunci", () => {
-    expect(matchTitles(groups, "naruto", 5).map((a) => a.title)).toEqual(["Naruto", "Naruto Shippuuden", "Boruto: Naruto Next"]);
+    expect(matchTitles(titles, "naruto", 5).map((a) => a.title)).toEqual(["Naruto", "Naruto Shippuuden", "Boruto: Naruto Next"]);
   });
   it("mencocokkan kata tanpa urutan dan mengabaikan tanda baca", () => {
-    expect(matchTitles(groups, "next boruto", 5)).toHaveLength(1);
-    expect(matchTitles(groups, "!!!", 5)).toHaveLength(0);
+    expect(matchTitles(titles, "next boruto", 5)).toHaveLength(1);
+    expect(matchTitles(titles, "!!!", 5)).toHaveLength(0);
   });
   it("menyamakan kata kunci", () => expect(normalizeKeyword("  One   PIECE ")).toBe("one piece"));
 });

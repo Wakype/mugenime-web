@@ -20,6 +20,7 @@ import type {
   KS_SearchResponse,
 } from "@/lib/batchAnimeTypes";
 import { toSegment } from "@/lib/slug";
+import { rememberAnime, rememberBatch } from "@/lib/titleBook";
 
 /** Semua data anime dan batch: alamat endpoint dan umur cache-nya. */
 
@@ -45,32 +46,55 @@ function segment(value: string): string {
   return toSegment(value) ?? notFound();
 }
 
-export const getHome = () => fetchAnime<HomeData>("anime/home", { revalidate: 30 * MINUTE });
+/** Catat poster dan skor yang lewat, supaya saran pencarian bisa menampilkannya. */
+async function noted<T>(request: Promise<T>, note: (data: T) => void): Promise<T> {
+  const data = await request;
+  if (data) note(data);
+  return data;
+}
+const notedAnime = <T extends { animeList: Parameters<typeof rememberAnime>[0] }>(request: Promise<T>) =>
+  noted(request, (data) => rememberAnime(data.animeList));
+const notedBatch = (request: Promise<KS_LatestResponse>) =>
+  noted(request, (data) => rememberBatch(data.anime_list));
 
-export const getOngoing = (page: number) =>
-  fetchAnime<OngoingResponse>(`anime/ongoing-anime?page=${page}`, { revalidate: HOUR });
-
-export const getCompleted = (page: number) =>
-  fetchAnime<CompleteAnimeResponse>(`anime/complete-anime?page=${page}`, {
-    revalidate: 6 * HOUR,
+export const getHome = () =>
+  noted(fetchAnime<HomeData>("anime/home", { revalidate: 30 * MINUTE }), (data) => {
+    rememberAnime(data.ongoing?.animeList);
+    rememberAnime(data.completed?.animeList);
   });
 
+export const getOngoing = (page: number) =>
+  notedAnime(fetchAnime<OngoingResponse>(`anime/ongoing-anime?page=${page}`, { revalidate: HOUR }));
+
+export const getCompleted = (page: number) =>
+  notedAnime(
+    fetchAnime<CompleteAnimeResponse>(`anime/complete-anime?page=${page}`, { revalidate: 6 * HOUR }),
+  );
+
 export const getSchedule = () =>
-  fetchAnime<ScheduleDay[]>("anime/schedule", { revalidate: 6 * HOUR });
+  noted(fetchAnime<ScheduleDay[]>("anime/schedule", { revalidate: 6 * HOUR }), (days) => {
+    for (const day of days) {
+      rememberAnime(day.anime_list?.map((anime) => ({ ...anime, animeId: anime.slug })));
+    }
+  });
 
 export const getGenres = () =>
   fetchAnime<GenreListResponse>("anime/genre", { revalidate: 7 * DAY });
 
 export const getGenre = (genre: string, page: number) =>
-  fetchAnime<GenreDetailResponse>(`anime/genre/${segment(genre)}?page=${page}`, {
-    revalidate: 6 * HOUR,
-  });
+  notedAnime(
+    fetchAnime<GenreDetailResponse>(`anime/genre/${segment(genre)}?page=${page}`, {
+      revalidate: 6 * HOUR,
+    }),
+  );
 
 export const getAnimeIndex = () =>
   fetchAnime<AnimeListResponse>("anime/unlimited", { revalidate: DAY });
 
 export const getAnimeDetail = (slug: string) =>
-  fetchAnime<AnimeDetail>(`anime/anime/${segment(slug)}`, DETAIL);
+  noted(fetchAnime<AnimeDetail>(`anime/anime/${segment(slug)}`, DETAIL), (data) =>
+    rememberAnime([{ ...data, animeId: slug }]),
+  );
 
 export const getEpisode = (slug: string) =>
   fetchAnime<EpisodeDetail>(`anime/episode/${segment(slug)}`, EPISODE);
@@ -82,18 +106,20 @@ export const getServerUrl = (id: string) =>
   fetchAnime<{ url: string }>(`anime/server/${segment(id)}`, { revalidate: 30 * MINUTE });
 
 export const searchAnime = (keyword: string) =>
-  fetchAnime<SearchAnimeResponse>(`anime/search/${encodeURIComponent(keyword)}`, {
-    revalidate: DAY,
-  });
+  notedAnime(
+    fetchAnime<SearchAnimeResponse>(`anime/search/${encodeURIComponent(keyword)}`, {
+      revalidate: DAY,
+    }),
+  );
 
 export const getBatchLatest = (page: number) =>
-  fetchKS<KS_LatestResponse>(`latest?page=${page}`, { revalidate: HOUR });
+  notedBatch(fetchKS<KS_LatestResponse>(`latest?page=${page}`, { revalidate: HOUR }));
 
 export const getBatchDetail = (slug: string) =>
   fetchKS<KS_DetailResponse>(`detail/${segment(slug)}`, { revalidate: 7 * DAY });
 
 export const searchBatch = (keyword: string) =>
-  fetchKS<KS_SearchResponse>(`search/${encodeURIComponent(keyword)}`, { revalidate: DAY });
+  notedBatch(fetchKS<KS_SearchResponse>(`search/${encodeURIComponent(keyword)}`, { revalidate: DAY }));
 
 // ── Penanganan gagal ────────────────────────────────────────────────────────
 

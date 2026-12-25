@@ -14,7 +14,7 @@ import { optional, searchAnime, searchBatch } from "@/lib/catalogue";
 import { cleanTitle, statusLabel } from "@/lib/format";
 import type { AdvanceSearchKomikResponse } from "@/lib/komikTypes";
 import { normalizeKeyword } from "@/lib/search";
-import { allowVisitor } from "@/lib/visitorLimit";
+import { allowVisitor, SEARCHES_PER_MINUTE } from "@/lib/visitorLimit";
 
 interface Props {
   searchParams: Promise<{ q?: string | string[] }>;
@@ -56,7 +56,7 @@ export default async function SearchPage({ searchParams }: Readonly<Props>) {
 }
 
 async function Results({ keyword }: Readonly<{ keyword: string }>) {
-  if (!(await allowVisitor("search", 12))) {
+  if (!(await allowVisitor("search", SEARCHES_PER_MINUTE))) {
     return (
       <EmptyState
         icon={Timer}
@@ -141,7 +141,7 @@ async function Results({ keyword }: Readonly<{ keyword: string }>) {
       {batches.length > 0 && (
         <section id="batch">
           <SectionHeading title={`Batch dan movie (${batches.length})`} />
-          <ul className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {batches.map((item) => (
               <li key={item.slug} className="min-w-0">
                 <BatchAnimeCard anime={item} />
@@ -153,7 +153,7 @@ async function Results({ keyword }: Readonly<{ keyword: string }>) {
       {comics.length > 0 && (
         <section>
           <SectionHeading title={`Komik (${comics.length})`} />
-          <ul className="grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-4 lg:grid-cols-5">
+          <ul className="grid grid-cols-2 gap-x-3.5 gap-y-6 sm:grid-cols-4 lg:grid-cols-5 2xl:grid-cols-6">
             {comics.map((item) => (
               <li key={item.slug} className="min-w-0">
                 <KomikTile komik={item} />

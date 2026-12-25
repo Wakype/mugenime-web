@@ -14,7 +14,7 @@ const simplify = (text: string) =>
 
 /** Cari judul yang memuat semua kata. Yang diawali kata kunci tampil lebih dulu. */
 export function matchTitles(
-  groups: AnimeListGroup[],
+  list: { title: string; animeId: string }[],
   keyword: string,
   limit: number,
 ): { title: string; slug: string }[] {
@@ -23,13 +23,11 @@ export function matchTitles(
   const words = phrase.split(" ");
 
   const ranked: { title: string; slug: string; rank: number }[] = [];
-  for (const group of groups) {
-    for (const { title, animeId } of group.animeList) {
-      const text = simplify(title);
-      if (!words.every((word) => text.includes(word))) continue;
-      const rank = text.startsWith(phrase) ? 0 : text.includes(phrase) ? 1 : 2;
-      ranked.push({ title, slug: animeId, rank });
-    }
+  for (const { title, animeId } of list) {
+    const text = simplify(title);
+    if (!words.every((word) => text.includes(word))) continue;
+    const rank = text.startsWith(phrase) ? 0 : text.includes(phrase) ? 1 : 2;
+    ranked.push({ title, slug: animeId, rank });
   }
   return ranked
     .sort((a, b) => a.rank - b.rank || a.title.length - b.title.length)

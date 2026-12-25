@@ -9,6 +9,8 @@ import { headers } from "next/headers";
 
 const WINDOW_MS = 60_000;
 const MAX_KEYS = 5_000;
+/** Pencarian memakai kuota API anime, jadi semua jalannya berbagi batas ini. */
+export const SEARCHES_PER_MINUTE = 12;
 const hits = new Map<string, { count: number; resetAt: number }>();
 
 export function countHit(key: string, limit: number, now = Date.now()): boolean {

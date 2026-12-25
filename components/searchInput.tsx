@@ -1,25 +1,26 @@
 "use client";
 
-import { ArrowRight, BookOpen, Loader2, Search, Tv, X } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { suggestAction, type Suggestions } from "@/app/actions";
-import Poster from "@/components/poster";
+import { fullSearchAction, suggestAction, type FullResults, type Suggestions } from "@/app/actions";
+import SearchPanel, { type FullSearch } from "@/components/search/searchPanel";
 import { normalizeKeyword } from "@/lib/search";
 import { cn } from "@/lib/utils";
 
 const MIN_LENGTH = 3;
 const TYPING_PAUSE_MS = 350;
-/** Saran yang sudah pernah diminta tidak diminta lagi selama halaman terbuka. */
-const cache = new Map<string, Suggestions>();
+const NOTHING: Suggestions = { anime: [], batch: [], komik: null };
+/** Yang sudah pernah diminta tidak diminta lagi selama halaman terbuka. */
+const suggestionCache = new Map<string, Suggestions>();
+const fullCache = new Map<string, FullResults>();
 
 interface SearchInputProps {
-  /** "bar" menampilkan saran melayang, "page" menampilkannya di bawah kolom. */
+  /** "bar" menampilkan hasil melayang di bawah navbar, "page" di bawah kolomnya. */
   variant?: "bar" | "page";
   autoFocus?: boolean;
   defaultValue?: string;
-  /** Sembunyikan petunjuk awal, untuk halaman yang sudah menampilkan hasil. */
+  /** Jangan tampilkan panel sebelum kata kuncinya berubah, untuk halaman hasil. */
   collapsed?: boolean;
   onNavigate?: () => void;
   className?: string;
@@ -34,24 +35,26 @@ export default function SearchInput({
   className,
 }: Readonly<SearchInputProps>) {
   const router = useRouter();
-  const listId = useId();
+  const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(defaultValue);
   const [isOpen, setIsOpen] = useState(false);
   const [result, setResult] = useState<{ keyword: string; data: Suggestions } | null>(null);
+  const [full, setFull] = useState<{ keyword: string; state: FullSearch } | null>(null);
 
+  const isBar = variant === "bar";
   const keyword = normalizeKeyword(query);
   const canSearch = keyword.length >= MIN_LENGTH;
-  const suggestions = cache.get(keyword) ?? (result?.keyword === keyword ? result.data : null);
-  const isLoading = canSearch && isOpen && !suggestions;
+  const suggestions = suggestionCache.get(keyword) ?? (result?.keyword === keyword ? result.data : null);
+  const fullSearch = fullCache.get(keyword) ?? (full?.keyword === keyword ? full.state : "idle");
 
   useEffect(() => {
-    if (!isOpen || keyword.length < MIN_LENGTH || cache.has(keyword)) return;
+    if (!isOpen || keyword.length < MIN_LENGTH || suggestionCache.has(keyword)) return;
     let current = true;
     const timer = setTimeout(async () => {
-      const data = await suggestAction(keyword).catch(() => ({ anime: [], komik: [] }));
-      if (data.anime.length || data.komik.length) cache.set(keyword, data);
+      const data = await suggestAction(keyword).catch(() => NOTHING);
+      if (data.anime.length || data.komik?.length) suggestionCache.set(keyword, data);
       if (current) setResult({ keyword, data });
     }, TYPING_PAUSE_MS);
     return () => {
@@ -61,13 +64,25 @@ export default function SearchInput({
   }, [keyword, isOpen]);
 
   useEffect(() => {
-    if (!isOpen || variant === "page") return;
+    if (!isBar) return;
     const onPointerDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setIsOpen(false);
     };
+    // "/" langsung membuka pencarian, seperti di banyak situs lain.
+    const onShortcut = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+      if ((event.target as HTMLElement).closest("input, textarea, select, [contenteditable=true], [role=dialog]")) return;
+      if (!inputRef.current?.offsetParent) return;
+      event.preventDefault();
+      inputRef.current.focus();
+    };
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [isOpen, variant]);
+    document.addEventListener("keydown", onShortcut);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onShortcut);
+    };
+  }, [isBar]);
 
   const leave = () => {
     setIsOpen(false);
@@ -80,31 +95,42 @@ export default function SearchInput({
     inputRef.current?.blur();
     router.push(`/search?q=${encodeURIComponent(query.trim())}`);
   };
+  const searchAll = async () => {
+    setFull({ keyword, state: "loading" });
+    const data = await fullSearchAction(keyword).catch(() => null);
+    if (data) fullCache.set(keyword, data);
+    // Jawaban yang terlambat tidak menimpa kata kunci yang sudah berganti.
+    setFull((current) => (current?.keyword === keyword ? { keyword, state: data ?? "failed" } : current));
+  };
 
-  /** Panah atas dan bawah berpindah antar-saran, Escape menutup. */
+  /** Panah atas dan bawah berpindah antar-hasil, Escape menutup. */
   const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === "Escape" && variant === "bar" && isOpen) {
+    if (event.key === "Escape" && isBar && isOpen) {
       event.stopPropagation();
       setIsOpen(false);
       return inputRef.current?.focus();
     }
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-    const links = [...(rootRef.current?.querySelectorAll<HTMLElement>("[data-suggestion]") ?? [])];
-    if (!links.length) return;
+    const items = [...(rootRef.current?.querySelectorAll<HTMLElement>("[data-suggestion]") ?? [])];
+    if (!items.length) return;
     event.preventDefault();
-    const index = links.indexOf(document.activeElement as HTMLElement);
+    const index = items.indexOf(document.activeElement as HTMLElement);
     const next = index + (event.key === "ArrowDown" ? 1 : -1);
     if (next < 0) inputRef.current?.focus();
-    else links[Math.min(next, links.length - 1)].focus();
+    else items[Math.min(next, items.length - 1)].focus();
   };
 
   const showPanel = canSearch && isOpen && !(collapsed && keyword === normalizeKeyword(defaultValue));
 
   return (
-    <div ref={rootRef} onKeyDown={onKeyDown} className={cn("relative", variant === "page" && "flex flex-col", className)}>
+    // Panel "bar" menempel ke navbar, jadi pembungkus ini sengaja tidak relative.
+    <div ref={rootRef} onKeyDown={onKeyDown} className={cn(!isBar && "flex flex-col", className)}>
       <form onSubmit={submit} role="search" className="relative shrink-0">
         <Search
-          className="text-muted-foreground pointer-events-none absolute top-1/2 left-4 size-4.5 -translate-y-1/2"
+          className={cn(
+            "pointer-events-none absolute top-1/2 left-4 size-4.5 -translate-y-1/2",
+            isOpen && canSearch ? "text-primary" : "text-muted-foreground",
+          )}
           aria-hidden
         />
         <input
@@ -116,134 +142,68 @@ export default function SearchInput({
           value={query}
           placeholder="Cari anime atau komik"
           aria-label="Cari anime atau komik"
-          aria-controls={showPanel ? listId : undefined}
+          aria-controls={showPanel ? panelId : undefined}
           onChange={(event) => {
             setQuery(event.target.value);
             setIsOpen(true);
           }}
           onFocus={() => setIsOpen(true)}
           className={cn(
-            "placeholder:text-muted-foreground w-full pr-11 pl-11 text-base [&::-webkit-search-cancel-button]:hidden",
-            variant === "bar" ? "bg-veil h-11 rounded-full" : "bg-card h-13 rounded-2xl",
+            "placeholder:text-muted-foreground peer w-full pl-11 text-base transition-colors [&::-webkit-search-cancel-button]:hidden",
+            query ? "pr-24" : "pr-11",
+            isBar ? "bg-veil focus:bg-background h-12 rounded-full" : "bg-card h-13 rounded-2xl",
           )}
         />
-        {query && (
-          <button
-            type="button"
-            aria-label="Hapus pencarian"
-            onClick={() => {
-              setQuery("");
-              inputRef.current?.focus();
-            }}
-            className="text-muted-foreground hover:text-foreground absolute top-1/2 right-0 grid size-11 -translate-y-1/2 place-items-center rounded-full"
+        {query ? (
+          <span className="absolute inset-y-0 right-0.5 flex items-center">
+            <button
+              type="button"
+              aria-label="Hapus pencarian"
+              onClick={() => {
+                setQuery("");
+                inputRef.current?.focus();
+              }}
+              className="text-muted-foreground hover:text-foreground grid size-11 place-items-center rounded-full"
+            >
+              <X className="size-4.5" aria-hidden />
+            </button>
+            <button
+              type="submit"
+              aria-label="Cari"
+              disabled={!canSearch}
+              className={cn(
+                "bg-primary text-primary-foreground hover:bg-primary/88 grid size-11 place-items-center transition-colors disabled:opacity-40",
+                isBar ? "rounded-full" : "rounded-xl",
+              )}
+            >
+              <ArrowRight className="size-5" aria-hidden />
+            </button>
+          </span>
+        ) : isBar ? (
+          <kbd
+            aria-hidden
+            className="text-muted-foreground bg-veil pointer-events-none absolute top-1/2 right-3 grid size-6 -translate-y-1/2 place-items-center rounded-md font-sans text-sm font-semibold peer-focus:hidden"
           >
-            <X className="size-4.5" aria-hidden />
-          </button>
-        )}
+            /
+          </kbd>
+        ) : null}
       </form>
 
-      {variant === "page" && !collapsed && !canSearch && (
-        <p className="text-muted-foreground mt-4 px-1">Ketik minimal {MIN_LENGTH} huruf untuk melihat saran.</p>
+      {!isBar && !collapsed && !canSearch && (
+        <p className="text-muted-foreground mt-4 px-1">Ketik minimal {MIN_LENGTH} huruf untuk melihat hasil.</p>
       )}
 
       {showPanel && (
-        <div
-          id={listId}
-          className={cn(
-            variant === "bar"
-              ? "bg-popover shadow-float absolute top-full right-0 mt-2.5 w-104 overflow-hidden rounded-3xl border"
-              : "mt-3 flex min-h-0 flex-1 flex-col",
-          )}
-        >
-          <div
-            className={cn(
-              "custom-scrollbar overflow-y-auto overscroll-contain",
-              variant === "bar" ? "max-h-[min(32rem,70vh)] p-2" : "min-h-0 flex-1",
-            )}
-          >
-            {isLoading ? (
-              <p className="text-muted-foreground flex items-center gap-2.5 p-3" role="status">
-                <Loader2 className="size-4.5 animate-spin" aria-hidden />
-                Mencari judul…
-              </p>
-            ) : (
-              <SuggestionList suggestions={suggestions} onNavigate={leave} />
-            )}
-          </div>
-          <Link
-            href={`/search?q=${encodeURIComponent(query.trim())}`}
-            prefetch={false}
-            data-suggestion
-            onClick={leave}
-            className={cn(
-              "text-primary flex min-h-13 shrink-0 items-center gap-2 px-5 font-semibold",
-              variant === "bar" ? "hover:bg-accent border-t" : "bg-tint mt-3 rounded-2xl",
-            )}
-          >
-            <span className="min-w-0 flex-1 truncate">Cari “{query.trim()}” di semua koleksi</span>
-            <ArrowRight className="size-4.5 shrink-0" aria-hidden />
-          </Link>
-        </div>
+        <SearchPanel
+          id={panelId}
+          query={query.trim()}
+          suggestions={suggestions}
+          fullSearch={fullSearch}
+          onSearchAll={() => void searchAll()}
+          onNavigate={leave}
+          variant={variant}
+        />
       )}
     </div>
-  );
-}
-
-function SuggestionList({
-  suggestions,
-  onNavigate,
-}: Readonly<{ suggestions: Suggestions | null; onNavigate: () => void }>) {
-  if (!suggestions?.anime.length && !suggestions?.komik.length) {
-    return (
-      <p className="text-muted-foreground p-3" role="status">
-        Belum ada judul yang cocok. Coba kata kunci lain, atau cari di semua koleksi.
-      </p>
-    );
-  }
-
-  const row = "hover:bg-accent focus-visible:bg-accent flex min-h-12 items-center gap-3 rounded-xl px-3 py-1.5 font-medium";
-  return (
-    <>
-      {suggestions.anime.length > 0 && (
-        <section>
-          <h3 className="text-muted-foreground px-3 pt-2 pb-1 font-sans text-sm font-semibold">Anime</h3>
-          {suggestions.anime.map((anime) => (
-            <Link
-              key={anime.slug}
-              href={`/anime/${anime.slug}`}
-              prefetch={false}
-              data-suggestion
-              onClick={onNavigate}
-              className={row}
-            >
-              <Tv className="text-muted-foreground size-4.5 shrink-0" aria-hidden />
-              <span className="line-clamp-2">{anime.title}</span>
-            </Link>
-          ))}
-        </section>
-      )}
-      {suggestions.komik.length > 0 && (
-        <section>
-          <h3 className="text-muted-foreground px-3 pt-3 pb-1 font-sans text-sm font-semibold">Komik</h3>
-          {suggestions.komik.map((komik) => (
-            <Link
-              key={komik.slug}
-              href={`/komik/${komik.slug}`}
-              prefetch={false}
-              data-suggestion
-              onClick={onNavigate}
-              className={row}
-            >
-              {komik.cover ? (
-                <Poster src={komik.cover} className="w-9 rounded-md" />
-              ) : (
-                <BookOpen className="text-muted-foreground size-4.5 shrink-0" aria-hidden />
-              )}
-              <span className="line-clamp-2">{komik.title}</span>
-            </Link>
-          ))}
-        </section>
-      )}
-    </>
   );
 }

@@ -1,7 +1,9 @@
+import { MessageSquareWarning, RotateCw, Server, Wifi } from "lucide-react";
 import type { Metadata } from "next";
 import CommentSection from "@/components/commentSection";
-import InfoPage, { InfoSection } from "@/components/infoPage";
+import InfoPage, { InfoCards, InfoSection } from "@/components/infoPage";
 import ReportTemplate from "@/components/reportTemplate";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "Lapor Masalah - Mugenime",
@@ -10,26 +12,34 @@ export const metadata: Metadata = {
 
 export default function ReportPage() {
   return (
-    <>
-      <InfoPage
-        title="Lapor masalah"
-        description="Ada tautan mati, video error, atau judul episode yang salah? Tulis di kolom komentar halaman ini."
+    <InfoPage
+      path="/report"
+      title="Lapor masalah"
+      description="Ada tautan mati, video error, atau judul episode yang salah? Tulis di kolom komentar halaman ini."
+    >
+      <InfoSection title="Coba ini dulu" description="Sering kali videonya langsung jalan lagi.">
+        <InfoCards
+          className="sm:grid-cols-3"
+          items={[
+            { icon: Wifi, title: "Cek koneksi", detail: "Pastikan internetmu stabil." },
+            { icon: RotateCw, title: "Muat ulang", detail: "Atau buka lewat browser lain." },
+            { icon: Server, title: "Ganti server", detail: "Bisa juga tekan Buka di tab baru." },
+          ]}
+        />
+      </InfoSection>
+      <InfoSection
+        title="Masih error?"
+        description="Laporan dengan format ini lebih cepat diproses. Perbaikan batch biasanya butuh waktu lebih lama."
       >
-        <InfoSection title="Sebelum melapor">
-          <ul>
-            <li>Pastikan koneksi internetmu stabil.</li>
-            <li>Muat ulang halaman, atau coba browser lain.</li>
-            <li>Coba server lain, atau tekan Buka di tab baru.</li>
-          </ul>
-        </InfoSection>
-        <InfoSection title="Format laporan">
-          <p>Laporan dengan format ini lebih cepat diproses. Perbaikan batch biasanya butuh waktu lebih lama.</p>
-          <ReportTemplate />
-        </InfoSection>
-      </InfoPage>
-      <div className="shell mt-13 lg:mt-18">
-        <CommentSection identifier="report" page_url="/report" title="Laporan" prompt="Sudah dicoba, masih error?" />
-      </div>
-    </>
+        <ReportTemplate />
+        <Button asChild size="lg" className="mt-4">
+          <a href="#komentar">
+            <MessageSquareWarning />
+            Tulis laporan
+          </a>
+        </Button>
+      </InfoSection>
+      <CommentSection identifier="report" page_url="/report" title="Laporan" prompt="Sudah dicoba, masih error?" />
+    </InfoPage>
   );
 }

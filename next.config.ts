@@ -5,17 +5,18 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 
 /**
  * Player datang dari banyak host yang berganti-ganti, begitu juga poster dan
- * gambar komentar, jadi keduanya dibuka untuk https mana pun. Script tetap
- * hanya dari situs sendiri. "unsafe-inline" dibutuhkan halaman statis Next:
- * nonce akan memaksa semua halaman dirender per request dan menambah beban API.
+ * gambar komentar, jadi keduanya dibuka untuk https mana pun. Script hanya dari
+ * situs sendiri dan statistik Cloudflare, yang disisipkan Cloudflare sendiri.
+ * "unsafe-inline" dibutuhkan halaman statis Next: nonce akan memaksa semua
+ * halaman dirender per request dan menambah beban API.
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' https: data: blob: ${supabaseUrl}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${supabaseUrl} ${supabaseUrl.replace(/^http/, "ws")}${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://cloudflareinsights.com ${supabaseUrl} ${supabaseUrl.replace(/^http/, "ws")}${isDev ? " ws:" : ""}`,
   "frame-src https:",
   "media-src 'self' https: blob:",
   "object-src 'none'",

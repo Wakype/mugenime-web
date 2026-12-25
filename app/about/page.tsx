@@ -1,14 +1,15 @@
 import { Bookmark, CirclePlay, Download, Mail, MessagesSquare } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import InfoPage, { CONTACT_EMAIL, InfoCards, InfoSection } from "@/components/infoPage";
 import { Button } from "@/components/ui/button";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "about",
   title: "Tentang Kami - Mugenime",
   description: "Pelajari lebih lanjut tentang Mugenime, platform streaming dan download anime subtitle Indonesia.",
-};
+});
 
 export default function AboutPage() {
   return (

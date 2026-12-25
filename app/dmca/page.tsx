@@ -1,12 +1,13 @@
 import { Mail } from "lucide-react";
-import type { Metadata } from "next";
 import InfoPage, { CONTACT_EMAIL, LegalText, type LegalSection } from "@/components/infoPage";
 import { Button } from "@/components/ui/button";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "dmca",
   title: "DMCA & Disclaimer - Mugenime",
   description: "Informasi hak cipta dan disclaimer legal Mugenime.",
-};
+});
 
 const SUMMARY = [
   "Tidak ada video atau gambar yang disimpan di server kami.",

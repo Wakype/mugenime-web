@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { fetchKomik } from "@/lib/api";
 import { AdvanceSearchKomikResponse, GenresResponse } from "@/lib/komikTypes";
 import { Separator } from "@/components/ui/separator";
@@ -7,14 +6,16 @@ import { Compass, SearchX } from "lucide-react";
 import KomikCard from "@/components/komikCard";
 import AdvanceSearchFilter from "@/components/advanceSearchKomikFilter";
 import Pagination from "@/components/pagination";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 1800;
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "komik",
   title: "Pencarian Komik Lanjutan - Mugenime",
   description:
     "Cari komik dengan filter genre, status, dan format sekaligus untuk menemukan bacaan yang paling pas dengan seleramu.",
-};
+});
 
 interface PageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;

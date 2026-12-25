@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { fetchKomik } from "@/lib/api";
 import { AdvanceSearchKomikResponse } from "@/lib/komikTypes";
 import { Separator } from "@/components/ui/separator";
@@ -6,14 +5,16 @@ import { Layers } from "lucide-react";
 import KomikCard from "@/components/komikCard";
 import FormatFilter from "@/components/formatKomikFilter";
 import Pagination from "@/components/pagination";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 1800;
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "komik",
   title: "Komik Berdasarkan Format: Manga, Manhwa, Manhua - Mugenime",
   description:
     "Temukan komik berdasarkan negara asalnya: manga dari Jepang, manhwa dari Korea, dan manhua dari China.",
-};
+});
 
 interface PageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;

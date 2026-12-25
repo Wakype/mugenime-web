@@ -1,5 +1,4 @@
 import { Layers } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import BatchAnimeCard from "@/components/batchAnimeCard";
 import EmptyState from "@/components/emptyState";
@@ -8,12 +7,14 @@ import Pagination from "@/components/pagination";
 import { Button } from "@/components/ui/button";
 import { getBatchLatest, required } from "@/lib/catalogue";
 import { toPage } from "@/lib/slug";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "batch-anime",
   title: "Download Anime Batch Sub Indo - Mugenime",
   description:
     "Download anime batch subtitle Indonesia beresolusi tinggi. Seluruh episode tersedia dalam satu paket praktis.",
-};
+});
 
 interface Props {
   searchParams: Promise<{ page?: string }>;

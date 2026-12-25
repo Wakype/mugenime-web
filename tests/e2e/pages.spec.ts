@@ -76,3 +76,22 @@ test("perayap SEO ditolak tanpa memakai kuota API", async ({ request }, info) =>
   const calls: string[] = await (await request.get("http://127.0.0.1:4010/__requests")).json();
   expect(calls.filter((path) => path.includes(slug))).toEqual([]);
 });
+
+test("tautan yang dibagikan punya gambar dan keterangan", async ({ request }, info) => {
+  test.skip(info.project.name !== "desktop");
+  test.slow();
+  const headers = { "User-Agent": "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)" };
+  for (const path of PAGES) {
+    const html = await (await request.get(path, { headers })).text();
+    // Discord hanya membaca bagian <head>.
+    const head = html.slice(0, html.indexOf("</head>"));
+    for (const tag of ["og:title", "og:description", "og:image", "twitter:card"]) {
+      expect(head, `${tag} di ${path}`).toMatch(new RegExp(`(property|name)="${tag}" content="[^"]+`));
+    }
+  }
+  const card = await request.get("/og/halaman/about");
+  expect(card.headers()["content-type"]).toBe("image/png");
+  for (const path of ["/og/halaman/palsu", "/og/anime/tidak-ada", "/og/anime/x/teks-bebas"]) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+});

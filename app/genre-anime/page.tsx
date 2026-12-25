@@ -1,16 +1,17 @@
 import { ChevronRight } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import PageHeader from "@/components/pageHeader";
 import { getGenres, required } from "@/lib/catalogue";
 import { toPage, toSegment } from "@/lib/slug";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "genre-anime",
   title: "Daftar Genre Anime Sub Indo - Mugenime",
   description:
     "Jelajahi anime subtitle Indonesia berdasarkan genre, mulai dari action, romance, dan comedy hingga fantasy.",
-};
+});
 
 interface Props {
   searchParams: Promise<{ genre?: string; page?: string }>;

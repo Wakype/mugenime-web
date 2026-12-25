@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import InfoPage, { LegalText, type LegalSection } from "@/components/infoPage";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "terms",
   title: "Syarat Layanan - Mugenime",
   description: "Syarat dan ketentuan penggunaan layanan Mugenime.",
-};
+});
 
 const SUMMARY = [
   "Layanan disediakan apa adanya, tanpa jaminan.",

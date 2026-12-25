@@ -1,11 +1,12 @@
 import { Captions, ExternalLink, Gauge, Play, RectangleHorizontal, ShieldBan, VideoOff } from "lucide-react";
-import type { Metadata } from "next";
 import InfoPage, { InfoCards, InfoSection } from "@/components/infoPage";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "streaming",
   title: "Panduan Streaming - Mugenime",
   description: "Cara menonton anime dan mengatasi masalah video error.",
-};
+});
 
 const CONTROLS = [
   { title: "Kualitas", detail: "Turunkan ke 480p atau 360p kalau video tersendat. Kuotanya juga lebih hemat." },

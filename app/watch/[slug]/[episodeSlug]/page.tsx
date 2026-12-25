@@ -4,20 +4,33 @@ import WatchView from "@/components/watch/watchView";
 import { WatchProgressProvider } from "@/components/watchProgress";
 import { getAnimeDetail, getEpisode, optional, required } from "@/lib/catalogue";
 import { toEpisodes } from "@/lib/episodes";
-import { episodeNumber } from "@/lib/format";
+import { cleanTitle, episodeNumber, statusLabel, synopsisText } from "@/lib/format";
+import { facts, pageMeta, shorten } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string; episodeSlug: string }>;
 }
 
 export async function generateMetadata({ params }: Readonly<Props>): Promise<Metadata> {
-  const { episodeSlug } = await params;
+  const { slug, episodeSlug } = await params;
   try {
-    const { title } = await getEpisode(episodeSlug);
-    return {
+    // Halamannya meminta dua data yang sama, jadi ini tidak menambah panggilan API.
+    const [{ title }, anime] = await Promise.all([getEpisode(episodeSlug), optional(getAnimeDetail(slug))]);
+    const number = episodeNumber(title);
+    const about = facts({ score: anime?.score, status: statusLabel(anime?.status) });
+    const description = `Streaming ${title} subtitle Indonesia gratis.`;
+    return pageMeta({
       title: `Nonton ${title} - Mugenime`,
-      description: `Streaming ${title} subtitle Indonesia gratis.`,
-    };
+      description,
+      image: anime ? `/og/anime/${slug}${number ? `/${number}` : ""}` : "beranda",
+      type: "video.episode",
+      share: {
+        title: anime && number ? `${cleanTitle(anime.title)} Episode ${number} Sub Indo` : cleanTitle(title),
+        description: [about.join(" · "), shorten(synopsisText(anime?.synopsis).join(" ")) || description]
+          .filter(Boolean)
+          .join("\n\n"),
+      },
+    });
   } catch (error) {
     unstable_rethrow(error);
     return { title: "Episode Belum Bisa Dimuat - Mugenime" };

@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import AnimeIndex from "@/components/animeIndex";
 import PageHeader from "@/components/pageHeader";
 import { getAnimeIndex, required } from "@/lib/catalogue";
 import { groupIndex } from "@/lib/search";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 86400;
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "list-anime",
   title: "Daftar Anime A-Z Sub Indo - Mugenime",
   description:
     "Indeks lengkap seluruh anime subtitle Indonesia di Mugenime, tersusun dari A sampai Z agar judul favoritmu mudah ditemukan.",
-};
+});
 
 export default async function ListAnimePage() {
   const { list } = await required(getAnimeIndex(), "Gagal memuat daftar anime A–Z.");

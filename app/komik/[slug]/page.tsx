@@ -32,6 +32,7 @@ import CommentSection from "@/components/commentSection";
 import ShareButton from "@/components/shareButton";
 import BookmarkButton from "@/components/bookmarkButton";
 import { getFormatWithFlag, timeAgo } from "@/lib/utils";
+import { facts, pageMeta, shorten } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -52,34 +53,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const response = await fetchKomik<KomikDetailResponse>(`komik/${slug}`);
     const komik = response?.data;
 
-    if (!komik || !isKomikDetail(komik)) return { title: "Komik Not Found" };
+    if (!komik || !isKomikDetail(komik)) return { title: "Komik Tidak Ditemukan - Mugenime" };
 
     const title = `Baca ${komik.title} Bahasa Indonesia - Mugenime`;
     const description = `Baca komik ${komik.title} (${komik.nativeTitle}) chapter terbaru terjemahan Bahasa Indonesia gratis di Mugenime.`;
 
-    return {
-      title: title,
-      description: description,
-      alternates: {
-        canonical: `/komik/${slug}`,
+    const about = facts({ score: komik.rating, status: [komik.format, komik.status].filter(Boolean).join(" · ") });
+    return pageMeta({
+      title,
+      description,
+      image: `/og/komik/${slug}`,
+      canonical: `/komik/${slug}`,
+      type: "book",
+      share: {
+        title: `${komik.title} Bahasa Indonesia`,
+        description: [about.join(" · "), shorten(komik.synopsis ?? "") || description].filter(Boolean).join("\n\n"),
       },
-      openGraph: {
-        title: title,
-        description: description,
-        images: [komik.cover],
-        type: "book",
-        siteName: "Mugenime",
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: title,
-        description: description,
-        images: [komik.cover],
-      },
-    };
+    });
   } catch (e) {
     console.error(e);
-    return { title: "Komik Not Found - Mugenime" };
+    return { title: "Komik Belum Bisa Dimuat - Mugenime" };
   }
 }
 

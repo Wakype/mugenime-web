@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import BookmarkList from "@/components/account/bookmarkList";
 import PageHeader from "@/components/pageHeader";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "beranda",
   title: "Bookmark - Mugenime",
   description: "Anime dan komik yang kamu simpan di Mugenime.",
   robots: { index: false },
-};
+});
 
 export default function BookmarkPage() {
   return (

@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import InfoPage, { CONTACT_EMAIL, LegalText, type LegalSection } from "@/components/infoPage";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "privacy",
   title: "Kebijakan Privasi - Mugenime",
   description: "Bagaimana kami mengelola dan melindungi data privasi Anda.",
-};
+});
 
 const SUMMARY = [
   "Bookmark hanya disimpan di browser Anda.",

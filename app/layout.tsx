@@ -10,6 +10,7 @@ import ScrollToTop from "@/components/scrollToTop";
 import ToggleNavbar from "@/components/toggleNavbar";
 
 import { AuthProvider } from "@/context/auth-context";
+import { pageMeta } from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -24,14 +25,13 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Mugenime - Nonton Anime Subtitle Indonesia Gratis",
-  description:
-    "Nonton anime subtitle Indonesia terbaru dan terlengkap secara gratis di Mugenime. Streaming anime favoritmu dengan kualitas HD tanpa iklan mengganggu.",
-  icons: {
-    icon: ["app/icon.png"],
-    apple: ["app/icon.png"],
-    shortcut: ["app/favicon.ico"],
-  },
+  ...pageMeta({
+    image: "beranda",
+    title: "Mugenime - Nonton Anime Subtitle Indonesia Gratis",
+    description:
+      "Nonton anime subtitle Indonesia terbaru dan terlengkap secara gratis di Mugenime. Streaming anime favoritmu dengan kualitas HD tanpa iklan mengganggu.",
+  }),
+  icons: { icon: "/assets/icon.png", apple: "/assets/icon.png" },
   metadataBase: new URL("https://www.mugenime.my.id"),
   alternates: {
     canonical: "./",

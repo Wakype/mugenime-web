@@ -21,18 +21,14 @@ import { WatchProgressProvider } from "@/components/watchProgress";
 import { getAnimeDetail, getBatch, optional, required } from "@/lib/catalogue";
 import { animeDownloads } from "@/lib/downloads";
 import { toEpisodes } from "@/lib/episodes";
-import { shortDuration, statusLabel } from "@/lib/format";
+import { cleanTitle, shortDuration, statusLabel, synopsisText } from "@/lib/format";
+import { facts, pageMeta, shorten } from "@/lib/seo";
 import type { AnimeDetail } from "@/lib/types";
 import { toJsonLd } from "@/lib/validation";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
-
-const paragraphsOf = (synopsis: AnimeDetail["synopsis"] | undefined): string[] =>
-  (typeof synopsis === "string" ? synopsis.split("\n") : (synopsis?.paragraphs ?? []))
-    .map((text) => text.trim())
-    .filter(Boolean);
 
 export async function generateMetadata({ params }: Readonly<Props>): Promise<Metadata> {
   const { slug } = await params;
@@ -46,13 +42,19 @@ export async function generateMetadata({ params }: Readonly<Props>): Promise<Met
 
   const title = `Nonton ${anime.title} Sub Indo Gratis - Mugenime`;
   const description = `Streaming anime ${anime.title} Subtitle Indonesia gratis resolusi 1080p, 720p, 480p. Download ${anime.title} sub indo lengkap di Mugenime.`;
-  return {
+  const about = facts({ score: anime.score, status: statusLabel(anime.status), episodes: anime.episodes });
+  const synopsis = shorten(synopsisText(anime.synopsis).join(" "));
+  return pageMeta({
     title,
     description,
-    alternates: { canonical: `/anime/${slug}` },
-    openGraph: { title, description, images: [anime.poster], type: "website", siteName: "Mugenime" },
-    twitter: { card: "summary_large_image", title, description, images: [anime.poster] },
-  };
+    image: `/og/anime/${slug}`,
+    canonical: `/anime/${slug}`,
+    type: "video.tv_show",
+    share: {
+      title: `${cleanTitle(anime.title)} Sub Indo`,
+      description: [about.join(" · "), synopsis || description].filter(Boolean).join("\n\n"),
+    },
+  });
 }
 
 export default async function AnimeDetailPage({ params }: Readonly<Props>) {
@@ -62,7 +64,7 @@ export default async function AnimeDetailPage({ params }: Readonly<Props>) {
   const batch = anime.batch?.batchId ? await optional(getBatch(anime.batch.batchId)) : null;
 
   const episodes = toEpisodes(anime.episodeList);
-  const synopsis = paragraphsOf(anime.synopsis);
+  const synopsis = synopsisText(anime.synopsis);
   const genres = anime.genreList ?? [];
   const batchGroups = animeDownloads(batch?.downloadUrl);
   const others = (anime.recommendedAnimeList ?? []).filter((item) => item.animeId !== slug).slice(0, 6);

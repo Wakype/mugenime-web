@@ -1,18 +1,19 @@
-import type { Metadata } from "next";
 import { fetchKomik } from "@/lib/api";
 import { LatestKomikResponse } from "@/lib/komikTypes";
 import { Separator } from "@/components/ui/separator";
 import { Calendar, Zap } from "lucide-react";
 import KomikCard from "@/components/komikCard";
 import Pagination from "@/components/pagination";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 1800;
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "komik",
   title: "Update Chapter Komik Terbaru - Mugenime",
   description:
     "Daftar chapter manga, manhwa, dan manhua bahasa Indonesia yang baru dirilis dan diperbarui hari ini.",
-};
+});
 
 interface PageProps {
   searchParams: Promise<{ page?: string }>;

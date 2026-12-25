@@ -1,5 +1,4 @@
 import { CalendarDays, Tv } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import AnimeGrid from "@/components/animeGrid";
 import EmptyState from "@/components/emptyState";
@@ -8,12 +7,14 @@ import Pagination from "@/components/pagination";
 import { Button } from "@/components/ui/button";
 import { getOngoing, required } from "@/lib/catalogue";
 import { toPage } from "@/lib/slug";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "ongoing-anime",
   title: "Anime Ongoing Sub Indo Terbaru - Mugenime",
   description:
     "Daftar anime ongoing subtitle Indonesia yang sedang tayang musim ini. Pantau dan tonton episode terbarunya di Mugenime.",
-};
+});
 
 interface Props {
   searchParams: Promise<{ page?: string }>;

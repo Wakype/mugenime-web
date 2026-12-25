@@ -8,6 +8,7 @@ import PageHeader from "@/components/pageHeader";
 import Pagination from "@/components/pagination";
 import { Button } from "@/components/ui/button";
 import { getGenre, getGenres, optional, required } from "@/lib/catalogue";
+import { pageMeta } from "@/lib/seo";
 import { toPage } from "@/lib/slug";
 
 interface Props {
@@ -23,11 +24,13 @@ const nameOf = (slug: string) =>
     .join(" ");
 
 export async function generateMetadata({ params }: Readonly<Pick<Props, "params">>): Promise<Metadata> {
-  const name = nameOf((await params).genre);
-  return {
+  const { genre } = await params;
+  const name = nameOf(genre);
+  return pageMeta({
+    image: `/og/genre/${genre}`,
     title: `Anime ${name} Sub Indo - Mugenime`,
     description: `Daftar anime genre ${name} subtitle Indonesia. Nonton dan download anime ${name} pilihanmu di Mugenime.`,
-  };
+  });
 }
 
 export default async function GenreDetailPage({ params, searchParams }: Readonly<Props>) {

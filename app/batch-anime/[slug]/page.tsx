@@ -17,7 +17,8 @@ import { Button } from "@/components/ui/button";
 import type { KS_DetailResponse } from "@/lib/batchAnimeTypes";
 import { getBatchDetail, required } from "@/lib/catalogue";
 import { batchDownloads } from "@/lib/downloads";
-import { batchTitle, shortDuration, statusLabel } from "@/lib/format";
+import { batchTitle, shortDuration, statusLabel, synopsisText } from "@/lib/format";
+import { facts, pageMeta, shorten } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -35,14 +36,24 @@ export async function generateMetadata({ params }: Readonly<Props>): Promise<Met
   const anime = response.detail;
   if (!anime) return { title: "Batch Tidak Ditemukan - Mugenime" };
 
-  const title = `Download ${anime.title} Batch Sub Indo - Mugenime`;
-  const description = `Download anime ${anime.title} Batch Subtitle Indonesia resolusi 1080p, 720p, 480p, 360p lengkap dengan link Google Drive, Pixeldrain, dll.`;
-  return {
+  const { title: name, isBluray } = batchTitle(anime.title);
+  const fullName = `${name} ${isBluray ? "BD " : ""}Batch`;
+  const title = `Download ${fullName} Sub Indo - Mugenime`;
+  const description = `Download anime ${fullName} Subtitle Indonesia resolusi 1080p, 720p, 480p, 360p lengkap dengan link Google Drive, Pixeldrain, dll.`;
+  const about = facts({ score: anime.info?.score, episodes: anime.info?.total_episode });
+  return pageMeta({
     title,
     description,
-    alternates: { canonical: `/batch-anime/${slug}` },
-    openGraph: { title, description, images: [anime.poster], type: "video.tv_show", siteName: "Mugenime" },
-  };
+    image: `/og/batch/${slug}`,
+    canonical: `/batch-anime/${slug}`,
+    type: "video.tv_show",
+    share: {
+      title: `${fullName} Sub Indo`,
+      description: [about.join(" · "), shorten(synopsisText(anime.synopsis).join(" ")) || description]
+        .filter(Boolean)
+        .join("\n\n"),
+    },
+  });
 }
 
 export default async function BatchDetailPage({ params }: Readonly<Props>) {

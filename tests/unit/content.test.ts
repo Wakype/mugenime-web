@@ -6,6 +6,7 @@ import { toEpisodes } from "@/lib/episodes";
 import { batchTitle, episodeNumber, isValidPoster, shortDuration, splitIndexTitle } from "@/lib/format";
 import { pageNumbers } from "@/lib/pagination";
 import { groupIndex } from "@/lib/search";
+import { facts, pageMeta, shorten } from "@/lib/seo";
 import { isSeoCrawler } from "@/lib/seoCrawlers";
 import type { HistoryItem } from "@/lib/store";
 import type { AnimeListGroup, DownloadData, EpisodeList } from "@/lib/types";
@@ -184,4 +185,20 @@ describe("server video", () => {
 it("memisahkan tanda tayang dari judul di daftar A–Z", () => {
   expect(splitIndexTitle("Sousou no Frieren Season 2 On-Going")).toEqual({ title: "Sousou no Frieren Season 2", isOngoing: true });
   expect(splitIndexTitle("Sousou no Frieren")).toEqual({ title: "Sousou no Frieren", isOngoing: false });
+});
+
+describe("metadata halaman", () => {
+  it("mengisi kartu Discord dan X dari satu tempat", () => {
+    const meta = pageMeta({ title: "Tentang Kami - Mugenime", description: "Isi", image: "about" });
+    expect(meta.openGraph).toMatchObject({ title: "Tentang Kami", siteName: "Mugenime", images: [{ url: "/og/halaman/about", width: 1200, height: 630 }] });
+    expect(meta.twitter).toMatchObject({ card: "summary_large_image", images: ["/og/halaman/about"] });
+    expect(meta.alternates).toBeUndefined();
+  });
+
+  it("melewati keterangan yang kosong dan memotong sinopsis di batas kata", () => {
+    expect(facts({ score: "8.18", status: "Tamat", episodes: "11" })).toEqual(["Skor 8.18", "Tamat", "11 episode"]);
+    expect(facts({ score: "?", status: "", episodes: "Unknown" })).toEqual([]);
+    expect(shorten("Satu dua, tiga empat", 12)).toBe("Satu dua…");
+    expect(shorten("Pendek")).toBe("Pendek");
+  });
 });

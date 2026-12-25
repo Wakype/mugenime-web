@@ -1,5 +1,4 @@
 import { CircleCheckBig } from "lucide-react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import AnimeGrid from "@/components/animeGrid";
 import EmptyState from "@/components/emptyState";
@@ -8,12 +7,14 @@ import Pagination from "@/components/pagination";
 import { Button } from "@/components/ui/button";
 import { getCompleted, required } from "@/lib/catalogue";
 import { toPage } from "@/lib/slug";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "completed-anime",
   title: "Anime Tamat Sub Indo Lengkap - Mugenime",
   description:
     "Koleksi anime tamat subtitle Indonesia dengan episode lengkap. Maraton nonton tanpa menunggu episode baru setiap minggu.",
-};
+});
 
 interface Props {
   searchParams: Promise<{ page?: string }>;

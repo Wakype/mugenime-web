@@ -1,14 +1,15 @@
 import { MessageSquareWarning, RotateCw, Server, Wifi } from "lucide-react";
-import type { Metadata } from "next";
 import CommentSection from "@/components/commentSection";
 import InfoPage, { InfoCards, InfoSection } from "@/components/infoPage";
 import ReportTemplate from "@/components/reportTemplate";
 import { Button } from "@/components/ui/button";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "report",
   title: "Lapor Masalah - Mugenime",
   description: "Laporkan tautan rusak, video error, atau subtitle hilang supaya cepat kami perbaiki.",
-};
+});
 
 export default function ReportPage() {
   return (

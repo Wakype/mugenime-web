@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { fetchKomik } from "@/lib/api";
 import { KomikHomeResponse } from "@/lib/komikTypes";
 import { MessageCircle } from "lucide-react";
@@ -10,14 +9,16 @@ import CommentSection from "@/components/commentSection";
 import NewestKomikSection from "@/components/newestKomikSection";
 import Announcement from "@/components/announcement";
 import ErrorFallback from "@/components/errorFallback";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 1800;
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "komik",
   title: "Baca Komik Bahasa Indonesia: Manga, Manhwa, Manhua - Mugenime",
   description:
     "Baca manga, manhwa, dan manhua bahasa Indonesia. Temukan komik populer dan chapter terbaru di Mugenime.",
-};
+});
 
 export default async function KomikHomePage() {
   const response = await fetchKomik<KomikHomeResponse>("home").catch((err) => {

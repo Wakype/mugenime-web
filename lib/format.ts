@@ -56,3 +56,9 @@ export function batchTitle(title: string): { title: string; isBluray: boolean } 
 /** Nama hari ini menurut WIB, karena server berjalan di zona waktu lain. */
 export const todayInJakarta = () =>
   new Intl.DateTimeFormat("id-ID", { weekday: "long", timeZone: "Asia/Jakarta" }).format(new Date());
+
+/** Sinopsis datang sebagai satu teks atau daftar paragraf, tergantung animenya. */
+export const synopsisText = (synopsis: string | { paragraphs?: string[] } | null | undefined): string[] =>
+  (typeof synopsis === "string" ? synopsis.split("\n") : (synopsis?.paragraphs ?? []))
+    .map((text) => text.trim())
+    .filter(Boolean);

@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import CommentSection from "@/components/commentSection";
 import ComicReader from "@/components/comicReader";
 import ReaderNav from "@/components/readerNav";
+import { pageMeta } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -21,20 +22,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     );
     const data = response?.data;
 
-    if (!data) return { title: "Chapter Not Found" };
+    if (!data) return { title: "Chapter Tidak Ditemukan - Mugenime" };
 
     const title = `Baca ${data.komikTitle} Chapter ${data.chapterIndex} - Mugenime`;
     const description = `Baca komik ${data.komikTitle} Chapter ${data.chapterIndex} Bahasa Indonesia gratis.`;
 
-    return {
+    return pageMeta({
       title,
       description,
-      alternates: {
-        canonical: `/komik/${slug}/chapter-${data.chapterIndex}`,
-      },
-    };
+      image: `/og/komik/${slug}`,
+      canonical: `/komik/${slug}/chapter-${data.chapterIndex}`,
+      type: "book",
+    });
   } catch {
-    return { title: "Chapter Not Found - Mugenime" };
+    return { title: "Chapter Belum Bisa Dimuat - Mugenime" };
   }
 }
 

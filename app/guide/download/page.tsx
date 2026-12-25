@@ -1,11 +1,12 @@
 import { CirclePlay, FileVideo, Package2, Unplug, type LucideIcon } from "lucide-react";
-import type { Metadata } from "next";
 import InfoPage, { InfoCards, InfoSection, Steps } from "@/components/infoPage";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  image: "download",
   title: "Panduan Download - Mugenime",
   description: "Cara mudah mendownload anime per episode atau batch di Mugenime.",
-};
+});
 
 const RESOLUTIONS = [
   { name: "360p", use: "Kuota terbatas" },

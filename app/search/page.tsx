@@ -14,6 +14,7 @@ import { optional, searchAnime, searchBatch } from "@/lib/catalogue";
 import { cleanTitle, statusLabel } from "@/lib/format";
 import type { AdvanceSearchKomikResponse } from "@/lib/komikTypes";
 import { normalizeKeyword } from "@/lib/search";
+import { pageMeta } from "@/lib/seo";
 import { allowVisitor, SEARCHES_PER_MINUTE } from "@/lib/visitorLimit";
 
 interface Props {
@@ -27,11 +28,12 @@ const readQuery = async (searchParams: Props["searchParams"]) => {
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const query = await readQuery(searchParams);
-  return {
+  return pageMeta({
+    image: "search",
     title: query ? `Hasil pencarian "${query}" - Mugenime` : "Cari Anime dan Komik - Mugenime",
     description: "Cari anime, batch, movie, dan komik di Mugenime.",
     robots: { index: false },
-  };
+  });
 }
 
 export default async function SearchPage({ searchParams }: Readonly<Props>) {

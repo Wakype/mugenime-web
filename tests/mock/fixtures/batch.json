@@ -1,0 +1,156 @@
+{
+ "status": "success",
+ "creator": "Sanka Vollerei",
+ "statusCode": 200,
+ "statusMessage": "OK",
+ "message": "",
+ "ok": true,
+ "data": {
+  "title": "Futsutsuka na Akujo dewa Gozaimasu ga",
+  "animeId": "futsutsuka-akujo-gozaimasu-sub-indo",
+  "poster": "https://otakudesu.show/wp-content/uploads/2026/12/Futsutsuka-na-Akujo-dewa-Gozaimasu-ga-Sub-Indo.jpg",
+  "japanese": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～",
+  "type": "TV",
+  "score": "8.18",
+  "episodes": 11,
+  "duration": "23 Menit",
+  "studios": "Doga Kobo",
+  "producers": "TV Tokyo, Tohokushinsha Film Corporation, TOHO animation, Ichijinsha, TOHO Music, Verygoo",
+  "aired": "Jul 12, 2026",
+  "credit": "Samehadaku",
+  "genreList": [
+   {
+    "title": "Fantasy",
+    "genreId": "fantasy",
+    "href": "/anime/genre/fantasy"
+   },
+   {
+    "title": "Historical",
+    "genreId": "historical",
+    "href": "/anime/genre/historical"
+   },
+   {
+    "title": "Romance",
+    "genreId": "romance",
+    "href": "/anime/genre/romance"
+   },
+   {
+    "title": "Villainess",
+    "genreId": "villainess",
+    "href": "/anime/genre/villainess"
+   }
+  ],
+  "downloadUrl": {
+   "formats": [
+    {
+     "title": "Futsutsuka na Akujo dewa Gozaimasu ga Batch Subtitle Indonesia",
+     "qualities": [
+      {
+       "title": "MP4 360p",
+       "size": "0.44 GB",
+       "urls": [
+        {
+         "title": "OtakuDrive",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "DesuDrive",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "PDrain",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "Mega",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "AceFile",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "Viking",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "DesuFiles",
+         "url": "https://unduh.example/berkas"
+        }
+       ]
+      },
+      {
+       "title": "MP4 480p",
+       "size": "0.82 GB",
+       "urls": [
+        {
+         "title": "OtakuDrive",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "DesuDrive",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "PDrain",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "Mega",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "AceFile",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "Viking",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "DesuFiles",
+         "url": "https://unduh.example/berkas"
+        }
+       ]
+      },
+      {
+       "title": "MP4 720p",
+       "size": "1.47 GB",
+       "urls": [
+        {
+         "title": "OtakuDrive",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "DesuDrive",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "PDrain",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "Mega",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "AceFile",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "Viking",
+         "url": "https://unduh.example/berkas"
+        },
+        {
+         "title": "DesuFiles",
+         "url": "https://unduh.example/berkas"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pagination": null
+}

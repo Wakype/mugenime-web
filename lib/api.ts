@@ -1,214 +1,124 @@
+import "server-only";
+import { unstable_cache } from "next/cache";
 import { notFound } from "next/navigation";
+import {
+  animeLimiter,
+  komikLimiter,
+  requestUpstream,
+  type UpstreamResult,
+} from "@/lib/upstream/client";
+import type { Limiter } from "@/lib/upstream/limiter";
 
-export const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-export const KS_BASE_URL = process.env.NEXT_PUBLIC_KS_API_BASE_URL;
-export const MANGA_BASE_URL = process.env.NEXT_PUBLIC_MANGA_API;
-export const BYPASS_SECRET = process.env.BYPASS_SECRET;
+/**
+ * Akses mentah ke ketiga upstream. Halaman anime memakai `lib/catalogue.ts`,
+ * yang menyimpan alamat dan umur cache tiap jenis data di satu tempat.
+ *
+ * Urutannya: cache Next (dipakai bersama antar-instance di Vercel) → request
+ * yang sedang berjalan → pembatas per menit → upstream. Hanya langkah terakhir
+ * yang memakai kuota. Data yang sudah lewat umur tetap disajikan selagi
+ * penyegaran berjalan, dan terus dipakai kalau penyegaran itu gagal.
+ */
 
-export interface ApiResponse<T> {
-  status: string;
-  creator: string;
-  data: T;
-  pagination?: unknown;
-  statusCode?: number;
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+const KS_BASE_URL = process.env.NEXT_PUBLIC_KS_API_BASE_URL;
+const MANGA_BASE_URL = process.env.NEXT_PUBLIC_MANGA_API;
+
+export interface CachePolicy {
+  /** Umur data dalam detik. */
+  revalidate: number;
+  /** Umur lebih panjang untuk data yang sudah tidak berubah, misalnya anime tamat. */
+  settled?: { revalidate: number; when: (json: unknown) => boolean };
 }
 
-export class FetchError extends Error {
-  status: number;
-  constructor(message: string, status: number) {
-    super(message);
-    this.status = status;
-  }
-}
+const DEFAULT_POLICY: CachePolicy = { revalidate: 1800 };
 
-// ── Rate Limiting Queue & In-Flight Deduplication ────────────────────────────
+// ── Request yang sama tidak dikirim dua kali ────────────────────────────────
 
-const MAX_CONCURRENT_REQUESTS = 3;
-const DELAY_BETWEEN_REQUESTS_MS = 50;
+const MEMO_MS = 60_000;
+const MEMO_MAX = 100;
+const inFlight = new Map<string, Promise<UpstreamResult>>();
+const memo = new Map<string, { at: number; result: UpstreamResult }>();
 
-let activeRequests = 0;
-const queue: (() => void)[] = [];
-
-async function enqueueRequest<T>(fn: () => Promise<T>): Promise<T> {
-  if (activeRequests >= MAX_CONCURRENT_REQUESTS) {
-    await new Promise<void>((resolve) => queue.push(resolve));
-  }
-  activeRequests++;
-  try {
-    return await fn();
-  } finally {
-    activeRequests--;
-    if (queue.length > 0) {
-      const next = queue.shift();
-      if (next) {
-        setTimeout(next, DELAY_BETWEEN_REQUESTS_MS);
-      }
-    }
-  }
-}
-
-const inFlightMap = new Map<string, Promise<unknown>>();
-
-async function fetchWithQueueAndDedup<T>(
+function requestOnce(
   url: string,
-  fetcherFn: () => Promise<T>,
-): Promise<T> {
-  if (inFlightMap.has(url)) {
-    return inFlightMap.get(url) as Promise<T>;
+  limiter: Limiter,
+  headers?: Record<string, string>,
+): Promise<UpstreamResult> {
+  const recent = memo.get(url);
+  if (recent && Date.now() - recent.at < MEMO_MS) return Promise.resolve(recent.result);
+
+  const running = inFlight.get(url);
+  if (running) return running;
+
+  const request = requestUpstream(url, limiter, headers)
+    .then((result) => {
+      memo.delete(url);
+      memo.set(url, { at: Date.now(), result });
+      if (memo.size > MEMO_MAX) memo.delete(memo.keys().next().value!);
+      return result;
+    })
+    .finally(() => inFlight.delete(url));
+  inFlight.set(url, request);
+  return request;
+}
+
+// ── Cache ───────────────────────────────────────────────────────────────────
+
+async function read(
+  url: string,
+  policy: CachePolicy,
+  limiter: Limiter,
+  headers?: Record<string, string>,
+): Promise<unknown> {
+  const cached = (revalidate: number) =>
+    unstable_cache(
+      () => requestOnce(url, limiter, headers),
+      ["upstream", url, String(revalidate)],
+      { revalidate },
+    )();
+
+  let result: UpstreamResult | null = null;
+  if (policy.settled) {
+    const settled = await cached(policy.settled.revalidate);
+    if (settled.found && policy.settled.when(settled.json)) result = settled;
   }
+  result ??= await cached(policy.revalidate);
 
-  const promise = enqueueRequest(fetcherFn).finally(() => {
-    inFlightMap.delete(url);
-  });
-
-  inFlightMap.set(url, promise);
-  return promise;
+  if (!result.found) notFound();
+  return result.json;
 }
 
-// ── Fetch Functions ──────────────────────────────────────────────────────────
+const join = (base: string | undefined, endpoint: string) =>
+  `${base}/${endpoint.replace(/^\//, "")}`;
 
-export async function fetchAnime<T>(
-  endpoint: string,
-  options?: RequestInit,
-): Promise<T> {
-  const path = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
-  const url = `${BASE_URL}${path}`;
+// ── Fetcher ─────────────────────────────────────────────────────────────────
 
-  return fetchWithQueueAndDedup(url, async () => {
-    const defaultHeaders = {
-      "User-Agent": "Mugenime/1.0",
-      "Content-Type": "application/json",
-    };
+/** Mengembalikan isi `data`, dengan `pagination` digabungkan ke dalamnya. */
+export async function fetchAnime<T>(endpoint: string, policy = DEFAULT_POLICY): Promise<T> {
+  const json = (await read(join(BASE_URL, endpoint), policy, animeLimiter)) as {
+    data?: unknown;
+    pagination?: unknown;
+  };
 
-    try {
-      const res = await fetch(url, {
-        ...options,
-        headers: {
-          ...defaultHeaders,
-          ...options?.headers,
-        },
-        next: { revalidate: 1800 },
-      });
-
-      if (res.status === 404) {
-        return notFound() as never;
-      }
-
-      if (!res.ok) {
-        throw new FetchError(
-          `API Error: ${res.status} ${res.statusText}`,
-          res.status,
-        );
-      }
-
-      const json: ApiResponse<T> = await res.json();
-
-      if (
-        json.data &&
-        json.pagination &&
-        typeof json.data === "object" &&
-        !Array.isArray(json.data)
-      ) {
-        return {
-          ...json.data,
-          pagination: json.pagination,
-        } as unknown as T;
-      }
-
-      return json.data ? json.data : (json as unknown as T);
-    } catch (error) {
-      console.error(`[Fetch Error] ${url}:`, error);
-      throw error;
-    }
-  });
+  const { data, pagination } = json;
+  if (data && pagination && typeof data === "object" && !Array.isArray(data)) {
+    return { ...data, pagination } as T;
+  }
+  return (data ?? json) as T;
 }
 
-export async function fetchKS<T>(
-  endpoint: string,
-  options?: RequestInit,
-): Promise<T> {
-  const path = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
-  const url = `${KS_BASE_URL}${path}`;
-
-  return fetchWithQueueAndDedup(url, async () => {
-    const defaultHeaders = {
-      "User-Agent": "Mugenime/1.0",
-      "Content-Type": "application/json",
-    };
-
-    try {
-      const res = await fetch(url, {
-        ...options,
-        headers: {
-          ...defaultHeaders,
-          ...options?.headers,
-        },
-        next: { revalidate: 1800 },
-      });
-
-      if (res.status === 404) {
-        return notFound() as never;
-      }
-
-      if (!res.ok) {
-        throw new FetchError(
-          `KS API Error: ${res.status} ${res.statusText}`,
-          res.status,
-        );
-      }
-
-      const json = await res.json();
-      return json as T;
-    } catch (error) {
-      console.error(`[Fetch KS Error] ${url}:`, error);
-      throw error;
-    }
-  });
+/** Mengembalikan JSON apa adanya. */
+export async function fetchKS<T>(endpoint: string, policy = DEFAULT_POLICY): Promise<T> {
+  return (await read(join(KS_BASE_URL, endpoint), policy, animeLimiter)) as T;
 }
 
-export async function fetchKomik<T>(
-  endpoint: string,
-  options?: RequestInit,
-): Promise<T> {
-  const path = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
-  const url = `${MANGA_BASE_URL}${path}`;
-
-  return fetchWithQueueAndDedup(url, async () => {
-    const defaultHeaders: Record<string, string> = {
-      "User-Agent": "Mugenime/1.0",
-      "Content-Type": "application/json",
-    };
-
-    if (BYPASS_SECRET) {
-      defaultHeaders["X-API-Key"] = BYPASS_SECRET;
-    }
-
-    try {
-      const res = await fetch(url, {
-        ...options,
-        headers: {
-          ...defaultHeaders,
-          ...options?.headers,
-        },
-        next: { revalidate: 1800 },
-      });
-
-      if (res.status === 404) {
-        return notFound() as never;
-      }
-
-      if (!res.ok) {
-        throw new FetchError(
-          `Manga API Error: ${res.status} ${res.statusText}`,
-          res.status,
-        );
-      }
-
-      const json = await res.json();
-      return json as T;
-    } catch (error) {
-      console.error(`[Fetch Manga Error] ${url}:`, error);
-      throw error;
-    }
-  });
+/** Mengembalikan JSON apa adanya, jadi baca `response.data`. */
+export async function fetchKomik<T>(endpoint: string, policy = DEFAULT_POLICY): Promise<T> {
+  const secret = process.env.BYPASS_SECRET;
+  return (await read(
+    join(MANGA_BASE_URL, endpoint),
+    policy,
+    komikLimiter,
+    secret ? { "X-API-Key": secret } : undefined,
+  )) as T;
 }

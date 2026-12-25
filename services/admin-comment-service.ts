@@ -52,12 +52,11 @@ export function computeAdminCommentStats(
 ): AdminCommentStats {
   const totalComments = comments.length;
 
-  // Comments posted today
-  const todayStart = new Date();
-  todayStart.setHours(0, 0, 0, 0);
-  const commentsToday = comments.filter(
-    (c) => new Date(c.created_at) >= todayStart,
-  ).length;
+  // "Hari ini" menurut WIB, bukan zona waktu server.
+  const dayOf = (date: string | Date) =>
+    new Date(date).toLocaleDateString("sv-SE", { timeZone: "Asia/Jakarta" });
+  const today = dayOf(new Date());
+  const commentsToday = comments.filter((c) => dayOf(c.created_at) === today).length;
 
   // Group by page_slug
   const groupedComments: Record<string, AdminComment[]> = {};

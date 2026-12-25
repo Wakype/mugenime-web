@@ -1,50 +1,51 @@
-import { Loader2 } from "lucide-react";
+import { Loader2, MonitorX } from "lucide-react";
+import type { Player } from "@/components/watch/usePlayer";
 import { cn } from "@/lib/utils";
 
 interface VideoPlayerProps {
-  currentUrl: string;
-  isLoading: boolean;
+  player: Player;
   title: string;
-  isTheaterMode: boolean;
+  isTheater: boolean;
 }
 
-export default function VideoPlayer({
-  currentUrl,
-  isLoading,
-  title,
-  isTheaterMode,
-}: Readonly<VideoPlayerProps>) {
+export default function VideoPlayer({ player, title, isTheater }: Readonly<VideoPlayerProps>) {
   return (
     <div
+      data-player
       className={cn(
-        "relative w-full transition-all duration-500",
-        isTheaterMode ? "max-w-[1500px] aspect-video md:h-[75vh]" : "h-full"
+        "sticky top-(--header) z-30 col-span-full aspect-video w-full overflow-hidden bg-black text-white lg:relative lg:top-0 lg:z-0",
+        isTheater
+          ? "lg:aspect-auto lg:h-[min(56.25vw,calc(100dvh-var(--header)-5rem))]"
+          : "lg:col-span-1 lg:col-start-2 lg:mt-5 lg:rounded-2xl",
       )}
     >
-      {/* Loading Overlay */}
-      <div
-        className={cn(
-          "absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/80 backdrop-blur-md transition-all duration-300",
-          isLoading ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        )}
-      >
-        <div className="bg-primary/20 p-4 rounded-full mb-4 ring-4 ring-primary/10">
-          <Loader2 className="w-8 h-8 animate-spin text-primary" />
+      {player.url ? (
+        <iframe
+          key={player.url}
+          src={player.url}
+          title={title}
+          className="size-full"
+          allowFullScreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture"
+          referrerPolicy="no-referrer"
+        />
+      ) : (
+        <div role="status" className="grid size-full place-content-center justify-items-center gap-3 p-6 text-center">
+          {player.status === "loading" ? (
+            <>
+              <Loader2 className="size-8 animate-spin" aria-hidden />
+              Menghubungkan ke server…
+            </>
+          ) : (
+            <>
+              <MonitorX className="size-8" aria-hidden />
+              {player.status === "failed"
+                ? "Server ini tidak merespons. Pilih server lain di bawah."
+                : "Video belum tersedia. Coba server lain di bawah."}
+            </>
+          )}
         </div>
-        <p className="text-white font-medium text-sm animate-pulse tracking-wide">
-          Connecting to Server...
-        </p>
-      </div>
-
-      <iframe
-        key={currentUrl}
-        src={currentUrl}
-        title={title}
-        className="w-full h-full"
-        allowFullScreen
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        referrerPolicy="no-referrer"
-      />
+      )}
     </div>
   );
 }

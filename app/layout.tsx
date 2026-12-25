@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
-// Hapus import Navbar biasa
-// import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import NextTopLoader from "nextjs-toploader";
 import { Analytics } from "@vercel/analytics/next";
@@ -40,6 +38,16 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  // Keyboard di layar menggeser isi, jadi editor komentar tidak tertutup.
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#17171c" },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -48,10 +56,11 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${inter.variable} ${outfit.variable}`}
     >
-      <body className="font-sans antialiased scroll-smooth">
+      <body>
         <AuthProvider>
           <ThemeProvider
             attribute="class"
@@ -59,12 +68,17 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <NextTopLoader color="#4f39f6" />
-
-            {/* Gunakan ToggleNavbar di sini */}
+            <a
+              href="#isi"
+              className="bg-primary text-primary-foreground fixed top-2 left-2 z-100 -translate-y-20 rounded-full px-5 py-3 font-semibold focus:translate-y-0"
+            >
+              Lewati ke isi
+            </a>
+            <NextTopLoader color="var(--link)" showSpinner={false} />
             <ToggleNavbar />
-
-            <main>{children}</main>
+            <main id="isi" tabIndex={-1} className="relative isolate min-h-[70vh] outline-none">
+              {children}
+            </main>
             <Footer />
             <ScrollToTop />
             <Toaster position="top-center" richColors />

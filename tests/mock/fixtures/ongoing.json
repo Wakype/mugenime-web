@@ -1,0 +1,245 @@
+{
+ "status": "success",
+ "creator": "Sanka Vollerei",
+ "statusCode": 200,
+ "statusMessage": "OK",
+ "message": "",
+ "ok": true,
+ "data": {
+  "animeList": [
+   {
+    "title": "Hyouken no Majutsushi ga Sekai wo Suberu Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159644.jpg",
+    "episodes": 12,
+    "releaseDay": "Jumat",
+    "latestReleaseDate": "25 Des",
+    "animeId": "hyouken-suberu-s2-sub-indo",
+    "href": "/anime/anime/hyouken-suberu-s2-sub-indo"
+   },
+   {
+    "title": "Tsuihou sareta Tensei Juukishi wa Game Chishiki de Musou suru",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/07/Tsuihou-sareta-Tensei-Juukishi-wa-Game-Chishiki-de-Musou-suru.jpg",
+    "episodes": 26,
+    "releaseDay": "Jumat",
+    "latestReleaseDate": "25 Des",
+    "animeId": "tsuihou-game-chishiki-suru-sub-indo",
+    "href": "/anime/anime/tsuihou-game-chishiki-suru-sub-indo"
+   },
+   {
+    "title": "Koori no Jouheki Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159754.jpg",
+    "episodes": 13,
+    "releaseDay": "Kamis",
+    "latestReleaseDate": "24 Des",
+    "animeId": "koori-jouheki-s2-sub-indo",
+    "href": "/anime/anime/koori-jouheki-s2-sub-indo"
+   },
+   {
+    "title": "Kikansha no Mahou wa Tokubetsu desu Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160052.jpg",
+    "episodes": 12,
+    "releaseDay": "Kamis",
+    "latestReleaseDate": "24 Des",
+    "animeId": "kikansha-mahou-tokubetsu-s2-sub-indo",
+    "href": "/anime/anime/kikansha-mahou-tokubetsu-s2-sub-indo"
+   },
+   {
+    "title": "Shin Tennis no Oujisama: U-17 World Cup - Kesshou Member Ketteisen",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159518.jpg",
+    "episodes": 13,
+    "releaseDay": "Kamis",
+    "latestReleaseDate": "24 Des",
+    "animeId": "shin-u-17-world-cup-sub-indo",
+    "href": "/anime/anime/shin-u-17-world-cup-sub-indo"
+   },
+   {
+    "title": "Tantei wa Mou, Shindeiru. Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160406.jpg",
+    "episodes": 12,
+    "releaseDay": "Rabu",
+    "latestReleaseDate": "23 Des",
+    "animeId": "tante-mou-shindeiru-s2-sub-indo",
+    "href": "/anime/anime/tante-mou-shindeiru-s2-sub-indo"
+   },
+   {
+    "title": "Sekai Saikyou no Majo, Hajimemashita",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159753.jpg",
+    "episodes": 12,
+    "releaseDay": "Rabu",
+    "latestReleaseDate": "23 Des",
+    "animeId": "sekai-hajimemashita-sub-indo",
+    "href": "/anime/anime/sekai-hajimemashita-sub-indo"
+   },
+   {
+    "title": "Sasaki to Pii-chan Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159979.jpg",
+    "episodes": 12,
+    "releaseDay": "Kamis",
+    "latestReleaseDate": "23 Des",
+    "animeId": "sasaki-pii-chan-s2-sub-indo",
+    "href": "/anime/anime/sasaki-pii-chan-s2-sub-indo"
+   },
+   {
+    "title": "Shiotaiou no Satou-san ga Ore ni dake Amai",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160129.jpg",
+    "episodes": 12,
+    "releaseDay": "Sabtu",
+    "latestReleaseDate": "23 Des",
+    "animeId": "shiotaiou-satou-amai-sub-indo",
+    "href": "/anime/anime/shiotaiou-satou-amai-sub-indo"
+   },
+   {
+    "title": "Chitose-kun wa Ramune Bin no Naka Part 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Chitose-kun-wa-Ramune-Bin-no-Naka-Part-2.jpg",
+    "episodes": 11,
+    "releaseDay": "Selasa",
+    "latestReleaseDate": "23 Des",
+    "animeId": "chitose-ramune-bin-naka-p2-sub-indo",
+    "href": "/anime/anime/chitose-ramune-bin-naka-p2-sub-indo"
+   },
+   {
+    "title": "Chii Fuyo",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160339.jpg",
+    "episodes": 12,
+    "releaseDay": "Selasa",
+    "latestReleaseDate": "23 Des",
+    "animeId": "chii-fuyo-sub-indo",
+    "href": "/anime/anime/chii-fuyo-sub-indo"
+   },
+   {
+    "title": "Gensou Suikoden",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160352.jpg",
+    "episodes": 12,
+    "releaseDay": "Sabtu",
+    "latestReleaseDate": "23 Des",
+    "animeId": "genso-suikoden-sub-indo",
+    "href": "/anime/anime/genso-suikoden-sub-indo"
+   },
+   {
+    "title": "Kyouran Reijou Nia Liston",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Kyouran-Reijou-Nia-Liston.jpg",
+    "episodes": 12,
+    "releaseDay": "Selasa",
+    "latestReleaseDate": "22 Des",
+    "animeId": "kyouran-reijou-liston-sub-indo",
+    "href": "/anime/anime/kyouran-reijou-liston-sub-indo"
+   },
+   {
+    "title": "Psyren",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160405.jpg",
+    "episodes": 9,
+    "releaseDay": "Selasa",
+    "latestReleaseDate": "21 Des",
+    "animeId": "psyren-sub-indo",
+    "href": "/anime/anime/psyren-sub-indo"
+   },
+   {
+    "title": "Tensei Goblin dakedo Shitsumon Aru",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159941.jpg",
+    "episodes": 12,
+    "releaseDay": "Senin",
+    "latestReleaseDate": "21 Des",
+    "animeId": "tensei-goblin-shitsumon-sub-indo",
+    "href": "/anime/anime/tensei-goblin-shitsumon-sub-indo"
+   },
+   {
+    "title": "Doumo, Suki na Hito ni Horegusuri wo Irai sareta Majo desu.",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160033.jpg",
+    "episodes": 12,
+    "releaseDay": "Senin",
+    "latestReleaseDate": "21 Des",
+    "animeId": "doumo-suki-majo-sub-indo",
+    "href": "/anime/anime/doumo-suki-majo-sub-indo"
+   },
+   {
+    "title": "Saikyosoubi",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160053.jpg",
+    "episodes": 12,
+    "releaseDay": "Minggu",
+    "latestReleaseDate": "21 Des",
+    "animeId": "saikyosoubi-sub-indo",
+    "href": "/anime/anime/saikyosoubi-sub-indo"
+   },
+   {
+    "title": "Kanata kara",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159816.jpg",
+    "episodes": 12,
+    "releaseDay": "Senin",
+    "latestReleaseDate": "21 Des",
+    "animeId": "kanata-kara-sub-indo",
+    "href": "/anime/anime/kanata-kara-sub-indo"
+   },
+   {
+    "title": "Shinja Zero no Megami-sama to Hajimeru Isekai Kouryaku",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159863.jpg",
+    "episodes": 11,
+    "releaseDay": "Senin",
+    "latestReleaseDate": "21 Des",
+    "animeId": "shinja-zero-megami-hajimeru-isekai-kouryaku-sub-indo",
+    "href": "/anime/anime/shinja-zero-megami-hajimeru-isekai-kouryaku-sub-indo"
+   },
+   {
+    "title": "Tank Chair",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/Tank-Chair.jpg",
+    "episodes": 12,
+    "releaseDay": "Minggu",
+    "latestReleaseDate": "21 Des",
+    "animeId": "tank-chair-sub-indo",
+    "href": "/anime/anime/tank-chair-sub-indo"
+   },
+   {
+    "title": "Yowaki Max",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/159886.jpg",
+    "episodes": 12,
+    "releaseDay": "Minggu",
+    "latestReleaseDate": "21 Des",
+    "animeId": "yowaki-max-sub-indo",
+    "href": "/anime/anime/yowaki-max-sub-indo"
+   },
+   {
+    "title": "Yozakura-san Chi no Daisakusen Season 2 Part 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160135.jpg",
+    "episodes": 11,
+    "releaseDay": "Minggu",
+    "latestReleaseDate": "20 Des",
+    "animeId": "yozakura-daisakusen-s2p2-sub-indo",
+    "href": "/anime/anime/yozakura-daisakusen-s2p2-sub-indo"
+   },
+   {
+    "title": "Ao Ashi Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/158726.jpg",
+    "episodes": 12,
+    "releaseDay": "Minggu",
+    "latestReleaseDate": "20 Des",
+    "animeId": "aoashi-s2-sub-indo",
+    "href": "/anime/anime/aoashi-s2-sub-indo"
+   },
+   {
+    "title": "Ao no Hako Season 2",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160267.jpg",
+    "episodes": 11,
+    "releaseDay": "Minggu",
+    "latestReleaseDate": "20 Des",
+    "animeId": "ao-hako-s2-sub-indo",
+    "href": "/anime/anime/ao-hako-s2-sub-indo"
+   },
+   {
+    "title": "Vertex Force",
+    "poster": "https://otakudesu.show/wp-content/uploads/2026/10/160012.jpg",
+    "episodes": 12,
+    "releaseDay": "Minggu",
+    "latestReleaseDate": "20 Des",
+    "animeId": "vrtex-force-sub-indo",
+    "href": "/anime/anime/vrtex-force-sub-indo"
+   }
+  ]
+ },
+ "pagination": {
+  "currentPage": 1,
+  "hasPrevPage": false,
+  "prevPage": null,
+  "hasNextPage": true,
+  "nextPage": 2,
+  "totalPages": 6
+ }
+}

@@ -1,73 +1,67 @@
-import WatchView from "@/components/watchView";
-import { fetchAnime } from "@/lib/api";
-import { AnimeDetail, EpisodeDetail, BatchResponse } from "@/lib/types";
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { unstable_rethrow } from "next/navigation";
+import WatchView from "@/components/watch/watchView";
+import { WatchProgressProvider } from "@/components/watchProgress";
+import { getAnimeDetail, getEpisode, optional, required } from "@/lib/catalogue";
+import { toEpisodes } from "@/lib/episodes";
+import { episodeNumber } from "@/lib/format";
 
-export const revalidate = 3600;
+interface Props {
+  params: Promise<{ slug: string; episodeSlug: string }>;
+}
 
-type Props = {
-  params: Promise<{ episodeSlug: string; slug: string }>;
-};
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Readonly<Props>): Promise<Metadata> {
   const { episodeSlug } = await params;
   try {
-    const data = await fetchAnime<EpisodeDetail>(
-      `anime/episode/${episodeSlug}`,
-    );
+    const { title } = await getEpisode(episodeSlug);
     return {
-      title: `Nonton ${data.title} - Mugenime`,
-      description: `Streaming ${data.title} subtitle Indonesia gratis.`,
+      title: `Nonton ${title} - Mugenime`,
+      description: `Streaming ${title} subtitle Indonesia gratis.`,
     };
-  } catch {
-    return { title: "Episode Not Found" };
+  } catch (error) {
+    unstable_rethrow(error);
+    return { title: "Episode Belum Bisa Dimuat - Mugenime" };
   }
 }
 
 export default async function WatchPage({ params }: Readonly<Props>) {
-  const { episodeSlug, slug } = await params;
+  const { slug, episodeSlug } = await params;
+  const [episode, anime] = await Promise.all([
+    required(getEpisode(episodeSlug), "Gagal memuat video episode."),
+    optional(getAnimeDetail(slug)),
+  ]);
+  if (!episode?.title) throw new Error("Data episode kosong.");
 
-  let episodeData: EpisodeDetail | null = null;
-  let animeData: AnimeDetail | null = null;
-  let batchData: BatchResponse | null = null;
-
-  episodeData = await fetchAnime<EpisodeDetail>(
-    `anime/episode/${episodeSlug}`,
-  ).catch((error) => {
-    console.error("Error fetching episode data:", error);
-    return null;
-  });
-
-  if (!episodeData) {
-    throw new Error(
-      "Gagal memuat video episode. Server API mungkin sedang sibuk atau lambat, silakan muat ulang (refresh) halaman ini.",
-    );
-  }
-
-  try {
-    animeData = await fetchAnime<AnimeDetail>(`anime/anime/${slug}`).catch(
-      () => null,
-    );
-
-    if (animeData?.batch?.batchId) {
-      batchData = await fetchAnime<BatchResponse>(
-        `anime/batch/${animeData.batch.batchId}`,
-      ).catch(() => null);
-    }
-  } catch (err) {
-    console.warn(`[Sidebar Info] Gagal fetch detail anime: ${slug}`, err);
-  }
+  const episodes = toEpisodes(anime?.episodeList?.length ? anime.episodeList : episode.info?.episodeList);
+  const current = episodes.find((item) => item.slug === episodeSlug) ?? {
+    slug: episodeSlug,
+    label: episodeNumber(episode.title) ?? "?",
+  };
 
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <WatchProgressProvider animeSlug={slug}>
       <WatchView
-        episode={episodeData}
-        animeDetail={animeData}
-        batchData={batchData}
-        slug={slug}
-        episodeSlug={episodeSlug}
+        // Pindah episode memulai player dari awal.
+        key={episodeSlug}
+        episode={{
+          title: episode.title,
+          defaultStreamingUrl: episode.defaultStreamingUrl,
+          server: episode.server,
+          downloadUrl: episode.downloadUrl,
+        }}
+        anime={
+          anime && {
+            title: anime.title,
+            poster: anime.poster,
+            hasBatch: Boolean(anime.batch?.batchId),
+          }
+        }
+        animeSlug={slug}
+        episodes={episodes}
+        current={current}
+        prevSlug={(episode.hasPrevEpisode && episode.prevEpisode?.episodeId) || null}
+        nextSlug={(episode.hasNextEpisode && episode.nextEpisode?.episodeId) || null}
       />
-    </div>
+    </WatchProgressProvider>
   );
 }

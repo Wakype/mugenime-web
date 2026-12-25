@@ -204,7 +204,7 @@ export default async function KomikDetailPage({ params }: Readonly<Props>) {
         </Button>
       )}
       <div className="grid grid-cols-2 gap-3">
-        <ShareButton title={komik.title} slug={`komik/${slug}`} />
+        <ShareButton title={komik.title} />
         <BookmarkButton data={bookmarkData} />
       </div>
     </div>

@@ -1,40 +1,15 @@
-import { MetadataRoute } from "next";
-import { fetchAnime } from "@/lib/api";
-import { OngoingResponse, CompleteAnimeResponse, Anime } from "@/lib/types";
+import type { MetadataRoute } from "next";
+import { getCompleted, getOngoing, optional } from "@/lib/catalogue";
+import type { Anime } from "@/lib/types";
 
-export const revalidate = 3600;
+export const revalidate = 21600;
 
-async function getMultiplePages(
-  endpoint: string,
-  maxPages: number
-): Promise<Anime[]> {
-  const pages = Array.from({ length: maxPages }, (_, i) => i + 1);
+const PAGES = [1, 2, 3];
 
-  try {
-    const responses = await Promise.all(
-      pages.map((page) =>
-        fetchAnime<OngoingResponse | CompleteAnimeResponse>(
-          `${endpoint}?page=${page}`
-        ).catch((err) => {
-          console.error(`Gagal fetch ${endpoint} page ${page}:`, err);
-          return null;
-        })
-      )
-    );
-
-    const allAnime: Anime[] = [];
-
-    responses.forEach((res) => {
-      if (res && res.animeList) {
-        allAnime.push(...res.animeList);
-      }
-    });
-
-    return allAnime;
-  } catch (error) {
-    console.error("Critical error fetching multiple pages:", error);
-    return [];
-  }
+/** Halaman yang gagal dimuat dilewati, jadi sitemap selalu berisi. */
+async function collect(getPage: typeof getOngoing | typeof getCompleted): Promise<Anime[]> {
+  const pages = await Promise.all(PAGES.map((page) => optional(getPage(page))));
+  return pages.flatMap((page) => page?.animeList ?? []);
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -56,8 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const [ongoingList, completedList] = await Promise.all([
-    getMultiplePages("anime/ongoing-anime", 3),
-    getMultiplePages("anime/complete-anime", 3),
+    collect(getOngoing),
+    collect(getCompleted),
   ]);
 
   const ongoingRoutes = ongoingList.map((anime) => ({

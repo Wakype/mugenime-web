@@ -1,0 +1,193 @@
+{
+ "status": "success",
+ "creator": "Sanka Vollerei",
+ "statusCode": 200,
+ "statusMessage": "OK",
+ "message": "",
+ "ok": true,
+ "data": {
+  "genreList": [
+   {
+    "title": "Action",
+    "genreId": "action",
+    "href": "/anime/genre/action"
+   },
+   {
+    "title": "Adventure",
+    "genreId": "adventure",
+    "href": "/anime/genre/adventure"
+   },
+   {
+    "title": "Comedy",
+    "genreId": "comedy",
+    "href": "/anime/genre/comedy"
+   },
+   {
+    "title": "Demons",
+    "genreId": "demons",
+    "href": "/anime/genre/demons"
+   },
+   {
+    "title": "Drama",
+    "genreId": "drama",
+    "href": "/anime/genre/drama"
+   },
+   {
+    "title": "Ecchi",
+    "genreId": "ecchi",
+    "href": "/anime/genre/ecchi"
+   },
+   {
+    "title": "Fantasy",
+    "genreId": "fantasy",
+    "href": "/anime/genre/fantasy"
+   },
+   {
+    "title": "Game",
+    "genreId": "game",
+    "href": "/anime/genre/game"
+   },
+   {
+    "title": "Harem",
+    "genreId": "harem",
+    "href": "/anime/genre/harem"
+   },
+   {
+    "title": "Historical",
+    "genreId": "historical",
+    "href": "/anime/genre/historical"
+   },
+   {
+    "title": "Horror",
+    "genreId": "horror",
+    "href": "/anime/genre/horror"
+   },
+   {
+    "title": "Josei",
+    "genreId": "josei",
+    "href": "/anime/genre/josei"
+   },
+   {
+    "title": "Magic",
+    "genreId": "magic",
+    "href": "/anime/genre/magic"
+   },
+   {
+    "title": "Martial Arts",
+    "genreId": "martial-arts",
+    "href": "/anime/genre/martial-arts"
+   },
+   {
+    "title": "Mecha",
+    "genreId": "mecha",
+    "href": "/anime/genre/mecha"
+   },
+   {
+    "title": "Military",
+    "genreId": "military",
+    "href": "/anime/genre/military"
+   },
+   {
+    "title": "Music",
+    "genreId": "music",
+    "href": "/anime/genre/music"
+   },
+   {
+    "title": "Mystery",
+    "genreId": "mystery",
+    "href": "/anime/genre/mystery"
+   },
+   {
+    "title": "Psychological",
+    "genreId": "psychological",
+    "href": "/anime/genre/psychological"
+   },
+   {
+    "title": "Parody",
+    "genreId": "parody",
+    "href": "/anime/genre/parody"
+   },
+   {
+    "title": "Police",
+    "genreId": "police",
+    "href": "/anime/genre/police"
+   },
+   {
+    "title": "Romance",
+    "genreId": "romance",
+    "href": "/anime/genre/romance"
+   },
+   {
+    "title": "Samurai",
+    "genreId": "samurai",
+    "href": "/anime/genre/samurai"
+   },
+   {
+    "title": "School",
+    "genreId": "school",
+    "href": "/anime/genre/school"
+   },
+   {
+    "title": "Sci-Fi",
+    "genreId": "sci-fi",
+    "href": "/anime/genre/sci-fi"
+   },
+   {
+    "title": "Seinen",
+    "genreId": "seinen",
+    "href": "/anime/genre/seinen"
+   },
+   {
+    "title": "Shoujo",
+    "genreId": "shoujo",
+    "href": "/anime/genre/shoujo"
+   },
+   {
+    "title": "Shoujo Ai",
+    "genreId": "shoujo-ai",
+    "href": "/anime/genre/shoujo-ai"
+   },
+   {
+    "title": "Shounen",
+    "genreId": "shounen",
+    "href": "/anime/genre/shounen"
+   },
+   {
+    "title": "Slice of Life",
+    "genreId": "slice-of-life",
+    "href": "/anime/genre/slice-of-life"
+   },
+   {
+    "title": "Sports",
+    "genreId": "sports",
+    "href": "/anime/genre/sports"
+   },
+   {
+    "title": "Space",
+    "genreId": "space",
+    "href": "/anime/genre/space"
+   },
+   {
+    "title": "Super Power",
+    "genreId": "super-power",
+    "href": "/anime/genre/super-power"
+   },
+   {
+    "title": "Supernatural",
+    "genreId": "supernatural",
+    "href": "/anime/genre/supernatural"
+   },
+   {
+    "title": "Thriller",
+    "genreId": "thriller",
+    "href": "/anime/genre/thriller"
+   },
+   {
+    "title": "Vampire",
+    "genreId": "vampire",
+    "href": "/anime/genre/vampire"
+   }
+  ]
+ },
+ "pagination": null
+}

@@ -4,198 +4,460 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* DEFINISI VARIABEL WARNA */
+/* Token Mugenime. Penjelasan dan rasio kontras: docs/brand-guideline.md */
 :root {
-  /* --- LIGHT MODE --- */
-  /* Diubah ke Soft Zinc agar tidak terlalu menyilaukan */
-  --background: 0 0% 100%;
-  --foreground: 240 10% 3.9%; /* Zinc 950 */
+  color-scheme: light;
 
-  /* Card dan Popover dibiarkan putih murni agar kontras dengan background */
-  --card: 0 0% 100%;
-  --card-foreground: 240 10% 3.9%;
+  --background: #ffffff;
+  --foreground: #0e0e13;
+  --card: #f6f6f9;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 240 10% 3.9%;
+  /* Warna isi: tombol dan penanda. Untuk teks dan ikon ada --link. */
+  --primary: #4f39f6;
+  --primary-foreground: #ffffff;
+  --link: #4f39f6;
+  --tint: #efedff;
 
-  /* Primary: Indigo-600 */
-  --primary: 243 75% 59%;
-  --primary-foreground: 0 0% 100%;
+  --secondary: #ececf1;
+  --secondary-foreground: var(--foreground);
+  --muted: #ececf1;
+  --muted-foreground: #5f5f6d;
+  --accent: #ececf1;
+  --accent-foreground: var(--foreground);
 
-  /* Secondary: Zinc-100 */
-  --secondary: 240 4.8% 95.9%;
-  --secondary-foreground: 240 5.9% 10%;
+  --destructive: #c42b2b;
+  --destructive-foreground: #ffffff;
+  --danger: #c42b2b;
+  --success: #0b7459;
+  --star: #a15c00;
 
-  /* Muted: Zinc-100/200 mix */
-  --muted: 240 4.8% 95.9%;
-  --muted-foreground: 240 3.8% 46.1%;
+  --raised: #ffffff;
+  --thread: #cfcfda;
+  --border: #e1e1e8;
+  --input: #8b8b9a;
+  --ring: var(--link);
 
-  /* Accent: Untuk hover state dsb */
-  --accent: 240 4.8% 95.9%;
-  --accent-foreground: 240 5.9% 10%;
+  /* Latar inisial untuk pengguna tanpa foto. Teksnya selalu putih. */
+  --avatar-1: #c23f33;
+  --avatar-2: #0b7459;
+  --avatar-3: #b45a00;
+  --avatar-4: #2d6fd6;
 
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 0 0% 98%;
-
-  /* Border dibuat sedikit lebih gelap (Zinc-200) agar terlihat di atas background baru */
-  --border: 240 5.9% 90%;
-  --input: 240 5.9% 90%;
-  --ring: 243 75% 59%; /* Samakan dengan Primary */
+  /* Seberapa kuat warna poster menyinari latar halaman. */
+  --ambient: 0.34;
 
   --radius: 0.75rem;
+  --header: 4rem;
+  /* Lebar paling besar dan jarak tepi untuk .shell dan .bleed. */
+  --shell: 100%;
+  --gutter: 1rem;
+  /* Tinggi bilah tetap di bawah layar, diisi oleh halaman yang memakainya. */
+  --bottom-bar: 0px;
+}
+:root:has([data-bottom-bar]) {
+  @media (max-width: 63.999rem) {
+    --bottom-bar: 4.25rem;
+  }
 }
 
 :root.dark {
-  /* --- DARK MODE (SOFT) --- */
-  /* Menggunakan Zinc-925 (Custom) agar tidak hitam pekat (#000) */
-  --background: 240 10% 10%; /* Hex: #17171a */
-  --foreground: 0 0% 98%;
+  color-scheme: dark;
 
-  /* Card sedikit lebih terang dari background */
-  --card: 240 10% 14%; /* Hex: #202027 */
-  --card-foreground: 0 0% 98%;
+  --background: #17171c;
+  --foreground: #fafafa;
+  --card: #202027;
+  --popover: #24242c;
 
-  --popover: 240 10% 14%;
-  --popover-foreground: 0 0% 98%;
+  --primary: #5f4df7;
+  --link: #a99fff;
+  --tint: #2a2748;
 
-  /* Primary: Indigo-500 (Sedikit lebih terang untuk dark mode) */
-  --primary: 243 75% 65%;
-  --primary-foreground: 0 0% 100%;
+  --secondary: #2b2b34;
+  --muted: #2b2b34;
+  --muted-foreground: #a9a9b6;
+  --accent: #2b2b34;
 
-  --secondary: 240 3.7% 15.9%;
-  --secondary-foreground: 0 0% 98%;
+  --destructive: #c93a3a;
+  --danger: #ff8a8a;
+  --success: #5fd3a8;
+  --star: #fbbf24;
 
-  --muted: 240 3.7% 15.9%;
-  --muted-foreground: 240 5% 64.9%;
+  --raised: #3a3a47;
+  --thread: #4a4a58;
+  --border: #33333d;
+  --input: #74748a;
 
-  --accent: 240 3.7% 15.9%;
-  --accent-foreground: 0 0% 98%;
+  --ambient: 0.42;
+}
 
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 0 0% 98%;
-
-  --border: 240 3.7% 20%; /* Border lebih subtle */
-  --input: 240 3.7% 20%;
-  --ring: 243 75% 65%;
+@media (min-width: 40rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --header: 4.5rem;
+    --shell: 64rem;
+    --gutter: 1rem;
+  }
+}
+@media (min-width: 80rem) {
+  :root {
+    --shell: 80rem;
+  }
+}
+@media (min-width: 96rem) {
+  :root {
+    --shell: 96rem;
+  }
 }
 
 @theme inline {
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-tint: var(--tint);
+  --color-link: var(--link);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-star: var(--star);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
+  /* Warna isi terlalu gelap untuk teks di mode gelap, jadi text-primary dan
+     text-destructive memakai nadanya sendiri. */
+  --text-color-primary: var(--link);
+  --text-color-destructive: var(--danger);
 
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+  --radius-3xl: 1.375rem;
 
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --shadow-poster: 0 18px 40px rgb(0 0 0 / 0.38);
+  --shadow-float: 0 16px 48px rgb(0 0 0 / 0.28);
 
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  /* Durasi: 150 ms untuk hover dan tekan, 240 ms untuk panel. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Sisa waktu slide. Durasinya diisi komponen yang memakainya. */
+  --animate-slide-progress: slide-progress 6s linear both;
+  @keyframes slide-progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Base Styles */
 @layer base {
-  :root {
-    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-    --font-heading: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --radius: 0.5rem;
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header) + 1rem);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
+  h4 {
     font-family: var(--font-heading);
+    text-wrap: balance;
   }
-  * {
-    @apply border-border outline-ring/50;
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
   }
-  body {
-    @apply bg-background text-foreground antialiased;
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
   }
-}
-
-@layer utilities {
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    @apply bg-muted-foreground/30 rounded-full;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    @apply bg-muted-foreground/50;
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-/* VIEW TRANSITIONS ANIMATION */
+/* Lebar isi halaman. Di desktop sama dengan class `container` milik Tailwind. */
+@utility shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+/* Di dalam .shell: latar dan geseran sampai ke tepinya. */
+@utility bleed {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+
+/* Judul halaman dan judul bagian. */
+@utility heading {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+/* Permukaan transparan yang tetap terbaca di atas warna poster. */
+@utility bg-veil {
+  background-color: color-mix(in srgb, var(--foreground) 9%, transparent);
+}
+@utility bg-veil-strong {
+  background-color: color-mix(in srgb, var(--foreground) 15%, transparent);
+}
+
+/* Pilihan aktif di dalam wadah bg-veil. */
+@utility bg-raised {
+  background-color: var(--raised);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 40%, transparent) transparent;
+}
+
+/* Warna halaman diambil dari poster yang sedang tampil. */
+@utility ambient {
+  position: absolute;
+  inset: calc(var(--header) * -1) 0 auto;
+  height: 40rem;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  mask: linear-gradient(#000 35%, transparent);
+  & img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(48px) saturate(1.25);
+    transform: scale(1.2);
+    opacity: var(--ambient);
+  }
+}
+
+/* Spoiler di komentar. Atribut data-open dipasang saat diketuk. */
+.spoiler-text {
+  background: color-mix(in srgb, var(--foreground) 26%, var(--background));
+  color: transparent;
+  border-radius: 0.4rem;
+  padding: 0.15em 0.45em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color 150ms;
+}
+.spoiler-text * {
+  color: transparent;
+}
+.spoiler-text[data-open],
+.ProseMirror .spoiler-text {
+  background: var(--muted);
+  color: inherit;
+  user-select: text;
+  cursor: text;
+}
+.spoiler-text[data-open] * {
+  color: inherit;
+}
+
+/* Isi komentar, di editor maupun setelah dikirim. */
+.comment-body {
+  overflow-wrap: anywhere;
+  & p:not(:first-child) {
+    margin-top: 0.5em;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.4em;
+    margin-block: 0.4em;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & a {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & blockquote {
+    border-left: 3px solid var(--border);
+    padding-left: 0.8em;
+    color: var(--muted-foreground);
+  }
+  & mark {
+    background: color-mix(in srgb, var(--star) 32%, transparent);
+    color: inherit;
+    border-radius: 0.25rem;
+    padding-inline: 0.15em;
+  }
+  & span[data-mention] {
+    color: var(--link);
+    font-weight: 650;
+  }
+  /* Gambar selalu di baris sendiri, juga saat ditulis tepat setelah nama. */
+  & .uc-image-wrapper {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-block: 0.5rem 0.25rem;
+  }
+  & img {
+    max-height: 18rem;
+    max-width: 100%;
+    border-radius: 0.875rem;
+  }
+  & .uc-image-wrapper::after {
+    display: none;
+  }
+  & .uc-image-wrapper[data-zoomed] {
+    cursor: zoom-out;
+    & img {
+      max-height: none;
+    }
+  }
+}
+/* Garis dari foto komentar ke balasannya. --line adalah titik tengah foto itu,
+   --reply jarak balasan dari tepi kiri, --turn tinggi sampai tengah foto balasan. */
+.thread {
+  --line: 1.375rem;
+  --reply: 3.25rem;
+  --turn: 2.125rem;
+  @media (max-width: 39.999rem) {
+    --reply: 2.625rem;
+    --turn: 2rem;
+  }
+  & [data-has-replies] {
+    position: relative;
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--line) - 1px);
+      top: 2.75rem;
+      bottom: 0;
+      border-left: 2px solid var(--thread);
+    }
+  }
+  & [data-replies] > li {
+    position: relative;
+    padding: 1rem 0 0 var(--reply);
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--line) - 1px);
+      top: 0;
+      width: calc(var(--reply) - var(--line) + 1px);
+      height: var(--turn);
+      border-left: 2px solid var(--thread);
+      border-bottom: 2px solid var(--thread);
+      border-bottom-left-radius: 0.875rem;
+    }
+    &:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: calc(var(--line) - 1px);
+      top: 0;
+      bottom: 0;
+      border-left: 2px solid var(--thread);
+    }
+  }
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+/* Saat keyboard terbuka untuk menulis komentar, layar dipakai untuk editornya. */
+:root:has(.ProseMirror-focused) {
+  & [data-bottom-bar],
+  & [data-scroll-top] {
+    display: none;
+  }
+  & [data-player] {
+    position: relative;
+    top: 0;
+  }
+}
+/* HP yang diputar mendatar: player mengisi layar, navbar ikut tergulir. */
+@media (orientation: landscape) and (max-height: 31rem) {
+  :root:has([data-player]) {
+    & header {
+      position: relative;
+    }
+    & [data-player] {
+      position: relative;
+      top: 0;
+      height: 100dvh;
+      aspect-ratio: auto;
+    }
+  }
+}
+
+/* Perpindahan tema melingkar dari tombolnya. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  /* Matikan animasi default (cross-fade) */
   animation: none;
-  /* Pastikan blending mode normal agar warna solid */
   mix-blend-mode: normal;
 }
-
-/* Pastikan layer baru (tema baru) berada di atas layer lama saat animasi */
 ::view-transition-new(root) {
   z-index: 9999;
 }
 
-/* Opsional: Jika user mematikan preferensi motion di OS mereka */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
+  html {
+    scroll-behavior: auto;
   }
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* Spoiler: teks tersembunyi by default */
-.spoiler-text {
-  background-color: hsl(var(--foreground));
-  color: transparent;
-  border-radius: 4px;
-  padding: 0.1em 0.3em;
-  cursor: pointer;
-  transition:
-    color 0.3s ease,
-    background-color 0.3s ease;
-  user-select: none; /* biar ga ke-select saat hover */
-}
-
-/* Spoiler: teks terlihat saat hover */
-.spoiler-text:hover {
-  color: hsl(var(--background));
-  background-color: hsl(var(--foreground) / 0.15);
-  user-select: text;
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
 }

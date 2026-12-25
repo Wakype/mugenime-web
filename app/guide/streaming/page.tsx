@@ -1,107 +1,113 @@
-import { MonitorPlay, Settings, RefreshCcw, Layers } from "lucide-react";
-import { Metadata } from "next";
+import { Captions, ExternalLink, Gauge, Play, RectangleHorizontal, ShieldBan, VideoOff } from "lucide-react";
+import type { Metadata } from "next";
+import InfoPage, { InfoCards, InfoSection } from "@/components/infoPage";
 
 export const metadata: Metadata = {
   title: "Panduan Streaming - Mugenime",
   description: "Cara menonton anime dan mengatasi masalah video error.",
 };
 
+const CONTROLS = [
+  { title: "Kualitas", detail: "Turunkan ke 480p atau 360p kalau video tersendat. Kuotanya juga lebih hemat." },
+  { title: "Server", detail: "Setiap episode punya beberapa server. Kalau satu mati, biasanya yang lain masih jalan." },
+  { title: "Buka di tab baru", detail: "Menonton langsung dari situs yang menyimpan videonya." },
+  { title: "Mode teater", detail: "Memperbesar player di laptop. Bisa juga dengan menekan T." },
+];
+
 export default function StreamingGuidePage() {
   return (
-    <div className="min-h-screen pb-20 py-10 bg-background">
-      <div className="container mx-auto px-4 space-y-10 max-w-5xl">
-        {/* --- HEADER --- */}
-        <div className="relative rounded-3xl bg-card border border-border p-6 md:p-10 shadow-sm overflow-hidden group">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-size-[24px_24px] text-muted-foreground/5 pointer-events-none" />
-          <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-wider w-fit">
-              <MonitorPlay className="w-3.5 h-3.5" />
-              Guide
-            </div>
-            <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight font-heading text-foreground">
-              Panduan <span className="text-primary">Streaming</span>
-            </h1>
-            <p className="text-muted-foreground text-sm md:text-base leading-relaxed max-w-2xl">
-              Video tidak bisa diputar? Buffering terus? Jangan panik. Pelajari
-              cara menggunakan player di Mugenime dengan maksimal.
-            </p>
-          </div>
+    <InfoPage
+      path="/guide/streaming"
+      title="Cara streaming"
+      description="Pilih episode, lalu tekan putar. Kalau videonya bermasalah, hampir semuanya beres dengan empat tombol ini."
+    >
+      <InfoSection title="Kenali tombolnya">
+        <div className="grid items-center gap-7 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:gap-12">
+          <PlayerSketch />
+          <ol className="grid gap-5 sm:grid-cols-2 xl:grid-cols-1">
+            {CONTROLS.map((control, index) => (
+              <li key={control.title} className="flex gap-3.5">
+                <Marker>{index + 1}</Marker>
+                <div>
+                  <h3 className="text-lg font-bold">{control.title}</h3>
+                  <p className="text-muted-foreground">{control.detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
+      </InfoSection>
 
-        {/* --- TROUBLESHOOTING GRID --- */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <GuideCard
-            icon={<Layers className="w-6 h-6" />}
-            title="Pilih Server Terbaik"
-            content="Mugenime menyediakan banyak server (VidHide, StreamWish, dll). Jika Server 1 lemot atau mati, langsung klik tab server lain di bawah player."
-          />
-          <GuideCard
-            icon={<Settings className="w-6 h-6" />}
-            title="Resolusi Video"
-            content="Koneksi lambat? Pilih tab resolusi yang lebih rendah (360p atau 480p) untuk menghemat kuota dan mengurangi buffering."
-          />
-          <GuideCard
-            icon={<RefreshCcw className="w-6 h-6" />}
-            title="Refresh Halaman"
-            content="Terkadang player mengalami 'timeout'. Coba refresh halaman browser kamu atau bersihkan cache jika video stuck."
-          />
-        </div>
-
-        {/* --- FAQ SECTION --- */}
-        <div className="space-y-6 border-t border-border pt-10">
-          <h2 className="text-2xl font-bold text-foreground">
-            Masalah Umum (FAQ)
-          </h2>
-
-          <div className="grid gap-4">
-            <FAQItem
-              q="Video muncul tulisan 'Sandbox' atau 'Forbidden'?"
-              a="Ini biasanya terjadi karena proteksi dari pihak ketiga. Solusinya: Klik tombol 'Buka Tab Baru' di atas player untuk membuka video langsung di sumber aslinya."
-            />
-            <FAQItem
-              q="Apakah streaming di sini boros kuota?"
-              a="Tergantung resolusi yang kamu pilih. Untuk hemat kuota, gunakan resolusi 360p atau 480p. Resolusi 720p dan 1080p memakan data lebih besar namun gambarnya jernih."
-            />
-            <FAQItem
-              q="Kenapa subtitlenya tidak muncul?"
-              a="Semua video di Mugenime sudah Hardsub (subtitle menempel di video). Jika tidak muncul, kemungkinan itu kesalahan server. Silakan lapor ke admin."
-            />
-          </div>
-        </div>
-      </div>
-    </div>
+      <InfoSection title="Kalau ada masalah">
+        <InfoCards
+          items={[
+            {
+              icon: VideoOff,
+              title: "Video tidak bisa diputar",
+              detail: "Ganti server di bawah player. Kalau playernya macet, muat ulang halaman.",
+            },
+            {
+              icon: Gauge,
+              title: "Video tersendat",
+              detail: "Pilih kualitas yang lebih rendah, atau coba server lain.",
+            },
+            {
+              icon: ShieldBan,
+              title: "Muncul tulisan Sandbox atau Forbidden",
+              detail:
+                "Itu proteksi dari pihak ketiga yang menyimpan videonya. Tekan Buka di tab baru untuk menontonnya langsung dari sumbernya.",
+            },
+            {
+              icon: Captions,
+              title: "Subtitle tidak muncul",
+              detail: (
+                <>
+                  Subtitle menempel di videonya. Kalau tidak ada, berkas di server itu bermasalah. Ganti server, lalu beri
+                  tahu kami di <a href="/report">halaman lapor masalah</a>.
+                </>
+              ),
+            },
+          ]}
+        />
+      </InfoSection>
+    </InfoPage>
   );
 }
 
-function GuideCard({
-  icon,
-  title,
-  content,
-}: Readonly<{
-  icon: React.ReactNode;
-  title: string;
-  content: string;
-}>) {
-  return (
-    <div className="p-6 rounded-2xl bg-card border border-border hover:border-primary/50 hover:bg-muted/30 transition-colors group">
-      <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center text-primary shadow-sm mb-4 group-hover:scale-110 transition-transform">
-        {icon}
-      </div>
-      <h3 className="font-bold text-lg text-foreground mb-2">{title}</h3>
-      <p className="text-sm text-muted-foreground leading-relaxed">{content}</p>
-    </div>
-  );
-}
+const Marker = ({ children }: Readonly<{ children: React.ReactNode }>) => (
+  <span className="bg-primary text-primary-foreground font-heading grid size-8 shrink-0 place-items-center rounded-full font-bold">
+    {children}
+  </span>
+);
 
-function FAQItem({ q, a }: Readonly<{ q: string; a: string }>) {
+/** Gambar sederhana halaman nonton. Penjelasannya ada di daftar di sampingnya. */
+function PlayerSketch() {
+  const chip = "bg-background flex h-9 items-center rounded-lg px-3";
   return (
-    <div className="rounded-xl border border-border p-5 bg-card">
-      <h4 className="font-bold text-foreground mb-2 flex items-start gap-2">
-        <span className="text-primary">Q:</span> {q}
-      </h4>
-      <p className="text-sm text-muted-foreground ml-6">{a}</p>
+    <div aria-hidden className="bg-card rounded-3xl p-3 text-sm font-semibold select-none sm:p-4">
+      <div className="grid aspect-video place-items-center rounded-2xl bg-black text-white">
+        <Play className="size-14 fill-current" />
+      </div>
+      <div className="mt-3.5 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="flex items-center gap-2">
+          <Marker>1</Marker>
+          <span className={chip}>480p</span>
+          <span className={`${chip} text-primary`}>720p</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Marker>2</Marker>
+          <span className="bg-primary text-primary-foreground flex h-9 items-center rounded-lg px-3">Server A</span>
+          <span className={chip}>Server B</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <Marker>3</Marker>
+          <ExternalLink className="size-5" />
+        </div>
+        <div className="flex items-center gap-2">
+          <Marker>4</Marker>
+          <RectangleHorizontal className="size-5" />
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,25 +1,31 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { NextRequest, NextResponse } from "next/server";
-import { fetchAnime } from "@/lib/api";
+import { getServerUrl } from "@/lib/catalogue";
+import { UpstreamBusyError } from "@/lib/upstream/limiter";
+import { allowVisitor } from "@/lib/visitorLimit";
+
+const SERVER_ID = /^[\w-]{1,120}$/;
 
 export async function GET(request: NextRequest) {
-  const searchParams = request.nextUrl.searchParams;
-  const serverId = searchParams.get("id");
-
-  if (!serverId) {
-    return NextResponse.json({ error: "Server ID wajib ada" }, { status: 400 });
+  const id = request.nextUrl.searchParams.get("id") ?? "";
+  if (!SERVER_ID.test(id)) {
+    return NextResponse.json({ error: "Server tidak valid" }, { status: 400 });
+  }
+  if (!(await allowVisitor("server", 20))) {
+    return NextResponse.json({ error: "Terlalu banyak permintaan" }, { status: 429 });
   }
 
   try {
-    const endpoint = `anime/server/${serverId}`;
-    const response = await fetchAnime<{ url: string }>(endpoint);
-
-    return NextResponse.json({ url: response.url });
-  } catch (error: any) {
-    console.error("[API Server Proxy Error]", error);
+    const { url } = await getServerUrl(id);
+    // Alamat ini dipasang di iframe, jadi skema selain https ditolak.
+    if (typeof url !== "string" || !url.startsWith("https://")) {
+      return NextResponse.json({ error: "Alamat video tidak tersedia" }, { status: 502 });
+    }
+    return NextResponse.json({ url });
+  } catch (error) {
+    console.error("[API Server]", error);
     return NextResponse.json(
-      { error: "Gagal mengambil URL video" },
-      { status: error.status || 500 }
+      { error: "Gagal mengambil alamat video" },
+      { status: error instanceof UpstreamBusyError ? 503 : 502 },
     );
   }
 }

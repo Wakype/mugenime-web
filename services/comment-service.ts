@@ -68,9 +68,9 @@ export async function getCommentsAndReactions(identifier: string): Promise<{
     }
 
     return { comments, reactions, error: errorMsg };
-  } catch (err: any) {
+  } catch (err) {
     console.error("Unexpected error in getCommentsAndReactions:", err);
-    return { comments: [], reactions: [], error: err.message || "Failed to load data" };
+    return { comments: [], reactions: [], error: err instanceof Error ? err.message : "Gagal memuat komentar" };
   }
 }
 

@@ -52,6 +52,7 @@ const OPTIONS: sanitizeHtml.IOptions = {
       target: "_blank",
       rel: "noopener noreferrer nofollow",
     }),
+    img: (tagName, attribs) => ({ tagName, attribs: { ...attribs, alt: attribs.alt || "Gambar di komentar" } }),
   },
 };
 

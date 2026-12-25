@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { fetchKomik } from "@/lib/api";
 import { KomikHomeResponse } from "@/lib/komikTypes";
-import { Megaphone, MessageCircle } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { FadeInWrapper } from "@/components/homeSection";
 import ApiStatusUpdater from "@/components/apiStatusUpdater";
 import KomikHero from "@/components/komikHero";
 import PopularSlider from "@/components/popularKomikSlider";
 import CommentSection from "@/components/commentSection";
 import NewestKomikSection from "@/components/newestKomikSection";
-import AnnouncementSlider from "@/components/announcementSlider";
+import Announcement from "@/components/announcement";
 import ErrorFallback from "@/components/errorFallback";
 
 export const revalidate = 1800;
@@ -54,12 +54,7 @@ export default async function KomikHomePage() {
       <div className="container mx-auto px-4 -mt-10 relative z-20 space-y-12">
         {/* --- ANNOUNCEMENT SECTION --- */}
         <div className="space-y-4 container mx-auto mt-14 lg:mt-7">
-          <div className="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-wider">
-            <Megaphone className="w-4 h-4" />
-            <span>Pengumuman</span>
-          </div>
-
-          <AnnouncementSlider />
+          <Announcement />
         </div>
 
         <div className="container mx-auto relative z-20 space-y-12 mt-8 md:mt-12">
